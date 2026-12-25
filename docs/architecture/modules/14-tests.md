@@ -1,6 +1,6 @@
 # 14 — Module `tests`
 
-Changes (DECISIONS-r6): GP6 now carries the D1 open-error golden case; added `memory-r6-eval-local.json` and `memory-r6-resume-quality.json` live cases for the compaction fixtures; no case checks a prose `decision` row, per D3. Per D6 (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md`): GP6 adds one case per `compactSummary` mode (`"host"`, `"none"`); added `LV-COMPACT-<agent>.e2e.mjs`, one live case per agent, run in M3.
+Changes (DECISIONS-r6): GP6 now carries the D1 open-error golden case; added `memory-r6-eval-local.json` and `memory-r6-resume-quality.json` live cases for the compaction fixtures; no case checks a prose `decision` row, per D3. Per D6 (`https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md`): GP6 adds one case per `compactSummary` mode (`"host"`, `"none"`); added `LV-COMPACT-<agent>.e2e.mjs`, one live case per agent, run in M3.
 
 Changes (DECISIONS-r7): GP5 adds one golden recall@5 case per query type (`decision`, `errorfix`, `timeline`), fixed to the measured BM25+RRF (k=60, no MMR) numbers; the existing `e2e/live/cases/memory-retrieval-local.json` live case is cited as the free deterministic check for the same numbers.
 
@@ -8,7 +8,7 @@ Changes (DECISIONS-r8): GP3 adds four golden cases for the Read-deny rule — un
 
 Owner: `tests` (see `00-architecture.md` §2). Scope: everything under `e2e/` except `e2e/live/cases/v1-migration-*.json` (owner: `v1-transition`, spec'd separately), plus the `tests/` v1 runner config. This module imports nothing from `src/` except the 131 KEEP-PASS files, which keep their existing `src/` imports (ADR-0003 r2, TECH-SPEC §6.1 hard rule).
 
-Sources: TECH-SPEC §6 (all), ADR-0003, ADR-0012, ADR-0017, DECISIONS-r4, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/TEST-TRIAGE-r2.md`, `e2e/live/run.mjs` (already on disk — this spec keeps its CLI contract), `00-architecture.md` §1 e2e/ table.
+Sources: TECH-SPEC §6 (all), ADR-0003, ADR-0012, ADR-0017, DECISIONS-r4, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/TEST-TRIAGE-r2.md`, `e2e/live/run.mjs` (already on disk — this spec keeps its CLI contract), `00-architecture.md` §1 e2e/ table.
 
 ## 1. File list, in build order
 
@@ -166,7 +166,7 @@ Error case: a case file missing `covers` → the loader (inside `run.mjs`, alrea
 **DECISIONS-r9 live case specs (T-specs).** One `e2e/live/cases/<id>.json` per id below, `kind: "agent"` unless noted; `covers` and `expect` per its own row in `DECISIONS-r9.md` §V (milestone, n, threshold, scorer there; this file fixes only the id → filename map so no implementer guesses a name):
 `e2e/live/cases/gs6-hook-budget.json` (T-GS6, `kind: "local"`, runs `hook-runner.mjs` bench, `jsonField: "p95Ms"`), `e2e/live/cases/case-b-index.json` (T-F1, `kind: "local"`), `e2e/live/cases/windows-grandchild-kill.json` (T-F5, `kind: "local"`, Windows only), `e2e/live/cases/no-fake-savings.json` (T-F3), `e2e/live/cases/route-switch.json` (T-ROUTE), `e2e/live/cases/parallel-batch.json` (T-PAR), `e2e/live/cases/subagent-cap.json` (T-SUB). Each id string inside its JSON file's `id` field is the bare id above (e.g. `"T-GS6"`), so a failing-case report line names the id directly, matching the §9 trace-id row below.
 
-**DECISIONS-r7 live case.** `e2e/live/cases/memory-retrieval-local.json` (kind `local`, free) runs `e2e/live/memory-retrieval/ci-smoke.mjs`, a deterministic recall@5 smoke check fixed to the DECISIONS-r7 measured values (BM25+RRF k=60; no MMR), over the 90-query fixture set from `e2e/live/memory-retrieval`. Covers `src/core/tools/search.ts` and `https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/`, so step mode runs it whenever those paths change. The GP5 golden cases for the `decision`/`errorfix`/`timeline` query types (§4 table) cite the same DECISIONS-r7 numbers.
+**DECISIONS-r7 live case.** `e2e/live/cases/memory-retrieval-local.json` (kind `local`, free) runs `e2e/live/memory-retrieval/ci-smoke.mjs`, a deterministic recall@5 smoke check fixed to the DECISIONS-r7 measured values (BM25+RRF k=60; no MMR), over the 90-query fixture set from `e2e/live/memory-retrieval`. Covers `src/core/tools/search.ts` and `https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/`, so step mode runs it whenever those paths change. The GP5 golden cases for the `decision`/`errorfix`/`timeline` query types (§4 table) cite the same DECISIONS-r7 numbers.
 
 ## 7. KEEP-PASS v1 runner
 
@@ -177,7 +177,7 @@ type KeepPassList = string[]; // 131 relative paths under tests/, session/, adap
 ```
 
 Steps to generate it:
-1. Read `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/TEST-TRIAGE-r2.md` §"Table per test file" source data (`tests-1.json`, `tests-2.json`, 209 rows).
+1. Read `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/TEST-TRIAGE-r2.md` §"Table per test file" source data (`tests-1.json`, `tests-2.json`, 209 rows).
 2. Filter rows with verdict `KEEP-PASS` (131 rows, per TEST-TRIAGE-r2 totals: `session/` 49, `adapters/` 30, `hooks/` 15, `tests/` 37).
 3. Write the 131 relative paths, sorted, to `tests/keep-pass.list.json`. This file is the single source of truth GS4's CI lint reads — do not re-derive the list at CI time from the markdown.
 
@@ -188,14 +188,14 @@ M0 step command (DECISIONS-r9 G5, exact string, no variant): `npx vitest run --c
 2. These files keep their existing `v1` `src/` import paths unchanged (TECH-SPEC §6.1 named exception) — `vitest.config.ts` does not remap import paths; the module paths these 131 files import must still exist at those paths in `src/` after the v2 rewrite, or the PR that moves a path updates the test in the same diff (TEST-TRIAGE-r2 §"QA round-1" rule).
 3. No other test file runs under this config; PORT/RETIRED files are not listed and are excluded by construction.
 
-CI lint (GS4, `.github/workflows/ci.yml` step, owned by `build-release` but reads this module's list): fail if any row in `TEST-TRIAGE-r2.md`'s 221-row ledger (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/v2-test-ledger.md`, TECH-SPEC §6.8) has no verdict, or if `e2e/` imports `src/` anywhere except the 131 KEEP-PASS paths.
+CI lint (GS4, `.github/workflows/ci.yml` step, owned by `build-release` but reads this module's list): fail if any row in `TEST-TRIAGE-r2.md`'s 221-row ledger (`https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/v2-test-ledger.md`, TECH-SPEC §6.8) has no verdict, or if `e2e/` imports `src/` anywhere except the 131 KEEP-PASS paths.
 
 Deletion gate (TECH-SPEC §6.8): v1 `tests/` (210 files) is deleted in one commit only when every ledger row has a verdict and GS1 (GP1–GP11 pass on 3 OS) holds. This module's file set already reflects the post-deletion state; the deletion commit itself is a `build-release`/repo-wide step, not a file this module owns.
 
 ## 8. CI matrix
 
 `.github/workflows/ci.yml` is owned by `build-release`, but its test job calls this module's files, so the contract is fixed here:
-1. Matrix: `{os: [macos-latest, ubuntu-latest, windows-latest]} × {node: ["24.15.0", "26.x"]}` — 24.15.0 is the S-NODE minimum (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`), 26.x is "current".
+1. Matrix: `{os: [macos-latest, ubuntu-latest, windows-latest]} × {node: ["24.15.0", "26.x"]}` — 24.15.0 is the S-NODE minimum (`https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`), 26.x is "current".
 2. Per cell: `npm`-free build (ADR-0002, GS7) → run `tests/vitest.config.ts` (KEEP-PASS) → run `e2e/cases/run.mjs` (GP1–GP11) → run `build/prompt-lint.mjs`.
 3. Stop the cell on first failing layer (TEST-TRIAGE-r2 exit gate: KEEP-PASS, then GP cases, then lint).
 4. Budget: ≤ 10 minutes wall-clock per OS (TECH-SPEC §6.6, tag **[P]**).
@@ -224,4 +224,4 @@ Every function in every other module's `impl/NN-*.md` file must name, in its own
 ## Changes
 
 - 2026-10-17: issue-row cases moved to 14a-issue-cases.md (147 cases); every issue-map row now has a verdict.
-- r9 (2026-10-16, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r9.md`, role S7): §6 adds the DECISIONS-r9 T-spec id-to-filename map (T-GS6, T-F1, T-F5, T-F3, T-ROUTE, T-PAR, T-SUB); §7 adds the exact G5 M0 command `npx vitest run --config tests/vitest.config.ts`; §9 adds a trace-id row for the same T-spec set; Assumptions A6 answers the GP3 fixture-recorder question — 0 of 40 fixtures exist, all must be captured live before any GP3 case runs; §4 GP3 row adds the E1-E5 v1-carve-out golden cases, the P4 parser-coverage golden cases (closes task item 8: `[[`/`((`/function-body/`case`/process-substitution/here-string/`VAR=` deny-or-allow cases), the V8 offline 25-fixture GP3 set, and the V17 `Read` glob-deny set; §4 GP5 row adds V23 (zod non-negative int rejection) and V24 (FTS5 diacritics-folding); §4 GP8 row adds V22 (project-cleanup PID/age case); §4 GP9 row adds V20 (idle-stdin CPU case); §4 GP10 row adds V18 (zero-call stats) and V19 (per-tool sum-to-total).
+- r9 (2026-10-16, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r9.md`, role S7): §6 adds the DECISIONS-r9 T-spec id-to-filename map (T-GS6, T-F1, T-F5, T-F3, T-ROUTE, T-PAR, T-SUB); §7 adds the exact G5 M0 command `npx vitest run --config tests/vitest.config.ts`; §9 adds a trace-id row for the same T-spec set; Assumptions A6 answers the GP3 fixture-recorder question — 0 of 40 fixtures exist, all must be captured live before any GP3 case runs; §4 GP3 row adds the E1-E5 v1-carve-out golden cases, the P4 parser-coverage golden cases (closes task item 8: `[[`/`((`/function-body/`case`/process-substitution/here-string/`VAR=` deny-or-allow cases), the V8 offline 25-fixture GP3 set, and the V17 `Read` glob-deny set; §4 GP5 row adds V23 (zod non-negative int rejection) and V24 (FTS5 diacritics-folding); §4 GP8 row adds V22 (project-cleanup PID/age case); §4 GP9 row adds V20 (idle-stdin CPU case); §4 GP10 row adds V18 (zero-call stats) and V19 (per-tool sum-to-total).

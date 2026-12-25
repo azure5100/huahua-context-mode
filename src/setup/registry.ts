@@ -158,7 +158,7 @@ const NATIVE_PLUGIN: Partial<Record<AgentId, NativePlugin>> = {
   codex: { bin: "codex", args: ["plugin", "list", "--json", "--marketplace", PLUGIN_MARKETPLACE_NAME], plugin: PLUGIN_ID, hooksVia: ".codex-plugin", skillsVia: path.join("codex", SKILLS_DIR_NAME), format: "codex-json", hookTrust: true },
   qwen: extensionPlugin("qwen", "qwen"),
   gemini: extensionPlugin("gemini", "gemini"),
-  // D-R44-ZCODE-NATIVE-1 (host audit zcode-1/2): `zcode plugins install context-mode@context-mode` lists as JSON; ZCode loads
+  // D-R44-ZCODE-NATIVE-1 (host audit zcode-1/2): `zcode plugins install huahua-context-mode@huahua-context-mode` lists as JSON; ZCode loads
   // <plugin>/.zcode-plugin/plugin.json (MCP server, hooks run with --agent zcode) and the package skills/.
   zcode: { bin: "zcode", args: ["plugins", "list", "--json"], plugin: PLUGIN_ID, hooksVia: ".zcode-plugin", skillsVia: SKILLS_DIR_NAME, format: "json",
     enable: ["plugins", "enable", PLUGIN_ID] },

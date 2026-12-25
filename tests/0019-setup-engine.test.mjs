@@ -26,7 +26,7 @@ import { parseHostConfig } from "../src/core/ops/host-config.ts";
   // serial: runSetup and runDoctor share in-process state; the tests fail when they overlap
 describe("ADR-0019 section 3: setup engine (setup, doctor, remove, spawn, lock, backup)", () => {
   // Spec: docs/architecture/adr/0019-interactive-setup-and-npm-channel.md section 3 (setup flow) and Owner decisions D3, D4;
-  // https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/setup/S-V1.md (v1 entries). E2E style: temp HOME, a fake package dir (server.mjs answers MCP
+  // https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/setup/S-V1.md (v1 entries). E2E style: temp HOME, a fake package dir (server.mjs answers MCP
   // initialize + tools/list, hook.mjs answers a hook call), fake agent binaries on a temp PATH.
 
 
@@ -348,7 +348,7 @@ rl.on("line", (l) => {
     const s = sandbox(t);
     const state = path.join(s.root, "claude.state");
     fakeClaude(s.root, s.bin, `case "$1 $2" in
-  "plugin list") if [ -f "${state}" ]; then echo "context-mode@context-mode 2.0.0"; fi ;;
+  "plugin list") if [ -f "${state}" ]; then echo "huahua-context-mode@huahua-context-mode 2.0.0"; fi ;;
   "plugin install") touch "${state}" ;;
 esac
 exit 0`);
@@ -565,14 +565,14 @@ exit 0`);
     const state = path.join(s.root, "claude.state");
     fakeClaude(s.root, s.bin, `echo "$@" >> "${log}"
 case "$1 $2" in
-  "plugin list") if [ -f "${state}" ]; then echo "context-mode@context-mode 2.0.0"; fi ;;
+  "plugin list") if [ -f "${state}" ]; then echo "huahua-context-mode@huahua-context-mode 2.0.0"; fi ;;
   "plugin install") touch "${state}" ;;
 esac
 exit 0`);
     const res = await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["claude-code", "gemini"], runId: "r" });
     const byId = Object.fromEntries(res.agents.map((a) => [a.id, a]));
     assert.equal(byId["claude-code"].status, "PASS", JSON.stringify(byId["claude-code"], null, 2));
-    assert.ok(readFileSync(log, "utf8").includes("plugin install context-mode@context-mode"));
+    assert.ok(readFileSync(log, "utf8").includes("plugin install huahua-context-mode@huahua-context-mode"));
     assert.ok(byId["claude-code"].checks.find((c) => c.name === "list").ok);
     assert.equal(byId.gemini.status, "SKIPPED");
     assert.match(byId.gemini.reason, /not on PATH/);
@@ -580,7 +580,7 @@ exit 0`);
   });
 
   const CLAUDE_FAKE = (state) => `case "$1 $2" in
-  "plugin list") if [ -f "${state}" ]; then echo "context-mode@context-mode 2.0.0"; fi ;;
+  "plugin list") if [ -f "${state}" ]; then echo "huahua-context-mode@huahua-context-mode 2.0.0"; fi ;;
   "plugin install") touch "${state}" ;;
 esac
 exit 0`;
@@ -1303,7 +1303,7 @@ exit 0`);
     const s = sandbox(t);
     const log = path.join(s.root, "qwen.log");
     fakeQwenR129(s, log);
-    put(path.join(QWEN_EXT_R129(s), ".qwen-extension-install.json"), JSON.stringify({ source: "https://github.com/mksglu/context-mode", type: "git" }));
+    put(path.join(QWEN_EXT_R129(s), ".qwen-extension-install.json"), JSON.stringify({ source: "https://github.com/azure5100/huahua-context-mode", type: "git" }));
     put(path.join(QWEN_EXT_R129(s), "qwen-extension.json"), JSON.stringify({ name: "context-mode", version: "2.0.0" }));
     const res = await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["qwen"], runId: "r" });
     const a = res.agents[0];
@@ -1324,17 +1324,17 @@ exit 0`);
   const CC_PLUGINS_1508 = (s) => path.join(s.home, ".claude", "plugins", "installed_plugins.json");
   const CC_SETTINGS_1508 = (s) => path.join(s.home, ".claude", "settings.json");
   const CC_CACHE_1508 = (s) => path.join(s.home, ".claude", "plugins", "cache", "context-mode", "context-mode", "2.0.0");
-  const ccRecord1508 = (s) => JSON.stringify({ version: 2, plugins: { "context-mode@context-mode": [{ scope: "user", installPath: CC_CACHE_1508(s), version: "2.0.0",
+  const ccRecord1508 = (s) => JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: CC_CACHE_1508(s), version: "2.0.0",
     installedAt: "2026-01-01T00:00:00.000Z", lastUpdated: "2026-01-01T00:00:00.000Z", entryDeclarations: { strict: true, relativeSource: "./" } }] } }, null, 2);
   const ccSettings1508 = (enabled) => JSON.stringify({ extraKnownMarketplaces: { "context-mode": { source: { source: "directory", path: "/x" } } },
-    enabledPlugins: enabled === undefined ? {} : { "context-mode@context-mode": enabled } }, null, 2);
+    enabledPlugins: enabled === undefined ? {} : { "huahua-context-mode@huahua-context-mode": enabled } }, null, 2);
   /** Claude Code as 2.1.346 keeps it on disk; `plugin list` is killed at the budget before it prints. */
   function fakeClaude1508(s, log) {
     const ip = CC_PLUGINS_1508(s);
     const st = CC_SETTINGS_1508(s);
     fakeClaude(s.root, s.bin, `echo "$@" >> "${log}"
 case "$1 $2" in
-  "plugin list") sleep 12; if grep -q "context-mode@context-mode" "${ip}" 2>/dev/null; then printf '%s\\n' "Installed plugins:" "" "  ❯ context-mode@context-mode" "    Version: 2.0.0" "    Scope: user" "    Status: ✔ enabled"; fi ;;
+  "plugin list") sleep 12; if grep -q "huahua-context-mode@huahua-context-mode" "${ip}" 2>/dev/null; then printf '%s\\n' "Installed plugins:" "" "  ❯ huahua-context-mode@huahua-context-mode" "    Version: 2.0.0" "    Scope: user" "    Status: ✔ enabled"; fi ;;
   "plugin marketplace") mkdir -p "${path.dirname(st)}"; [ -f "${st}" ] || printf '%s' '${ccSettings1508()}' > "${st}" ;;
   "plugin install") mkdir -p "${CC_CACHE_1508(s)}" "${path.dirname(ip)}"; printf '%s' '${ccRecord1508(s)}' > "${ip}"; printf '%s' '${ccSettings1508(true)}' > "${st}" ;;
   "plugin uninstall") printf '%s' '{"version":2,"plugins":{}}' > "${ip}"; printf '%s' '${ccSettings1508()}' > "${st}" ;;
@@ -1357,13 +1357,13 @@ exit 0`);
     assert.equal(a.status, "PASS", JSON.stringify(a, null, 2));
     assert.ok(!a.rolledBack, JSON.stringify(a, null, 2));
     const ran = readFileSync(log, "utf8");
-    assert.ok(ran.includes("plugin install context-mode@context-mode"), ran);
+    assert.ok(ran.includes("plugin install huahua-context-mode@huahua-context-mode"), ran);
     assert.ok(!ran.includes("plugin uninstall"), ran);
     const list = a.checks.find((c) => c.name === "list");
     assert.ok(list && list.ok && list.warn, JSON.stringify(a.checks));
     assert.ok(list.detail.includes("claude plugin list did not answer in 10 s") && list.detail.includes(ip), list.detail);
     assert.ok(a.checks.find((c) => c.name === "hook-registered")?.ok, JSON.stringify(a.checks));
-    assert.equal(JSON.parse(readFileSync(ip, "utf8")).plugins["context-mode@context-mode"][0].installPath, CC_CACHE_1508(s));
+    assert.equal(JSON.parse(readFileSync(ip, "utf8")).plugins["huahua-context-mode@huahua-context-mode"][0].installPath, CC_CACHE_1508(s));
   });
 
   test("[#1508] setup: a claude plugin list killed at the budget over a good install runs no install and no uninstall; the user's install stays as it was (ADR-0019 s3)", SKIP_SH_1413, async (t) => {
@@ -1379,7 +1379,7 @@ exit 0`);
     const ran = readFileSync(log, "utf8");
     assert.ok(!ran.includes("plugin install") && !ran.includes("plugin uninstall"), ran);
     assert.equal(readFileSync(ip, "utf8"), before);
-    assert.equal(JSON.parse(readFileSync(CC_SETTINGS_1508(s), "utf8")).enabledPlugins["context-mode@context-mode"], true);
+    assert.equal(JSON.parse(readFileSync(CC_SETTINGS_1508(s), "utf8")).enabledPlugins["huahua-context-mode@huahua-context-mode"], true);
   });
 
   test("[#1508] doctor: a claude plugin list killed at the budget is never a PASS by itself; Claude Code's own record on disk decides (D-DOC-D3-SCOPE-1, D-CC-HOOKS-RUN-1)", SKIP_SH_1413, async (t) => {
@@ -1398,7 +1398,7 @@ exit 0`);
     ccInstalled1508(s, false);
     const off = (await runDoctor(opts)).agents[0];
     assert.equal(off.status, "FAIL", JSON.stringify(off, null, 2));
-    assert.ok(off.reason.includes("hook-enabled") && off.reason.includes("claude plugin enable context-mode@context-mode"), off.reason);
+    assert.ok(off.reason.includes("hook-enabled") && off.reason.includes("claude plugin enable huahua-context-mode@huahua-context-mode"), off.reason);
     ccInstalled1508(s);
     rmSync(CC_CACHE_1508(s), { recursive: true, force: true });
     const gone = (await runDoctor(opts)).agents[0];
@@ -1408,7 +1408,7 @@ exit 0`);
   // #1519 (real Claude Code 2.1.346, temp HOME, 2.2.20 and main): a setup that rolled back left the context-mode
   // marketplace behind: settings.json kept extraKnownMarketplaces.context-mode and known_marketplaces.json kept it.
   // `claude plugin marketplace add <dir>` writes both; over a context-mode marketplace with another source it points it at
-  // the new one ("To undo, add the previous source again"); `claude plugin marketplace remove context-mode` clears both.
+  // the new one ("To undo, add the previous source again"); `claude plugin marketplace remove huahua-context-mode` clears both.
   // ADR-0019 s3 step 7: a failed agent is rolled back, with the host's own commands (D-1476-PI-UNDO-1). Each install
   // command gets its own undo, so a rollback after `marketplace add` puts the marketplace back as the user had it.
   const CC_KNOWN_1519 = (s) => path.join(s.home, ".claude", "plugins", "known_marketplaces.json");
@@ -1426,7 +1426,7 @@ const put = (f, v) => { mkdirSync(path.dirname(f), { recursive: true }); writeFi
 const st = ${JSON.stringify(st)}, ip = ${JSON.stringify(ip)}, km = ${JSON.stringify(CC_KNOWN_1519(s))};
 const cmd = a.slice(0, 3).join(" ");
 if (a[0] === "plugin" && a[1] === "list") {
-  if (existsSync(ip) && JSON.stringify(read(ip, {})).includes("context-mode@context-mode")) console.log(["Installed plugins:", "", "  ❯ context-mode@context-mode", "    Version: 2.0.0", "    Scope: user", "    Status: ✔ enabled"].join("\\n"));
+  if (existsSync(ip) && JSON.stringify(read(ip, {})).includes("huahua-context-mode@huahua-context-mode")) console.log(["Installed plugins:", "", "  ❯ huahua-context-mode@huahua-context-mode", "    Version: 2.0.0", "    Scope: user", "    Status: ✔ enabled"].join("\\n"));
 } else if (cmd === "plugin marketplace add") {
   const s = read(st, {}); const k = read(km, {});
   s.extraKnownMarketplaces = { ...(s.extraKnownMarketplaces ?? {}), "context-mode": { source: { source: "directory", path: a[3] } } };
@@ -1441,10 +1441,10 @@ if (a[0] === "plugin" && a[1] === "list") {
   if (${failInstall ? "true" : "false"}) { console.error("Failed to install plugin"); process.exit(1); }
   mkdirSync(${JSON.stringify(CC_CACHE_1508(s))}, { recursive: true });
   put(ip, JSON.parse(${JSON.stringify(ccRecord1508(s))}));
-  const s = read(st, {}); s.enabledPlugins = { ...(s.enabledPlugins ?? {}), "context-mode@context-mode": true }; put(st, s);
+  const s = read(st, {}); s.enabledPlugins = { ...(s.enabledPlugins ?? {}), "huahua-context-mode@huahua-context-mode": true }; put(st, s);
 } else if (a[0] === "plugin" && a[1] === "uninstall") {
   put(ip, { version: 2, plugins: {} });
-  const s = read(st, {}); if (s.enabledPlugins) delete s.enabledPlugins["context-mode@context-mode"]; put(st, s);
+  const s = read(st, {}); if (s.enabledPlugins) delete s.enabledPlugins["huahua-context-mode@huahua-context-mode"]; put(st, s);
 }
 `);
     fakeClaude(s.root, s.bin, `exec "${process.execPath}" "${js}" "$@"`);
@@ -1499,7 +1499,7 @@ if (a[0] === "plugin" && a[1] === "list") {
     assert.deepEqual(ccMarket1519(st), { source: { source: "directory", path: s.pkgDir } });
     assert.equal(runRemove({ home: s.home, env: s.env }).exitCode, 0);
     const ran = readFileSync(log, "utf8");
-    assert.ok(ran.includes("plugin uninstall context-mode@context-mode") && ran.includes("plugin marketplace remove context-mode"), ran);
+    assert.ok(ran.includes("plugin uninstall huahua-context-mode@huahua-context-mode") && ran.includes("plugin marketplace remove context-mode"), ran);
     assert.equal(ccMarket1519(st), undefined, readFileSync(st, "utf8"));
     assert.equal(JSON.parse(readFileSync(st, "utf8")).theme, "dark");
   });
@@ -1808,7 +1808,7 @@ exit 0`);
     const a = res.agents[0];
     assert.equal(a.status, "FAIL", JSON.stringify(a, null, 2));
     assert.ok(a.reason.includes(gone), `the missing link source: ${a.reason}`);
-    assert.ok(a.fix?.includes("qwen extensions uninstall context-mode"), `qwen's own uninstall step: ${a.fix}`);
+    assert.ok(a.fix?.includes("qwen extensions uninstall huahua-context-mode"), `qwen's own uninstall step: ${a.fix}`);
     assert.ok(a.fix?.includes(path.join(gone, "qwen-extension.json")), `the manifest qwen needs back at the source: ${a.fix}`);
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["qwen"] });
     assert.ok(doc.agents[0].reason?.includes(gone), `doctor names the missing link source: ${JSON.stringify(doc.agents[0], null, 2)}`);
@@ -2217,7 +2217,7 @@ exit 0`);
   // D-US-1 (upgrade-sync): Claude Code runs a copy of the package under ~/.claude/plugins/cache/<mp>/context-mode/<version>
   // and records it in ~/.claude/plugins/installed_plugins.json. npm i -g does not refresh that copy.
   function installedPlugins(home, version) {
-    return JSON.stringify({ version: 2, plugins: { "context-mode@context-mode": [{ scope: "user", installPath: path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode", version), version }] } });
+    return JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode", version), version }] } });
   }
 
   test("[US] claude-code: a plugin copy older than the installed package is a doctor FAIL naming both versions; setup runs claude plugin update", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
@@ -2228,7 +2228,7 @@ exit 0`);
     const ip = path.join(s.home, ".claude", "plugins", "installed_plugins.json");
     fakeClaude(s.root, s.bin, `echo "$@" >> "${log}"
 case "$1 $2" in
-  "plugin list") if [ -f "${state}" ]; then echo "context-mode@context-mode"; fi ;;
+  "plugin list") if [ -f "${state}" ]; then echo "huahua-context-mode@huahua-context-mode"; fi ;;
   "plugin install"|"plugin update") touch "${state}"; mkdir -p "${path.dirname(ip)}"; cp "${want}" "${ip}" ;;
 esac
 exit 0`);
@@ -2241,12 +2241,12 @@ exit 0`);
     writeFileSync(path.join(s.pkgDir, "package.json"), JSON.stringify({ name: "context-mode", version: "2.0.1" }));
     const stale = await runDoctor(opts);
     assert.equal(stale.agents[0].status, "FAIL");
-    assert.equal(stale.agents[0].reason, "copy: Claude Code runs context-mode 2.0.0, the installed package is 2.0.1; run claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode");
+    assert.equal(stale.agents[0].reason, "copy: Claude Code runs context-mode 2.0.0, the installed package is 2.0.1; run claude plugin marketplace update huahua-context-mode && claude plugin update huahua-context-mode@huahua-context-mode");
     writeFileSync(want, installedPlugins(s.home, "2.0.1"));
     writeFileSync(log, "");
     const fixed = await runSetup({ ...opts, runId: "r2" });
     assert.equal(fixed.agents[0].status, "PASS", JSON.stringify(fixed.agents[0], null, 2));
-    assert.ok(readFileSync(log, "utf8").includes("plugin update context-mode@context-mode"), readFileSync(log, "utf8"));
+    assert.ok(readFileSync(log, "utf8").includes("plugin update huahua-context-mode@huahua-context-mode"), readFileSync(log, "utf8"));
     assert.equal(readFileSync(log, "utf8").includes("plugin install"), false, "a listed plugin is updated, not installed again");
     assert.ok(fixed.agents[0].checks.find((c) => c.name === "copy").ok);
     assert.equal((await runDoctor(opts)).agents[0].status, "PASS");
@@ -2274,7 +2274,7 @@ exit 0`);
     writeFileSync(want, installedPlugins(s.profile, "2.0.0"));
     fakeClaude(s.root, s.bin, `echo "HOME=$HOME $@" >> "${log}"
 case "$1 $2" in
-  "plugin list") echo "context-mode@context-mode" ;;
+  "plugin list") echo "huahua-context-mode@huahua-context-mode" ;;
   "plugin update") cp "${want}" "${ip}" ;;
 esac
 exit 0`);
@@ -2283,10 +2283,10 @@ exit 0`);
     assert.equal(res.agents[0].rolledBack, undefined);
     const lines = readFileSync(log, "utf8").split("\n");
     const market = lines.findIndex((l) => l.endsWith("plugin marketplace update context-mode"));
-    const update = lines.findIndex((l) => l.endsWith("plugin update context-mode@context-mode"));
+    const update = lines.findIndex((l) => l.endsWith("plugin update huahua-context-mode@huahua-context-mode"));
     assert.ok(market >= 0 && update > market, "marketplace update runs before plugin update: " + lines.join("|"));
     assert.ok(lines[update].startsWith(`HOME=${s.profile} `), "the update runs with the profile HOME: " + lines[update]);
-    assert.equal(JSON.parse(readFileSync(ip, "utf8")).plugins["context-mode@context-mode"][0].version, "2.0.0");
+    assert.equal(JSON.parse(readFileSync(ip, "utf8")).plugins["huahua-context-mode@huahua-context-mode"][0].version, "2.0.0");
     assert.ok(res.agents[0].checks.find((c) => c.name === "copy").ok);
   });
 
@@ -2294,7 +2294,7 @@ exit 0`);
     const s = orca(t);
     const ip = put(path.join(s.profile, ".claude", "plugins", "installed_plugins.json"), installedPlugins(s.profile, "1.0.169"));
     fakeClaude(s.root, s.bin, `case "$1 $2" in
-  "plugin list") echo "context-mode@context-mode" ;;
+  "plugin list") echo "huahua-context-mode@huahua-context-mode" ;;
   "plugin marketplace") echo "network down" >&2; exit 1 ;;
   "plugin update") echo "network down" >&2; exit 1 ;;
 esac
@@ -2306,12 +2306,12 @@ exit 0`);
     assert.equal(copy.warn, true);
     assert.match(copy.detail, /still runs context-mode 1\.0\.169, the installed package is 2\.0\.0/);
     assert.match(copy.detail, /network down/);
-    assert.ok(copy.detail.endsWith("run claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode"), copy.detail);
-    assert.equal(JSON.parse(readFileSync(ip, "utf8")).plugins["context-mode@context-mode"][0].version, "1.0.169");
+    assert.ok(copy.detail.endsWith("run claude plugin marketplace update huahua-context-mode && claude plugin update huahua-context-mode@huahua-context-mode"), copy.detail);
+    assert.equal(JSON.parse(readFileSync(ip, "utf8")).plugins["huahua-context-mode@huahua-context-mode"][0].version, "1.0.169");
     // doctor tells the truth: the old copy is a FAIL with the same commands.
     const doc = await runDoctor({ home: s.profile, pkgDir: s.pkgDir, env: s.env, agents: ["claude-code"] });
     assert.equal(doc.agents[0].status, "FAIL");
-    assert.match(doc.agents[0].reason, /^copy: Claude Code runs context-mode 1\.0\.169, the installed package is 2\.0\.0; run claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode/);
+    assert.match(doc.agents[0].reason, /^copy: Claude Code runs context-mode 1\.0\.169, the installed package is 2\.0\.0; run claude plugin marketplace update huahua-context-mode && claude plugin update huahua-context-mode@huahua-context-mode/);
   });
 
   test("[US] claude-code (#1338): a CLAUDE_CONFIG_DIR profile is read for the copy and named in the fix commands", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
@@ -2320,14 +2320,14 @@ exit 0`);
     const ip = path.join(cfg, "plugins", "installed_plugins.json");
     put(ip, installedPlugins(s.home, "1.0.169"));
     fakeClaude(s.root, s.bin, `case "$1 $2" in
-  "plugin list") echo "context-mode@context-mode" ;;
+  "plugin list") echo "huahua-context-mode@huahua-context-mode" ;;
 esac
 exit 0`);
     const env = { ...s.env, CLAUDE_CONFIG_DIR: cfg };
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env, agents: ["claude-code"] });
     assert.equal(doc.agents[0].status, "FAIL");
     const q = `CLAUDE_CONFIG_DIR='${cfg}' `;
-    assert.ok(doc.agents[0].reason.endsWith(`run ${q}claude plugin marketplace update context-mode && ${q}claude plugin update context-mode@context-mode`), doc.agents[0].reason);
+    assert.ok(doc.agents[0].reason.endsWith(`run ${q}claude plugin marketplace update huahua-context-mode && ${q}claude plugin update huahua-context-mode@huahua-context-mode`), doc.agents[0].reason);
   });
 
   // #1434 (D-US-1 order): the Claude Code plugin copy is 2.2.4 and the npm global package is 2.1.5. The plugin is the newer
@@ -2340,7 +2340,7 @@ exit 0`);
     writeFileSync(path.join(s.pkgDir, "package.json"), JSON.stringify({ name: "context-mode", version: "2.1.5" }));
     fakeClaude(s.root, s.bin, `echo "$@" >> "${log}"
 case "$1 $2" in
-  "plugin list") echo "context-mode@context-mode" ;;
+  "plugin list") echo "huahua-context-mode@huahua-context-mode" ;;
 esac
 exit 0`);
     const opts = { home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["claude-code"] };
@@ -2363,7 +2363,7 @@ exit 0`);
     assert.ok(scopy?.ok && scopy.warn && scopy.detail.includes("npm install -g context-mode@"), JSON.stringify(scopy));
   });
 
-  // D-NI-CODEX-DOCTOR-1 (ADR-0023): `codex plugin add context-mode@context-mode` installs the npm package as a Codex plugin.
+  // D-NI-CODEX-DOCTOR-1 (ADR-0023): `codex plugin add huahua-context-mode@huahua-context-mode` installs the npm package as a Codex plugin.
   // The plugin ships the MCP server, hooks (.codex-plugin) and skills (codex/skills); setup writes nothing under ~/.codex.
   // Live run (codex-cli 0.156.1, temp HOME): codex plugin list showed "installed, enabled", doctor said "not set up".
   // D-1322-LIST-SIZE-1: doctor reads `codex plugin list --json` (codex-rs/cli/src/plugin_cmd.rs JsonPluginListOutput).
@@ -2372,7 +2372,7 @@ exit 0`);
     installed: true, enabled, source: { source: "local", path: "/x" }, installPolicy: "AVAILABLE", authPolicy: "ON_INSTALL" });
   const codexListJson = (installed) => JSON.stringify({ installed, available: [] }, null, 2);
   const CODEX_PLUGIN_FAKE = (status) => `case "$1 $2" in
-  "plugin list") printf '%s\\n' '${codexListJson([codexEntry("context-mode@context-mode", status === "installed, enabled")])}' ;;
+  "plugin list") printf '%s\\n' '${codexListJson([codexEntry("huahua-context-mode@huahua-context-mode", status === "installed, enabled")])}' ;;
   "mcp list") echo "context-mode  node  ./server.mjs --agent codex  enabled" ;;
 esac
 exit 0`;
@@ -2400,7 +2400,7 @@ exit 0`;
   // D-1322-LIST-SIZE-1 (#1322, codex 0.165.0): `codex plugin list` printed about 2.16 MB (every marketplace plugin); the
   // read stopped at 1 MiB (ENOBUFS), doctor took the plugin as absent and named the old data dir: "old context-mode entry".
   function codexBigList(s) {
-    const rows = [codexEntry("context-mode@context-mode", true)];
+    const rows = [codexEntry("huahua-context-mode@huahua-context-mode", true)];
     for (let i = 0; i < 7000; i++) rows.push(codexEntry(`other-${i}@market`, true));
     const list = put(path.join(s.root, "codex-list.json"), `${codexListJson(rows)}\n`);
     assert.ok(readFileSync(list).length > 2_000_000, "the fixture is over 1 MiB, as the reporter's 2.16 MB list");
@@ -2425,12 +2425,12 @@ exit 0`);
   test("[D-1322-LIST-SIZE-1] doctor: a codex plugin list that stops after it names the plugin reports the list command, not an old entry", SKIP_SH_EARLY, async (t) => {
     const s = sandbox(t);
     codexBigList(s);
-    fakeBin(s.root, "codex", `printf '{"installed":[{"pluginId":"context-mode@context-mode","installed":true,"enabled":true},'
+    fakeBin(s.root, "codex", `printf '{"installed":[{"pluginId":"huahua-context-mode@huahua-context-mode","installed":true,"enabled":true},'
 kill -9 $$`);
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["codex"] });
     const a = doc.agents[0];
     assert.equal(a.status, "FAIL", JSON.stringify(a, null, 2));
-    assert.equal(a.reason, "codex plugin list --json --marketplace context-mode stopped before it finished (SIGKILL); it names context-mode@context-mode, run codex plugin list --json --marketplace context-mode in a terminal");
+    assert.equal(a.reason, "codex plugin list --json --marketplace context-mode stopped before it finished (SIGKILL); it names huahua-context-mode@huahua-context-mode, run codex plugin list --json --marketplace context-mode in a terminal");
     assert.equal(existsSync(path.join(s.home, ".codex", "config.toml")), false, "doctor writes nothing");
   });
 
@@ -2442,8 +2442,8 @@ kill -9 $$`);
     cpSync(path.join(import.meta.dirname, "..", "skills"), path.join(s.pkgDir, "codex", "skills"), { recursive: true });
     fakeBin(s.root, "codex", `echo "$*" >> "${log}"
 case "$*" in
-  "plugin list --json --marketplace context-mode") ${scoped} printf '%s\\n' '${codexListJson([codexEntry("context-mode@context-mode", true)])}' ;;
-  "plugin list --json") sleep 12; printf '%s\\n' '${codexListJson([codexEntry("context-mode@context-mode", true)])}' ;;
+  "plugin list --json --marketplace context-mode") ${scoped} printf '%s\\n' '${codexListJson([codexEntry("huahua-context-mode@huahua-context-mode", true)])}' ;;
+  "plugin list --json") sleep 12; printf '%s\\n' '${codexListJson([codexEntry("huahua-context-mode@huahua-context-mode", true)])}' ;;
   "mcp list") echo "context-mode  node  ./server.mjs --agent codex  enabled" ;;
 esac
 exit 0`);
@@ -2472,7 +2472,7 @@ exit 0`);
     assert.equal(readFileSync(toml, "utf8"), CODEX_V1, "doctor writes nothing");
   });
 
-  // D-NI-CODEX-TRUST-1: after `codex plugin add context-mode@context-mode` Codex 0.156.1 lists the plugin hooks "untrusted"
+  // D-NI-CODEX-TRUST-1: after `codex plugin add huahua-context-mode@huahua-context-mode` Codex 0.156.1 lists the plugin hooks "untrusted"
   // (hooks/list: key "<plugin>:.codex-plugin/hooks.json:<event>:0:0", currentHash) and never runs them. A
   // [hooks.state."<key>"] trusted_hash = <currentHash> entry in $CODEX_HOME/config.toml flips them to "trusted" (live probe).
   // The fake app-server below behaves like the real one: it answers over a held-open stdin and exits when stdin closes.
@@ -2480,7 +2480,7 @@ exit 0`);
     const app = put(path.join(s.root, "fake-app-server.mjs"), FAKE_APP_SERVER);
     cpSync(path.join(import.meta.dirname, "..", "skills"), path.join(s.pkgDir, "codex", "skills"), { recursive: true });
     fakeBin(s.root, "codex", `case "$1" in
-  plugin) printf '%s\\n' '${codexListJson([codexEntry("context-mode@context-mode", true)])}' ;;
+  plugin) printf '%s\\n' '${codexListJson([codexEntry("huahua-context-mode@huahua-context-mode", true)])}' ;;
   app-server) exec "${NODE}" "${app}" ;;
 esac
 exit 0`);
@@ -2924,7 +2924,7 @@ exit 0`);
   test("[#1566] setup and doctor: a gemini extensions list killed at the budget over the copy `gemini extensions install` left checks that copy on disk; the list check is a WARN that names the timeout (D-1378-GEMINI-DISK-1)", geminiDiskSkip, async (t) => {
     const s = sandbox(t);
     const { ext, log } = geminiDiskExt(s, undefined, "sleep 12");
-    put(path.join(ext, ".gemini-extension-install.json"), JSON.stringify({ source: "https://github.com/mksglu/context-mode", type: "git" }));
+    put(path.join(ext, ".gemini-extension-install.json"), JSON.stringify({ source: "https://github.com/azure5100/huahua-context-mode", type: "git" }));
     const res = await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"], runId: "r" });
     const a = res.agents[0];
     assert.equal(a.status, "PASS", JSON.stringify(a, null, 2));
@@ -2942,7 +2942,7 @@ exit 0`);
   });
 
   // D-R44-ZCODE-NATIVE-1 (host audit zcode-1/2): `zcode plugins install` lists as JSON; setup writes nothing, doctor passes.
-  const ZC_LIST = (enabled, agent) => JSON.stringify([{ id: "context-mode@context-mode", enabled, hookDetails: [{ event: "PreToolUse", command: `node "\${CLAUDE_PLUGIN_ROOT}/hook.mjs" --agent ${agent}` }] }]);
+  const ZC_LIST = (enabled, agent) => JSON.stringify([{ id: "huahua-context-mode@huahua-context-mode", enabled, hookDetails: [{ event: "PreToolUse", command: `node "\${CLAUDE_PLUGIN_ROOT}/hook.mjs" --agent ${agent}` }] }]);
   const ZC_FAKE = (json, log) => `echo "$@" >> "${log}"\ncase "$1 $2" in\n  "plugins list") printf '%s' '${json}' ;;\nesac\nexit 0`;
   test("[D-R44-ZCODE-NATIVE-1] doctor and setup: a native zcode plugin install passes and setup writes nothing", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
     const s = sandbox(t);
@@ -2964,11 +2964,11 @@ exit 0`);
     fakeBin(s.root, "zcode", ZC_FAKE(ZC_LIST(false, "zcode"), log));
     let doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["zcode"] });
     assert.equal(doc.agents[0].status, "FAIL");
-    assert.equal(doc.agents[0].reason, "context-mode is installed but disabled in zcode, run zcode plugins enable context-mode@context-mode");
+    assert.equal(doc.agents[0].reason, "context-mode is installed but disabled in zcode, run zcode plugins enable huahua-context-mode@huahua-context-mode");
     fakeBin(s.root, "zcode", ZC_FAKE(ZC_LIST(true, "claude-code"), log));
     doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["zcode"] });
     assert.equal(doc.agents[0].status, "FAIL", JSON.stringify(doc.agents[0], null, 2));
-    assert.ok(doc.agents[0].reason.includes("zcode plugins update context-mode@context-mode"), doc.agents[0].reason);
+    assert.ok(doc.agents[0].reason.includes("zcode plugins update huahua-context-mode@huahua-context-mode"), doc.agents[0].reason);
   });
 
   // #1510 (linux-x64, 2.2.20): "zcode FAIL | zcode plugins list --json did not answer in 10 s (timeout); run it in a
@@ -2985,7 +2985,7 @@ exit 0`);
     const installPath = path.join(s.home, ".zcode", "cli", "plugins", "cache", "context-mode", "context-mode", "2.0.0");
     cpSync(s.pkgDir, installPath, { recursive: true });
     generateManifests(installPath);
-    put(ZC_RECORD_1510(s), JSON.stringify({ plugins: [{ id: "context-mode@context-mode", installPath, marketplace: "context-mode" }] }, null, 2));
+    put(ZC_RECORD_1510(s), JSON.stringify({ plugins: [{ id: "huahua-context-mode@huahua-context-mode", installPath, marketplace: "context-mode" }] }, null, 2));
     return installPath;
   }
 

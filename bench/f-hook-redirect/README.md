@@ -97,7 +97,7 @@ It starts like this:
 ```text
 # Fixture source
 
-Copied byte for byte from github.com/mksglu/context-mode at commit
+Copied byte for byte from github.com/azure5100/huahua-context-mode at commit
 90af14e34bf35120c3310f7a75f54fa99d2cabba (origin/main):
 
 - `tests/fixtures/*` (15 files) -> `bench/fixtures/data/`
@@ -111,7 +111,7 @@ First 8 of 24 lines. Lines over 160 characters are cut.
 ```text
 # Fixture source
 
-Copied byte for byte from github.com/mksglu/context-mode at commit
+Copied byte for byte from github.com/azure5100/huahua-context-mode at commit
 90af14e34bf35120c3310f7a75f54fa99d2cabba (origin/main):
 
 - `tests/fixtures/*` (15 files) -> `bench/fixtures/data/`

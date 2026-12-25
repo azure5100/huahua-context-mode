@@ -170,7 +170,7 @@ Call counts include ToolSearch calls. Without them the medians are repo-research
 ## Verify it yourself
 
 ```
-git clone --branch v2-design https://github.com/mksglu/context-mode.git
+git clone --branch v2-design https://github.com/azure5100/huahua-context-mode.git
 cd context-mode/bench/evidence/try-it
 node analyze.mjs --check   # exit 0: ab.json and index.json match the run files
 node analyze.mjs           # writes them again and prints one line per prompt and per claim

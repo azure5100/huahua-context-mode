@@ -29,7 +29,7 @@ export const TYPE_LABELS = {
 };
 export const DUPLICATE_LABEL = { name: "duplicate", color: "cfd3d7", description: "This issue or pull request already exists" };
 export const OLD_LABELS = ["has-report", "no-report", "needs-report"]; // labels of the first intake check
-export const GUIDE_URL = "https://github.com/mksglu/context-mode/blob/main/.github/AGENT_ISSUE.md";
+export const GUIDE_URL = "https://github.com/azure5100/huahua-context-mode/blob/main/.github/AGENT_ISSUE.md";
 
 /** The one intake comment for a score: the status, a checklist of the missing items, secret notes. */
 export function commentBody(result, duplicateOf = null) {

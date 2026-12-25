@@ -190,7 +190,7 @@ function manifestFor(row: AdapterRow, version: string): [string, JsonObject] | n
 // name, version, bin (no "./": npm 11 strips it), type, engines, files = the release tree, and the Pi key that
 // D-FU-RM-PI-1 needs (Pi reads "pi".extensions/skills from the package dir). No dependencies, no scripts, no
 // private: an npm or Pi install of the tree runs nothing.
-// ADR-0023 (D-NI-CODEX-1): `codex plugin add context-mode@context-mode` installs the npm tarball and reads
+// ADR-0023 (D-NI-CODEX-1): `codex plugin add huahua-context-mode@huahua-context-mode` installs the npm tarball and reads
 // .codex-plugin/plugin.json from its root. Hooks name the bundle by ${PLUGIN_ROOT}; the server keeps the v1 form
 // (cwd "." = plugin root, relative bundle path). Skills ship pre-rendered with the codex tool names.
 const CODEX_PLUGIN_DIR = ".codex-plugin";
@@ -210,7 +210,7 @@ function codexPlugin(row: AdapterRow, version: string): [string, JsonObject][] {
   ];
 }
 
-// D-R44-ZCODE-PLUGIN-1 (host audit zcode-1): `zcode plugins install context-mode@context-mode` reads .zcode-plugin/plugin.json
+// D-R44-ZCODE-PLUGIN-1 (host audit zcode-1): `zcode plugins install huahua-context-mode@huahua-context-mode` reads .zcode-plugin/plugin.json
 // before .claude-plugin/ and runs the plugin hooks with --agent zcode (the .claude-plugin hooks ran --agent claude-code and
 // ZCode dropped their replies). ZCode expands ${CLAUDE_PLUGIN_ROOT} in hook commands and MCP args. The plugin MCP server is
 // shown to the model as mcp__plugin_<plugin>_<server>__ctx_*, so the tool matcher names that prefix.
@@ -238,7 +238,7 @@ function zcodePlugin(row: AdapterRow, version: string): [string, JsonObject][] {
 
 // #1574 D-1574-OMP-MARKET-1: OMP reads .omp-plugin/plugin.json before .claude-plugin/plugin.json for a Marketplace plugin's
 // MCP servers (OMP 19.8.6 discovery/claude-plugins.ts resolvePluginMCPConfig). Our OMP tools come from the omp.extensions
-// extension, so this manifest declares no server: `omp plugin install context-mode@context-mode` loads one ctx_* set,
+// extension, so this manifest declares no server: `omp plugin install huahua-context-mode@huahua-context-mode` loads one ctx_* set,
 // not a second one through the Claude Code MCP entry. OMP loads plugin hooks only from hooks/pre and hooks/post (none here).
 const OMP_PLUGIN_DIR = ".omp-plugin";
 function ompPlugin(version: string): [string, JsonObject] {
@@ -263,7 +263,7 @@ export const OUT_FILES: readonly string[] = [
 ].slice().sort();
 // D-RN-REPO-1: npm provenance rejects a publish (E422) unless repository.url names the source repo. This is the
 // `npm pkg fix` form, so check-npm-tarball.mjs's "npm pkg fix is a no-op" gate still holds.
-const REPOSITORY = { type: "git", url: "git+https://github.com/mksglu/context-mode.git" };
+const REPOSITORY = { type: "git", url: "git+https://github.com/azure5100/huahua-context-mode.git" };
 const OUT_PACKAGE_KEYS: readonly string[] = ["bin", "bugs", "description", "engines", "exports", "files", "homepage", "keywords", "license", "main", "name", "omp", "pi", "repository", "type", "version"];
 const PI_KEYS: readonly string[] = ["extensions", "skills"];
 const OMP_KEYS: readonly string[] = ["extensions"];

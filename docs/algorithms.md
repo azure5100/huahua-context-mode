@@ -1,7 +1,7 @@
 # Algorithms
 
 Each entry: what it does, why we chose it, source, measured result, constants, code location.
-Numbers come from `bench/RESULTS.md`, `bench/routing-results.md` and the `DECISIONS-r*.md` files (https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review) (see per-row source).
+Numbers come from `bench/RESULTS.md`, `bench/routing-results.md` and the `DECISIONS-r*.md` files (https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review) (see per-row source).
 Every number has a source file and a date. A number with no measured source is not written here.
 
 ## 1. Shell parser + deny rules
@@ -54,7 +54,7 @@ call and no regex, fixes both.
 **Source:** ADR-0009; best-practice basis: Anthropic context editing (observation masking), Generative
 Agents (recency decay + importance), JetBrains "The Complexity Trap" (arXiv 2508.21433).
 
-**Measured:** weights unchanged after a 12-case deterministic sweep, 0 model calls (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md`,
+**Measured:** weights unchanged after a 12-case deterministic sweep, 0 model calls (`https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md`,
 `DECISIONS-r6` D1) — no tested alternative weighting beat the current one.
 
 **Constants:** `STATE_BUDGET = 2048` B; `POINTER_MIN = 640` B; `MAX_CANDIDATES = 85` per section;
@@ -75,7 +75,7 @@ without one swamping the other.
 **Source:** `docs/architecture/modules/05-tools-index.md` §5 step 5; ADR-0009 §8.3/§9; Cormack et al., SIGIR '09.
 
 **Measured:** an MMR (diversity) step on top of RRF was tried and dropped: no gain, about 2x latency at p50,
-equal at p95 (`DECISIONS-r7`, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md`). Search itself measured 27 ms
+equal at p95 (`DECISIONS-r7`, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md`). Search itself measured 27 ms
 against a 30 ms target (`SEARCH_P95_MS`).
 
 **Constants:** `RRF_K = 60`; `SEARCH_PAGE_SIZE = 20` per source before merge (decision list page); `SEARCH_REPLY_HITS = 5` hits per `ctx_search` relevance reply (D-SEARCH-REPLY-1); `SEARCH_P95_MS = 30` (target).
@@ -137,7 +137,7 @@ not match the Bash output shape `{stdout, stderr, interrupted}`, so the adapter 
 Past a size line the write moves off the hook's critical path because of the hook budget
 (`HOOK_COMBINED_P95_MS = 60` ms).
 
-**Source:** `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r10.md`; `docs/architecture/modules/05-tools-index.md` §5 `selectChunksInMemory`
+**Source:** `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r10.md`; `docs/architecture/modules/05-tools-index.md` §5 `selectChunksInMemory`
 (DECISIONS-r9 F1); `docs/architecture/modules/DEVIATIONS.md` D-M7-RR-1..3, D-M7-SV-1..5.
 
 **Measured:** saving score, median of 3 runs (`bench/saving-score.mjs`, v2-design `980272a5`, 2026-10-21): offline M1 94.21,

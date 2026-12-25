@@ -1,6 +1,6 @@
 # Fixture benchmark: v1 vs v2 (tool output bytes)
 
-> Same 21 scenarios and the same fixtures as v1 [BENCHMARK.md](https://github.com/mksglu/context-mode/blob/main/BENCHMARK.md).
+> Same 21 scenarios and the same fixtures as v1 [BENCHMARK.md](https://github.com/azure5100/huahua-context-mode/blob/main/BENCHMARK.md).
 > No model calls, no network. One run takes about 2 s.
 
 Generated from `bench/fixtures/results.json` (date 2026-10-22, node v26.8.1).
@@ -72,7 +72,7 @@ Read this part with care. Search layers 1-4 (DEVIATIONS D-SEARCH-1..4) changed t
 - "Queries with hits" counts the queries of one `ctx_search` call that show at least one hit. A chunk that an earlier query of the same call already returned is not shown again (impl/05 §6 step 6). On a small source the first query can return every chunk, so later queries show none. Each query run on its own gets hits in all 7 rows (bench/search/heldout.mjs, `bench7`).
 - Chunks keep code blocks whole (layer 1). Since D-SEARCH-7 (owner decision 2026-10-23) a reply shows the stored text as it is (no `&lt; &gt; &amp;`), and a fenced block that the best match sits in or next to comes back whole up to 2048 B (`SNIPPET_CODE_MAX_BYTES`, [src/core/store/snippet.ts](../../../src/core/store/snippet.ts)). Code blocks whole in this table: 9 / 70 before, 36 / 70 after; v1 code chunks 59 / 70.
 - Cost: v2 Part 2 bytes rose from 44,456 B to 50,588 B (+14%), because whole code blocks are longer than 800 B clips. v1 returns 11,099 B here, so v2 still returns more bytes than v1 on Part 2.
-- Smaller here is not better. Part 2 is a retrieval test; the bytes column alone does not show quality. Held-out recall@5 and MRR are in https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/search/DIAGNOSIS.md.
+- Smaller here is not better. Part 2 is a retrieval test; the bytes column alone does not show quality. Held-out recall@5 and MRR are in https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/search/DIAGNOSIS.md.
 
 ## Part 3: v2 hook path (PostToolUse replace)
 

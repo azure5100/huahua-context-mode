@@ -310,9 +310,9 @@ async function main(args: { stage: boolean; promote: boolean; version?: string; 
 async function main(args: { ref: string; agent: AgentId }): Promise<void>; // exit 1 on failure
 ```
 Steps, per the ADR-0013 `smoke` job table row, run inside a throwaway `HOME` (`fs.mkdtempSync`) so the host install step 7 copies to a clean HOME per `e2e/live/run.mjs`'s own `ENABLE_CLAUDEAI_MCP_SERVERS=false`-style isolation pattern:
-1. `claude-code`: `claude plugin marketplace add mksglu/context-mode --ref <ref>` then `claude plugin install context-mode@context-mode`; assert the plugin dir exists and `claude plugin validate` of the installed copy passes.
+1. `claude-code`: `claude plugin marketplace add azure5100/huahua-context-mode --ref <ref>` then `claude plugin install huahua-context-mode@huahua-context-mode`; assert the plugin dir exists and `claude plugin validate` of the installed copy passes.
 2. `codex`: write a `config.toml` `[mcp_servers.context-mode]` block pointing at the installed `server.mjs` (A2: Codex is a plain config entry, not a marketplace flow) under the throwaway `CODEX_HOME`; run `codex mcp list` (or the documented Codex handshake command) and assert the server answers `initialize`.
-3. `gemini`: attempt `gemini extensions install https://github.com/mksglu/context-mode --ref <ref> --auto-update`; if the Gemini CLI is not installed/logged in on the runner, this step's non-zero exit is caught and reported as `SKIPPED: gemini not available`, not a hard failure (mirrors 00 §5.2's "agents actually run" rule — tier-2 per GS2 — matching the `continue-on-error: true` on this matrix leg in `release.yml`).
+3. `gemini`: attempt `gemini extensions install https://github.com/azure5100/huahua-context-mode --ref <ref> --auto-update`; if the Gemini CLI is not installed/logged in on the runner, this step's non-zero exit is caught and reported as `SKIPPED: gemini not available`, not a hard failure (mirrors 00 §5.2's "agents actually run" rule — tier-2 per GS2 — matching the `continue-on-error: true` on this matrix leg in `release.yml`).
 4. On any non-skipped failure: print the agent id and the first failing command's stderr line, exit 1.
 
 ### 11.3 `rollback.mjs`
@@ -416,4 +416,4 @@ jobs:
 
 ## Changes
 
-- r9 (2026-10-16, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r9.md`, role S7): §3 step 2 `hooks+mcp` row and new step 5 add `buildMatcher(row)` (DECISIONS-r9 R4) as the exact function `build/manifests.ts` exports to render each hook file's `matcher` from `row.nativeTools` plus the escaped `row.toolNamePrefix`, with the Codex example `^(Bash|apply_patch|mcp__context_mode__ctx_.*)$` (R1 prefix); §2.2 step 1 pins `esbuild@0.24.0` exact, no range (A14); Assumptions A15 cross-references the already-decided CI Node matrix (`24.15.0` + `26`) for the §2.2 question.
+- r9 (2026-10-16, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r9.md`, role S7): §3 step 2 `hooks+mcp` row and new step 5 add `buildMatcher(row)` (DECISIONS-r9 R4) as the exact function `build/manifests.ts` exports to render each hook file's `matcher` from `row.nativeTools` plus the escaped `row.toolNamePrefix`, with the Codex example `^(Bash|apply_patch|mcp__context_mode__ctx_.*)$` (R1 prefix); §2.2 step 1 pins `esbuild@0.24.0` exact, no range (A14); Assumptions A15 cross-references the already-decided CI Node matrix (`24.15.0` + `26`) for the §2.2 question.

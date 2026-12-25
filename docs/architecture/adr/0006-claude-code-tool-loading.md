@@ -36,13 +36,13 @@ Live probe, 2026-10-14, Claude Code 2.1.283, model `claude-haiku-4-5-20251001`. 
 - **No alwaysLoad:** every context-mode call needs a ToolSearch step first.
 - **alwaysLoad on all 9 tools:** about 8,000 chars always in context, which undoes the purpose of tool search.
 
-## r3 decision (2026-10-14, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
+## r3 decision (2026-10-14, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
 
 - Q19: re-probe alwaysLoad on Opus and Sonnet in the keyless harness before Accepted. Confirmed (fix-r4, B68): this re-probe must run before release sign-off; this ADR carries no v1-behavior risk forward, so no other doc change is needed here.
 
 ## Re-probe 2026-10-15 (Opus 5.5 and Sonnet 5, effort low)
 
-24 real sessions, keyless (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/ADR-0006-reprobe.md`). Over-routing = small task whose first tool is ctx; under-routing = large task whose first tool is native.
+24 real sessions, keyless (`https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/ADR-0006-reprobe.md`). Over-routing = small task whose first tool is ctx; under-routing = large task whose first tool is native.
 
 | Model | alwaysLoad | Over-routing | Under-routing | Correct answers |
 |---|---|---|---|---|
@@ -55,7 +55,7 @@ Decision: keep alwaysLoad on `ctx_execute`. It moved Opus to the sandbox on 2 of
 
 ## Live probe 2026-10-23 (Opus 5.5 and Sonnet 5.5, keyless harness, ADR-0012)
 
-30 real sessions, n = 5 per model per case (large, small, description quote). Raw counts: `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/adr-0006-probe.md`.
+30 real sessions, n = 5 per model per case (large, small, description quote). Raw counts: `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/adr-0006-probe.md`.
 
 | Measure | Opus 5.5 | Sonnet 5.5 |
 |---|---|---|

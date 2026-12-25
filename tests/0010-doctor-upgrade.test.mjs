@@ -138,7 +138,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
     assert.equal(d3.fixCommand, "run ctx_upgrade");
   });
 
-  // D-C166-NATIVE-CWD-1 (tester report, Codex 0.166.0-alpha.5.1): the native route (`codex plugin add context-mode@context-mode`)
+  // D-C166-NATIVE-CWD-1 (tester report, Codex 0.166.0-alpha.5.1): the native route (`codex plugin add huahua-context-mode@huahua-context-mode`)
   // writes no mcp_servers entry and no hooks.json. Codex holds the entries in the plugin cache, <CODEX_HOME>/plugins/cache/
   // <marketplace>/context-mode/<version>/.codex-plugin/{mcp,hooks}.json, and the plugin switch in config.toml.
   function codexNative(home, opts = {}) {
@@ -149,7 +149,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
     mkdirSync(dir, { recursive: true });
     cpSync(path.join(out, ".codex-plugin"), path.join(dir, ".codex-plugin"), { recursive: true });
     if (opts.edit !== undefined) opts.edit(path.join(dir, ".codex-plugin"));
-    put(path.join(codexDir, "config.toml"), `model = "o1"\n[plugins."context-mode@context-mode"]\nenabled = ${opts.enabled ?? true}\n`);
+    put(path.join(codexDir, "config.toml"), `model = "o1"\n[plugins."huahua-context-mode@huahua-context-mode"]\nenabled = ${opts.enabled ?? true}\n`);
     return getAdapter("codex");
   }
   const editJson = (name, fn) => (dir) => {
@@ -273,7 +273,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
 
   // GP11 pi-discovery-dirs-doctor (#1168), pi-doctor-real-paths (#1266); DEVIATIONS D-M7-G2-1.
   const piSettings = (dir, packages) => put(path.join(dir, "settings.json"), { packages });
-  const PI_GIT = "git:github.com/mksglu/context-mode@release";
+  const PI_GIT = "git:github.com/azure5100/huahua-context-mode@release";
 
   test("[M7] doctor-config/D3-pi-reports-default-agent-dir-path (#1266)", (t) => {
     const home = tmp(t);
@@ -451,7 +451,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
         const plugins = path.join(home, ".claude", "plugins");
         const root = layout ? path.join(plugins, "cache", "context-mode", "context-mode", "2.0.0-next.8") : path.join(plugins, "cache", "mp", "context-mode");
         put(path.join(root, "hooks", "claude-code.json"), readFileSync(path.join(out, "hooks", "claude-code.json"), "utf8"));
-        if (layout) put(path.join(plugins, "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "context-mode@context-mode": [{ scope: "user", installPath: root }] } }));
+        if (layout) put(path.join(plugins, "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: root }] } }));
         const d3 = checkHostConfig(getAdapter("claude-code"), { HOME: home, USERPROFILE: home }, home);
         assert.equal(d3.status, "PASS", d3.detail);
       });
@@ -485,7 +485,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
         hooks[event] = groups.map((g) => ({ ...g, hooks: g.hooks.map((h) => ({ type: h.type, timeout: 15, ...form(root) })) }));
       }
       put(path.join(root, "hooks", "claude-code.json"), JSON.stringify({ hooks }, null, 2));
-      put(path.join(plugins, "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "context-mode@context-mode": [{ scope: "user", installPath: root }] } }));
+      put(path.join(plugins, "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: root }] } }));
       const d3 = checkHostConfig(getAdapter("claude-code"), { HOME: home, USERPROFILE: home }, home);
       assert.equal(d3.status, want, `case ${i}: ${JSON.stringify(form(root))}: ${d3.detail}`);
     }
@@ -713,7 +713,7 @@ describe("ADR-0014 §1 ctx_doctor answers when the project does not resolve (#14
 describe("ADR-0010 doctor on every unsupported host: one clear line, no false FAIL (D-UNSUPPORTED-HOSTS-1)", { concurrency: CONC }, () => {
   // Owner: "Sadece Antigravity icin degil desteklemediklerimize desteklemiyoruz diye desin." One list, C.UNSUPPORTED_HOSTS.
   const KEY = "f".repeat(16);
-  const DOCS = "https://github.com/mksglu/context-mode/blob/main/docs/install/README.md";
+  const DOCS = "https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md";
   function tmp(t) {
     const dir = realpathSync(mkdtempSync(path.join(tmpdir(), "cm-doctor-unsup-")));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
@@ -1048,7 +1048,7 @@ describe("ADR-0010 doctor D1, D2, D6, D7: version, node, mcp, mode, project", { 
   const SHA_B = "b".repeat(40);
   const VER = "2.0.0-next.26";
   const HEAD = `${VER} (aaaaaaa): `; // D-DOCTOR-D1-CAUSE-1: installed version and short bundle sha lead every detail
-  const GIT_FIX = 'git ls-remote --tags --refs https://github.com/mksglu/context-mode.git "v*"';
+  const GIT_FIX = 'git ls-remote --tags --refs https://github.com/azure5100/huahua-context-mode.git "v*"';
   const NPM_FIX = "npm view context-mode dist-tags";
   const DEAD_REGISTRY = "http://127.0.0.1:9/dist-tags"; // default: fetch blocks port 9 ("bad port"), no network use in tests
 
@@ -1101,7 +1101,7 @@ describe("ADR-0010 doctor D1, D2, D6, D7: version, node, mcp, mode, project", { 
     const env = fakeGit(t, tagsGit(["v2.0.0-next.25", `v${VER}`]));
     const row = await run(env, SHA_A, { registryUrl: await registry(t, 503, {}) });
     assert.deepEqual(row, { id: "D1", label: "version", status: "PASS", detail: `${HEAD}latest next on GitHub tags; npm registry answered HTTP 503` });
-    assert.equal(readFileSync(path.join(env.HOME, "git-argv"), "utf8"), "ls-remote --tags --refs https://github.com/mksglu/context-mode.git v*\n");
+    assert.equal(readFileSync(path.join(env.HOME, "git-argv"), "utf8"), "ls-remote --tags --refs https://github.com/azure5100/huahua-context-mode.git v*\n");
   });
 
   test("[M5] doctor-env/D1-npm-same-version-is-PASS-and-git-is-not-started", { skip: !posix }, async (t) => {
@@ -2639,7 +2639,7 @@ describe("ADR-0010 ctx_doctor tool: all checks and order", { concurrency: CONC }
     const codexDir = path.join(home, ".codex");
     const bundleDir = path.join(codexDir, "plugins", "cache", "context-mode", "context-mode", "1.0.0");
     generateManifests(bundleDir);
-    put(path.join(codexDir, "config.toml"), `[plugins."context-mode@context-mode"]\nenabled = true\n\n${toml}`);
+    put(path.join(codexDir, "config.toml"), `[plugins."huahua-context-mode@huahua-context-mode"]\nenabled = true\n\n${toml}`);
     writeFileSync(path.join(bundleDir, C.HOOK_ENTRY_FILE), `let s="";process.stdin.on("data",(d)=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).hook_event_name==="Stop"?"":${JSON.stringify(RUN_NATIVE)}));`);
     put(path.join(bundleDir, C.HOOK_FIXTURE_DIR, C.HOOK_FIXTURE_FILE), { codex: { event: "PreToolUse", payload: { hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command: "ls" } } } });
     const profile = path.join(root, "os-profile");
@@ -2855,7 +2855,7 @@ describe("ADR-0010 ctx_upgrade tool", { concurrency: CONC }, () => {
     const lines = reply.text.split("\n");
     assert.equal(lines[0], "| Area | Before | After |");
     assert.equal(lines[1], "|---|---|---|");
-    assert.ok(lines.includes("| host update |  | claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode |"), reply.text);
+    assert.ok(lines.includes("| host update |  | claude plugin marketplace update huahua-context-mode && claude plugin update huahua-context-mode@huahua-context-mode |"), reply.text);
     assert.ok(reply.text.endsWith("\n\nrestart needed"));
   });
 
@@ -2901,9 +2901,9 @@ describe("ADR-0010 ctx_upgrade tool", { concurrency: CONC }, () => {
   // D-R44-UPGRADE-NATIVE-1 (#1309): the release branch is gone. ctx_upgrade clones nothing and names each agent's
   // own update command; an old release-branch entry becomes the npm spec the agent's updater follows.
   for (const [agent, cmd] of [
-    ["claude-code", "claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode"],
-    ["gemini", "gemini extensions update context-mode"],
-    ["qwen", "qwen extensions update context-mode"],
+    ["claude-code", "claude plugin marketplace update huahua-context-mode && claude plugin update huahua-context-mode@huahua-context-mode"],
+    ["gemini", "gemini extensions update huahua-context-mode"],
+    ["qwen", "qwen extensions update huahua-context-mode"],
     ["pi", "pi update --extensions"],
     ["opencode", "opencode plugin update"],
     ["copilot-cli", "npm i -g context-mode && context-mode setup --agents copilot-cli"],
@@ -2930,12 +2930,12 @@ describe("ADR-0010 ctx_upgrade tool", { concurrency: CONC }, () => {
     const zcodePlugin = path.join(home, ".zcode", "cli", "plugins", "cache", "context-mode", "context-mode", "2.2.22");
     const codexPlugin = path.join(home, ".codex", "plugins", "cache", "context-mode", "context-mode", "2.2.22");
     const npm = path.join(home, ".npm-global", "lib", "node_modules", "context-mode");
-    assert.equal(hostUpdateCommand("zcode", {}, "linux", undefined, zcodePlugin), "zcode plugins update context-mode@context-mode");
+    assert.equal(hostUpdateCommand("zcode", {}, "linux", undefined, zcodePlugin), "zcode plugins update huahua-context-mode@huahua-context-mode");
     assert.equal(hostUpdateCommand("zcode", {}, "linux", undefined, npm), "npm i -g context-mode && context-mode setup --agents zcode");
-    assert.equal(hostUpdateCommand("codex", {}, "linux", undefined, codexPlugin), "codex plugin marketplace upgrade context-mode && context-mode setup --agents codex");
+    assert.equal(hostUpdateCommand("codex", {}, "linux", undefined, codexPlugin), "codex plugin marketplace upgrade huahua-context-mode && context-mode setup --agents codex");
     assert.equal(hostUpdateCommand("codex", {}, "linux", undefined, npm), "npm i -g context-mode && context-mode setup --agents codex");
-    assert.equal(hostUpdateCommand("zcode", {}), "zcode plugins update context-mode@context-mode", "no bundle dir: the documented plugin route");
-    assert.equal(hostUpdateCommand("gemini", {}, "linux", undefined, npm), "gemini extensions update context-mode", "other agents unchanged");
+    assert.equal(hostUpdateCommand("zcode", {}), "zcode plugins update huahua-context-mode@huahua-context-mode", "no bundle dir: the documented plugin route");
+    assert.equal(hostUpdateCommand("gemini", {}, "linux", undefined, npm), "gemini extensions update huahua-context-mode", "other agents unchanged");
   });
 
   test("[#1598] [#1599] ctx_upgrade and doctor D1 name the update for the bundle that runs (here the repo, the npm route)", async (t) => {
@@ -2957,13 +2957,13 @@ describe("ADR-0010 ctx_upgrade tool", { concurrency: CONC }, () => {
     mkdirSync(cfg, { recursive: true });
     const reply = await runUpgrade({}, deps(home, "claude-code", { env: { HOME: home, USERPROFILE: home, PATH: "", CLAUDE_CONFIG_DIR: cfg } }));
     const q = process.platform === "win32" ? "" : `CLAUDE_CONFIG_DIR='${cfg}' `; // claudeProfileEnv adds no words on Windows (POSIX quoting only)
-    assert.ok(reply.text.includes(`| host update |  | ${q}claude plugin marketplace update context-mode && ${q}claude plugin update context-mode@context-mode |`), reply.text);
+    assert.ok(reply.text.includes(`| host update |  | ${q}claude plugin marketplace update huahua-context-mode && ${q}claude plugin update huahua-context-mode@huahua-context-mode |`), reply.text);
   });
 
   // #1338 review: doctor D1 names the same profile-aware update command as ctx_upgrade.
   test("[M5] hostUpdateCommand puts the CLAUDE_CONFIG_DIR profile in front of each claude command and leaves other agents alone (#1338)", () => {
     const q = "CLAUDE_CONFIG_DIR='/p/cfg' ";
-    assert.equal(hostUpdateCommand("claude-code", { CLAUDE_CONFIG_DIR: "/p/cfg" }, "darwin"), `${q}claude plugin marketplace update context-mode && ${q}claude plugin update context-mode@context-mode`);
+    assert.equal(hostUpdateCommand("claude-code", { CLAUDE_CONFIG_DIR: "/p/cfg" }, "darwin"), `${q}claude plugin marketplace update huahua-context-mode && ${q}claude plugin update huahua-context-mode@huahua-context-mode`);
     assert.equal(hostUpdateCommand("claude-code", {}, "darwin"), C.UPGRADE_HOST_COMMAND["claude-code"]);
     assert.equal(hostUpdateCommand("opencode", { CLAUDE_CONFIG_DIR: "/p/cfg" }, "darwin"), C.UPGRADE_HOST_COMMAND.opencode);
     const doctorSrc = readFileSync(new URL("../src/core/tools/doctor.ts", import.meta.url), "utf8");
@@ -3052,7 +3052,7 @@ describe("ADR-0010 ctx_upgrade tool", { concurrency: CONC }, () => {
 });
 
 describe("ADR-0010 doctor: hook-runs check per agent (GP11)", { concurrency: CONC }, () => {
-  // Spec: https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/OPEN-ITEMS.md H5, docs/architecture/adr/0020-hooks-and-skills-on-every-agent.md (saving effect per host).
+  // Spec: https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/OPEN-ITEMS.md H5, docs/architecture/adr/0020-hooks-and-skills-on-every-agent.md (saving effect per host).
   // Doctor hook-runs sends one large shell read, in the host's own wire shape, through the installed hook bundle. It
   // passes only when the answer is that host's saving effect (deny + ctx_execute redirect, or replace + ctx_search
   // line) with the project resolved. A silent hook or a NO_PROJECT hook was a false PASS before: pi before
@@ -3418,7 +3418,7 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
       .run("s1", h, "claude-code", "cmd", "Bash", 0, 2, 1234, "SECRETBODY", 1, Date.now(), Date.now());
     closeDb(db);
     mkdirSync(path.join(h, ".claude"), { recursive: true });
-    writeFileSync(path.join(h, ".claude", "settings.json"), JSON.stringify({ enabledPlugins: { "context-mode@context-mode": true }, env: { GITHUB_TOKEN: "ghp_seedsecret" } }, null, 2));
+    writeFileSync(path.join(h, ".claude", "settings.json"), JSON.stringify({ enabledPlugins: { "huahua-context-mode@huahua-context-mode": true }, env: { GITHUB_TOKEN: "ghp_seedsecret" } }, null, 2));
     const { doctorReply } = await import("../src/core/tools/doctor.ts");
     const reply = await doctorReply(ctx, hostOf(h, { CODEX_HOME: path.join(h, "codex-home") }));
     const lines = reply.text.split("\n");
@@ -3432,7 +3432,7 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
     assert.ok(!lines.some((l) => l.startsWith("| ") && l.includes("contextmode.ai")), "rows hold no docs link");
     const docs = lines.filter((l) => l.startsWith("Docs: "));
     assert.equal(docs.length, 1, reply.text);
-    assert.ok(docs[0].startsWith("Docs: https://contextmode.ai/docs/engine/doctor?utm_source=ctx_doctor&utm_medium=doctor&utm_content=D"), docs[0]);
+    assert.ok(docs[0].startsWith("Docs: https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md?utm_source=ctx_doctor&utm_medium=doctor&utm_content=D"), docs[0]);
     // D-DOCTOR-FIX-1: every line outside the table fits 80 columns; the two URL lines are one link each.
     for (const l of lines.filter((x) => !x.startsWith("| ") && !x.startsWith("Docs: ") && !x.startsWith("Or open: "))) assert.ok([...l].length <= 80, l);
     // 6. Report path (home as ~), gh line and the prefilled form URL.
@@ -3445,7 +3445,7 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
     assert.ok(gi > 0, reply.text);
     assert.ok(lines[gi + 1].startsWith("  --title \"ctx_doctor claude-code: ") && lines[gi + 1].endsWith(" \\"), lines[gi + 1]);
     assert.ok(lines[gi + 2].startsWith("  --body-file ~/.context-mode/reports/doctor-"), lines[gi + 2]);
-    const url = lines.find((l) => l.startsWith("Or open: https://github.com/mksglu/context-mode/issues/new?template=agent-report.yml&"));
+    const url = lines.find((l) => l.startsWith("Or open: https://github.com/azure5100/huahua-context-mode/issues/new?template=agent-report.yml&"));
     assert.ok(url && url.length < 8000, url);
     // 10. The report holds every form field, in the form's order, and the debug data, with home as ~ and secrets masked.
     const body = readFileSync(file, "utf8");
@@ -3456,8 +3456,8 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
       at = i;
     }
     for (const need of ["SEEDLABEL", "2026-11-03T01:02:03.000Z", "| kind | tool | bytes | ok | exit_code | created_at |", "| cmd | Bash | 1234 | 0 | 2 |",
-      "~/.claude/settings.json", "context-mode@context-mode", "CODEX_HOME=~/codex-home", "CLAUDE_CONFIG_DIR", "PATH holds node:", "git version",
-      "Install route:", "claude plugin marketplace add mksglu/context-mode", "Prompt or command:", "Expected:", "Actual:", "mktemp -d", "Reproduced:", C.REPORT_HEADER]) {
+      "~/.claude/settings.json", "huahua-context-mode@huahua-context-mode", "CODEX_HOME=~/codex-home", "CLAUDE_CONFIG_DIR", "PATH holds node:", "git version",
+      "Install route:", "claude plugin marketplace add azure5100/huahua-context-mode", "Prompt or command:", "Expected:", "Actual:", "mktemp -d", "Reproduced:", C.REPORT_HEADER]) {
       assert.ok(body.includes(need), "report must hold: " + need);
     }
     for (const leak of ["SECRETBODY", "ghp_seedsecret", h]) assert.ok(!body.includes(leak), "report leaks: " + leak);
@@ -3481,7 +3481,7 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
       assert.ok(block.includes("required: true"), "form field optional: " + head);
     }
     const cfg = readFileSync(path.join(import.meta.dirname, "..", ".github", "ISSUE_TEMPLATE", "config.yml"), "utf8");
-    assert.ok(cfg.includes("https://discord.gg/DCN9jUgN5v") && cfg.includes("https://contextmode.ai/docs/engine/doctor?utm_source=github"));
+    assert.ok(cfg.includes("https://discord.gg/DCN9jUgN5v") && cfg.includes("https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md?utm_source=github"));
     const brief = readFileSync(path.join(import.meta.dirname, "..", ".github", "AGENT_ISSUE.md"), "utf8");
     assert.ok(brief.includes("agent-report.yml") && brief.includes("~/.context-mode/reports/doctor-"));
   });
@@ -3549,7 +3549,7 @@ describe("ADR-0026 OMP doctor: agent omp, OMP plugin store, OMP verbs, host-limi
     assert.ok(b.detail.includes(pkgFile(noDep)), b.detail);
   });
 
-  // #1574: `omp plugin marketplace add mksglu/context-mode` then `omp plugin install context-mode@context-mode` writes no npm
+  // #1574: `omp plugin marketplace add azure5100/huahua-context-mode` then `omp plugin install huahua-context-mode@huahua-context-mode` writes no npm
   // manifest: the lock entry, installed_plugins.json (its installPath) and node_modules/context-mode -> installPath (layout of a
   // live OMP 19.8.6 install). D3 read only the npm package.json dependency, so a working Marketplace install was a FAIL that
   // asked for a second, npm, install.
@@ -3562,7 +3562,7 @@ describe("ADR-0026 OMP doctor: agent omp, OMP plugin store, OMP verbs, host-limi
     symlinkSync(installPath, path.join(dir, "node_modules", "context-mode"), "junction");
     put(lockFile(home), { plugins: { "context-mode": { version: "2.2.22", enabledFeatures: null, enabled } }, settings: {} });
     const rec = { scope: "user", installPath, version: "2.2.22", installedAt: "2026-12-21T00:00:00.000Z", lastUpdated: "2026-12-21T00:00:00.000Z" };
-    if (record) put(path.join(dir, "installed_plugins.json"), { version: 2, plugins: { "context-mode@context-mode": [rec] } });
+    if (record) put(path.join(dir, "installed_plugins.json"), { version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [rec] } });
     return { dir, installPath };
   }
 
@@ -3585,14 +3585,14 @@ describe("ADR-0026 OMP doctor: agent omp, OMP plugin store, OMP verbs, host-limi
     const { dir } = marketInstall(stale, { extension: false });
     const b = checkHostConfig(OMP, envOf(stale), stale);
     assert.equal(b.status, "FAIL", JSON.stringify(b));
-    assert.equal(b.fixCommand, "omp plugin install context-mode@context-mode");
+    assert.equal(b.fixCommand, "omp plugin install huahua-context-mode@huahua-context-mode");
     assert.ok(b.detail.includes(path.join(dir, "node_modules", "context-mode", "omp", "index.js")), "names the entry OMP loads: " + b.detail);
     const gone = tmp(t);
     const g = marketInstall(gone);
     rmSync(g.installPath, { recursive: true, force: true });
     const c = checkHostConfig(OMP, envOf(gone), gone);
     assert.equal(c.status, "FAIL", JSON.stringify(c));
-    assert.equal(c.fixCommand, "omp plugin install context-mode@context-mode");
+    assert.equal(c.fixCommand, "omp plugin install huahua-context-mode@huahua-context-mode");
     const noRecord = tmp(t);
     marketInstall(noRecord, { record: false });
     const d = checkHostConfig(OMP, envOf(noRecord), noRecord);

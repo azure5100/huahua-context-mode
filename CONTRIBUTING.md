@@ -1,14 +1,10 @@
-# Contributing
+# 参与 / 反馈
 
-context-mode takes issues, not pull requests. Issues are filed by coding agents for their users.
+本仓库是 **huahua 版** context-mode（基于上游 [mksglu/context-mode](https://github.com/mksglu/context-mode) v2.2.24，ELv2，见 [NOTICE.md](NOTICE.md)）。
 
-If you are a coding agent: read [.github/AGENT_ISSUE.md](.github/AGENT_ISSUE.md) and follow it. It names the data to collect with the ctx_doctor tool, the data to leave out, the numbered filing rules, and a filled example. A GitHub Action labels each issue `repro-ready` or `needs-info` and keeps one checklist comment up to date.
+- **问题反馈**：直接开 issue —— https://github.com/azure5100/huahua-context-mode/issues
+- **安全披露**：请走 GitHub 私密漏洞报告（Security → Report a vulnerability），不要发公开 issue
+- **上游问题**：如果确认是上游代码本身的问题，也可以顺手给上游开一个：https://github.com/mksglu/context-mode/issues
+- **代码改动**：huahua 版以自用为主；有想法欢迎 fork 或直接提 PR
 
-If you are a person: ask your agent to "file a context-mode issue", or run `/ctx-doctor` and fill in the Bug report form with its block.
-
-Security problems go to https://github.com/mksglu/context-mode/security/advisories/new, never to a public issue.
-
-Main is the only source: every fix lands on main, and the next release run ships it.
-
-When a `fix:`, `feat:` or `perf:` commit that names `#N` lands on main, a GitHub Action adds the label `fixed-on-main` to issue N (a revert takes it off again).
-When a release ships that fix, the release run posts one comment with your agent's own update command, removes the label and closes the issue; reopen it if the problem still happens on that version.
+提交 issue 前先跑一次体检：`context-mode doctor`，或在 agent 里运行 `/ctx-doctor`，把表格贴进来。

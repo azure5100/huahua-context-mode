@@ -284,7 +284,7 @@ export interface AdapterRow {
 | `LIVE_MODEL`/`LIVE_EFFORT`/`LIVE_BUDGET_USD` | `"claude-sonnet-5"`/`"low"`/`0.25` | ADR-0017 |
 | `LIVE_SKIP_LIMIT` | `3` | ADR-0013 |
 | `RRF_K` | `60` | ADR-0009 §8.3/§9 (DECISIONS-r7 R1); Cormack et al., SIGIR '09 |
-| `SEARCH_P95_MS` | `30` | ADR-0009 §9 (DECISIONS-r7 R5); measured 27 ms, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md` |
+| `SEARCH_P95_MS` | `30` | ADR-0009 §9 (DECISIONS-r7 R5); measured 27 ms, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md` |
 
 ### 3.3 Error text (`errors.ts`)
 
@@ -323,7 +323,7 @@ ftsInsert(db: DbHandle, src: SourceRow, chunks: Chunk[]): void;
 ftsQuery(db: DbHandle, q: string, scope: SearchScope, ctx: ProjectContext, sessionId: string, limit: number, offset: number): Hit[];
 ftsQueryTimeline(db: DbHandle, scope: SearchScope, ctx: ProjectContext, sessionId: string, limit: number, after: number | null, source?: string): Hit[]; // DECISIONS-r6 D2; merges ContentStore + SessionDB + auto-memory, oldest first
 // ctx_search gains sort?: "relevance" | "timeline" (default "relevance") and after?: number (timeline only); source:"decision" is a reserved label over kind:"decision" journal rows (DECISIONS-r6 D2, D3)
-// Ranking = BM25 per scope fused with RRF (RRF_K=60), no MMR step; the decision tag stays structural (§8.2); measured, not preference — DECISIONS-r7, https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md
+// Ranking = BM25 per scope fused with RRF (RRF_K=60), no MMR step; the decision tag stays structural (§8.2); measured, not preference — DECISIONS-r7, https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md
 metaSet(db, key: string, v: string): void; metaTake(db, key: string): string | null; // DELETE ... RETURNING
 
 // sandbox
@@ -426,4 +426,4 @@ export function lintPromptText(text: string): LintResult[]; // ADR-0005: PR1 cap
 
 ## Changes
 
-- `AdapterRow` gains `compactSummary: "host" | "none"`, `nativeTools`, `execReadOnlyHint`; `COMPACT_POINTER_LINE` constant added; §5.3/§5.4 flows now branch by `compactSummary` (DECISIONS-r6 D6, https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md); `toolNamePrefix` comment fixes Codex to underscore form; `READ_HINT_BYTES` retired, `READ_MAX_LINES` added, §5.3 PreToolUse now denies an unranged Read (or a one-file shell dump with no bound) over `OUTPUT_CAP` instead of hinting (DECISIONS-r8); new constants `SYNC_INDEX_MAX_BYTES`, `RATIO_SECTION_DECAY`, `MAX_CANDIDATES_TOTAL`, `SEARCH_PAGE_SIZE`, `MAX_CHUNK_BYTES`, `SNIPPET_MAX_BYTES`, `REQUIRE_SECURITY_ENV`; §3.3 gains `INVALID_ARGS`, `ONE_OF_INPUT`, `SPAWN_FAILED`; A1 cites §5.5, A2 removed (source tree is §1 alone), A6 and A8 get their Windows-kill and session-id reasoning (DECISIONS-r9).
+- `AdapterRow` gains `compactSummary: "host" | "none"`, `nativeTools`, `execReadOnlyHint`; `COMPACT_POINTER_LINE` constant added; §5.3/§5.4 flows now branch by `compactSummary` (DECISIONS-r6 D6, https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md); `toolNamePrefix` comment fixes Codex to underscore form; `READ_HINT_BYTES` retired, `READ_MAX_LINES` added, §5.3 PreToolUse now denies an unranged Read (or a one-file shell dump with no bound) over `OUTPUT_CAP` instead of hinting (DECISIONS-r8); new constants `SYNC_INDEX_MAX_BYTES`, `RATIO_SECTION_DECAY`, `MAX_CANDIDATES_TOTAL`, `SEARCH_PAGE_SIZE`, `MAX_CHUNK_BYTES`, `SNIPPET_MAX_BYTES`, `REQUIRE_SECURITY_ENV`; §3.3 gains `INVALID_ARGS`, `ONE_OF_INPUT`, `SPAWN_FAILED`; A1 cites §5.5, A2 removed (source tree is §1 alone), A6 and A8 get their Windows-kill and session-id reasoning (DECISIONS-r9).

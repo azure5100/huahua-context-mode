@@ -1,11 +1,11 @@
 # ADR-0002: One context.db per project; git-only distribution
 
 - Status: Accepted (G21 and G22 approved 2026-10-14)
-- Related: README §4, §7, §10 · `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/verify-single-db.md` · `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spike-distribution-verified.md`
+- Related: README §4, §7, §10 · `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/verify-single-db.md` · `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spike-distribution-verified.md`
 
 ## Context
 
-- v1 keeps separate session and content DBs in each agent's config directory, and its stats code scans all of them (#1248, #1111 in `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/v2-issue-map.md`).
+- v1 keeps separate session and content DBs in each agent's config directory, and its stats code scans all of them (#1248, #1111 in `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/v2-issue-map.md`).
 - v1 ships through npm, with runtime installs and heal scripts. About 10 of the open v1 issues were native-binding or ABI failures (first issue scan, 2026-10-12).
 - `verify-single-db.md` measured, on Node v26.8.1:
   - **C1:** node:sqlite with `timeout` sleeps on SQLITE_BUSY. A 2.5 s wait cost about 4 ms of CPU.
@@ -48,14 +48,14 @@
 ## Consequences
 
 - No cross-DB scans: stats read one file.
-- Node versions that lack a stable `node:sqlite` with `timeout` are not supported. The minimum is **Node 24.15.0** (spike S-NODE, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`): the lowest version measured with node:sqlite unflagged, a sleeping busy `timeout`, FTS5 and no warning.
+- Node versions that lack a stable `node:sqlite` with `timeout` are not supported. The minimum is **Node 24.15.0** (spike S-NODE, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/S-NODE.md`): the lowest version measured with node:sqlite unflagged, a sleeping busy `timeout`, FTS5 and no warning.
 
 ## Alternatives considered
 
 - **Keep two DBs.** Rejected: `verify-single-db.md` found no benefit.
 - **better-sqlite3.** Rejected: its native ABI breaks were a recurring v1 failure class, patched by `ensure-deps.mjs`'s self-heal chain across 13+ commits over two years (6a7a6b2e through 28d58774) — one point-fix per host/runtime combination, the exact fallback-chain shape owner rule P1 forbids. node:sqlite removes both the native dependency and that self-heal chain (closed-by-design, r3 Q10).
 
-## r3 decision (2026-10-14, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
+## r3 decision (2026-10-14, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
 
 - Q6: every server attempts a best-effort WAL checkpoint on its own close (v1 939c5ca8: `closeDB()` runs `wal_checkpoint(TRUNCATE)` unconditionally in a try/catch); there is no election between servers over who checkpoints. GP8 covers the 4-writer case under this rule, and GP8/GP9 must run on real, non-skipped Windows CI — the parent-death lifecycle guard in v1 was Linux/Bun-only (#982, #1100, #1101).
 - Q7: retention = age + live owner PID + a size cap. The size cap number is still open (Q7b): no v1 commit introduces a total-index size cap, only a per-chunk `MAX_CHUNK_BYTES=4096` limit, so that number cannot be reused as a total-index cap without the owner setting it explicitly.

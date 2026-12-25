@@ -286,7 +286,7 @@ describe("PRD-v2 section 8: stage 1 (concurrent)", { concurrency: CONC }, () => 
 
     // Moved from tests/index/chunk-md-sections.test.mjs
     describe("PRD-v2 section 8 / chunking: markdown sections", () => {
-      // Search layer 1 (https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/search/DIAGNOSIS.md §5 step 2): heading-aware markdown chunking.
+      // Search layer 1 (https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/search/DIAGNOSIS.md §5 step 2): heading-aware markdown chunking.
       // A fenced code block is never split below the hard cap; chunks split on headings and carry the
       // heading path as `title`; a code block over the cap splits on blank lines with the fence repeated.
 
@@ -4584,7 +4584,7 @@ describe("PRD-v2 section 8 / safeFetch", () => {
   // The local server acts like en.wikipedia.org: 403 for a request without a user-agent, else 200 and the headers it
   // got as JSON. _parity-net-shim moves only the last hop (docs.parity.test -> 127.0.0.1); the SSRF check still runs.
   const UA_PREFIX = "context-mode/";
-  const UA_SUFFIX = " (+https://github.com/mksglu/context-mode)";
+  const UA_SUFFIX = " (+https://github.com/azure5100/huahua-context-mode)";
   function assertNamed(h, where) {
     const ua = h["user-agent"] ?? "";
     assert.ok(ua.startsWith(UA_PREFIX) && ua.endsWith(UA_SUFFIX) && ua.length > UA_PREFIX.length + UA_SUFFIX.length, where + ": user-agent " + JSON.stringify(ua));

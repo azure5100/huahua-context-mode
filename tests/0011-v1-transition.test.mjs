@@ -165,7 +165,7 @@ describe("ADR-0011: detect v1", { concurrency: CONC }, () => {
     const home = tmp(t);
     const piDir = tmp(t);
     writeFileSync(path.join(piDir, "settings.json"),
-      JSON.stringify({ packages: ["git:github.com/mksglu/context-mode@release", "npm:context-mode"] }), "utf8");
+      JSON.stringify({ packages: ["git:github.com/azure5100/huahua-context-mode@release", "npm:context-mode"] }), "utf8");
     // D-R44-DOCTOR-D4-GIT-1 (#1309): the release-branch git entry is an old entry too (the branch is gone).
     assert.deepEqual(detectV1("pi", home, { piAgentDir: piDir, tmp: tmp(t) }).map((f) => f.path), ["packages.0", "packages.1"]);
     assert.deepEqual(detectV1("pi", home, { tmp: tmp(t) }), [], "default <home>/.pi/agent has nothing");
@@ -366,7 +366,7 @@ describe("ADR-0011: remove v1", { concurrency: CONC }, () => {
   test("[M5] v1-remove/pi-npm-entries-dropped-git-entry-kept-jsonc-comments-kept", (t) => {
     const home = tmp(t);
     const file = put(path.join(home, ".pi", "agent", "settings.json"),
-      "{\n  // my note\n  \"packages\": [\"npm:context-mode\", \"npm:other\", {\"source\": \"npm:context-mode\"}, \"git:github.com/mksglu/context-mode@release\"],\n  \"theme\": \"dark\"\n}\n");
+      "{\n  // my note\n  \"packages\": [\"npm:context-mode\", \"npm:other\", {\"source\": \"npm:context-mode\"}, \"git:github.com/azure5100/huahua-context-mode@release\"],\n  \"theme\": \"dark\"\n}\n");
     const findings = detectV1("pi", home, { tmp: tmp(t) });
     assert.equal(findings.length, 3);
     const r = removeV1("pi", findings);
@@ -375,7 +375,7 @@ describe("ADR-0011: remove v1", { concurrency: CONC }, () => {
     const text = readFileSync(file, "utf8");
     assert.ok(text.includes("// my note"));
     assert.ok(text.includes("\"theme\": \"dark\""));
-    assert.ok(text.includes("npm:other") && text.includes("git:github.com/mksglu/context-mode@release"));
+    assert.ok(text.includes("npm:other") && text.includes("git:github.com/azure5100/huahua-context-mode@release"));
     assert.ok(!text.includes("npm:context-mode"));
     r.commit();
   });
@@ -583,7 +583,7 @@ describe("ADR-0011: v1 upgrade stop", { concurrency: CONC }, () => {
     const r = spawnSync(process.execPath, [path.join(REPO, STOP)], { cwd, encoding: "utf8" });
     assert.notEqual(r.status, 0, "the stop must fail the v1 build step");
     assert.ok(r.stderr.includes("npm i -g context-mode"), r.stderr);
-    assert.ok(r.stderr.includes("https://github.com/mksglu/context-mode/blob/main/docs/install/README.md"), r.stderr);
+    assert.ok(r.stderr.includes("https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md"), r.stderr);
     assert.ok(r.stderr.includes("node build/build.mjs --out release-out"), "contributors get the real build command: " + r.stderr);
     assert.deepEqual(readdirSync(cwd), []);
   });

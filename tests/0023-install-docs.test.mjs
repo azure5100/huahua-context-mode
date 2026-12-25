@@ -107,11 +107,11 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
   const NPM = ["npm i -g context-mode", "context-mode setup --agents"];
   // id -> [install block lines, update block lines]
   const NATIVE = {
-    "claude-code": [["claude plugin marketplace add mksglu/context-mode", "claude plugin install context-mode@context-mode"], ["claude plugin update context-mode@context-mode"]],
-    codex: [["codex plugin marketplace add mksglu/context-mode", "codex plugin add context-mode@context-mode"], ["codex plugin marketplace upgrade context-mode"]],
-    gemini: [["gemini extensions install https://github.com/mksglu/context-mode"], ["gemini extensions update context-mode"]],
-    qwen: [["qwen extensions install https://github.com/mksglu/context-mode:context-mode"], ["qwen extensions update context-mode"]],
-    zcode: [["zcode plugins marketplace add mksglu/context-mode", "zcode plugins install context-mode@context-mode"], ["zcode plugins update context-mode@context-mode"]],
+    "claude-code": [["claude plugin marketplace add azure5100/huahua-context-mode", "claude plugin install huahua-context-mode@huahua-context-mode"], ["claude plugin update huahua-context-mode@huahua-context-mode"]],
+    codex: [["codex plugin marketplace add azure5100/huahua-context-mode", "codex plugin add huahua-context-mode@huahua-context-mode"], ["codex plugin marketplace upgrade huahua-context-mode"]],
+    gemini: [["gemini extensions install https://github.com/azure5100/huahua-context-mode"], ["gemini extensions update huahua-context-mode"]],
+    qwen: [["qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode"], ["qwen extensions update huahua-context-mode"]],
+    zcode: [["zcode plugins marketplace add azure5100/huahua-context-mode", "zcode plugins install huahua-context-mode@huahua-context-mode"], ["zcode plugins update huahua-context-mode@huahua-context-mode"]],
     pi: [["pi install npm:context-mode"], ["pi update --extensions"]],
     // D-OC2-NATIVE-CMD-1: OpenCode 2 first (@opencode/cli 2.2.5: `plugin add`, `plugin update`); the 1.19 form is a plain line after the block.
     // #1482: one update line per OpenCode version, each named in a trailing comment (opencode-ai 1.19.6 has no `plugin update`).
@@ -274,20 +274,20 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
 
   test("install-native: checkPlainCommands fails each old form and passes the plain commands", () => {
     const old = {
-      "a.md": "```sh\nclaude plugin marketplace add mksglu/context-mode#release\n```",
-      "b.md": "| Codex | `codex plugin marketplace add mksglu/context-mode@release` |",
-      "c.md": "`gemini extensions install https://github.com/mksglu/context-mode --ref release`",
+      "a.md": "```sh\nclaude plugin marketplace add azure5100/huahua-context-mode#release\n```",
+      "b.md": "| Codex | `codex plugin marketplace add azure5100/huahua-context-mode@release` |",
+      "c.md": "`gemini extensions install https://github.com/azure5100/huahua-context-mode --ref release`",
       "d.md": "```sh\nnpm i -g context-mode@next\n```",
       "e.md": "Until v2 is on `main`, `main` holds the old build.",
-      "f.md": "After v2 is on main: `claude plugin marketplace add mksglu/context-mode`",
+      "f.md": "After v2 is on main: `claude plugin marketplace add azure5100/huahua-context-mode`",
     };
     for (const [name, text] of Object.entries(old)) assert.equal(checkPlainCommands({ [name]: text }).length, 1, name + " must fail");
     assert.equal(OLD_FORMS.length, 6);
     const plain = {
-      "a.md": "```sh\nclaude plugin marketplace add mksglu/context-mode\nclaude plugin install context-mode@context-mode\n```",
-      "b.md": "| Codex | `codex plugin marketplace add mksglu/context-mode`, then `codex plugin add context-mode@context-mode` |",
-      "c.md": "`gemini extensions install https://github.com/mksglu/context-mode`",
-      "d.md": "```sh\nqwen extensions install https://github.com/mksglu/context-mode:context-mode\npi install npm:context-mode\nnpm i -g context-mode\n```",
+      "a.md": "```sh\nclaude plugin marketplace add azure5100/huahua-context-mode\nclaude plugin install huahua-context-mode@huahua-context-mode\n```",
+      "b.md": "| Codex | `codex plugin marketplace add azure5100/huahua-context-mode`, then `codex plugin add huahua-context-mode@huahua-context-mode` |",
+      "c.md": "`gemini extensions install https://github.com/azure5100/huahua-context-mode`",
+      "d.md": "```sh\nqwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode\npi install npm:context-mode\nnpm i -g context-mode\n```",
     };
     assert.deepEqual(checkPlainCommands(plain), []);
   });
@@ -299,15 +299,15 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
   const KEEP_HOME = "Never run `rm -rf ~/.context-mode`";
   const GW_OFF = "`npx @context-mode/cli disconnect`, then `npx @context-mode/cli logout`";
   const samplePages = {
-    "claude-code.md": "# Claude Code\n\n## Install\n\n```sh\nclaude plugin marketplace add mksglu/context-mode\nclaude plugin install context-mode@context-mode\n```\n\n## Remove\n\n```sh\nclaude plugin marketplace remove context-mode\n```\n",
+    "claude-code.md": "# Claude Code\n\n## Install\n\n```sh\nclaude plugin marketplace add azure5100/huahua-context-mode\nclaude plugin install huahua-context-mode@huahua-context-mode\n```\n\n## Remove\n\n```sh\nclaude plugin marketplace remove huahua-context-mode\n```\n",
     "kiro.md": "# Kiro\n\n## Install\n\n```sh\nnpm i -g context-mode\ncontext-mode setup --agents kiro\n```\n\n## Remove\n\n```sh\ncontext-mode setup --remove --agents kiro\n```\n",
     "README.md": "# Install\n\n## Uninstall\n\n```sh\ncontext-mode setup --remove\nnpm rm -g context-mode\n```\n",
   };
   const sampleInstall = (o = {}) => [
     "# Install Context Mode (Local OSS Plugin)", "",
     o.guard ?? GUARD, "That command signs in to a Private AI Gateway account.", "",
-    "## Claude Code", "", "```sh", ...(o.claude ?? ["claude plugin marketplace add mksglu/context-mode", "claude plugin install context-mode@context-mode"]), "```", "",
-    "Remove:", "", "```sh", ...(o.claudeRemove ?? ["claude plugin marketplace remove context-mode"]), "```", "",
+    "## Claude Code", "", "```sh", ...(o.claude ?? ["claude plugin marketplace add azure5100/huahua-context-mode", "claude plugin install huahua-context-mode@huahua-context-mode"]), "```", "",
+    "Remove:", "", "```sh", ...(o.claudeRemove ?? ["claude plugin marketplace remove huahua-context-mode"]), "```", "",
     "## Kiro", "", "```sh", "npm i -g context-mode", "context-mode setup --agents kiro", ...(o.extra ?? []), "```", "",
     "```sh", "context-mode setup --remove --agents kiro", "```", "",
     "## Remove", "", "```sh", "context-mode setup --remove", "```", "",
@@ -322,7 +322,7 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
     const gaps = {
       "no guard line": { guard: "Use the Gateway when you like." },
       "no ~/.context-mode warning": { home: "Clean up as you like." },
-      "an agent install line is missing": { claude: ["claude plugin marketplace add mksglu/context-mode"] },
+      "an agent install line is missing": { claude: ["claude plugin marketplace add azure5100/huahua-context-mode"] },
       "an agent remove line is missing": { claudeRemove: [] },
       "a fenced line that no docs/install page has": { extra: ["npm i -g context-mode@latest"] },
       "the Gateway command in a fence": { extra: ["npx @context-mode/cli"] },
@@ -377,11 +377,11 @@ describe("ADR-0023 pi and Gemini pages", { concurrency: CONC }, () => {
 
   test("gemini guide installs with the extension (method 1)", () => {
     const md = read("docs/install/gemini.md");
-    assert.ok(section(md, "Install").includes("gemini extensions install https://github.com/mksglu/context-mode"));
+    assert.ok(section(md, "Install").includes("gemini extensions install https://github.com/azure5100/huahua-context-mode"));
     assert.doesNotMatch(md, /It does not work yet/);
-    assert.match(md, /gemini extensions update context-mode/);
-    assert.match(md, /gemini extensions uninstall context-mode/);
-    assert.match(read("docs/install/README.md"), /\| Gemini CLI \| `gemini extensions install https:\/\/github\.com\/mksglu\/context-mode` \| `gemini extensions update context-mode` \|/);
+    assert.match(md, /gemini extensions update huahua-context-mode/);
+    assert.match(md, /gemini extensions uninstall huahua-context-mode/);
+    assert.match(read("docs/install/README.md"), /\| Gemini CLI \| `gemini extensions install https:\/\/github\.com\/mksglu\/context-mode` \| `gemini extensions update huahua-context-mode` \|/);
   });
 
   test("pi guide does not claim a missing package.json or a /ctx-doctor command in Pi", () => {
@@ -405,7 +405,7 @@ describe("ADR-0023 Qwen and Kiro pages", { concurrency: CONC }, () => {
   // D-FU-RM-QWEN-2 and D-FU-RM-KIRO-2: install guide text for Qwen Code and Kiro must match the release build.
 
   const read = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
-  const INSTALL = "qwen extensions install https://github.com/mksglu/context-mode:context-mode";
+  const INSTALL = "qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode";
 
   test("qwen guide installs with the extension (method 1), which registers the server and the hooks", () => {
     const md = read("docs/install/qwen.md");
@@ -413,10 +413,10 @@ describe("ADR-0023 Qwen and Kiro pages", { concurrency: CONC }, () => {
     assert.ok(install.includes(INSTALL), "Install section lacks the extension install command");
     assert.doesNotMatch(install, /qwen mcp add/, "Install section still uses qwen mcp add");
     assert.doesNotMatch(md, /It does not work yet/, "guide still says the extension install is broken");
-    assert.match(md, /qwen extensions uninstall context-mode/);
-    assert.match(md, /qwen extensions update context-mode/);
+    assert.match(md, /qwen extensions uninstall huahua-context-mode/);
+    assert.match(md, /qwen extensions update huahua-context-mode/);
     const readme = read("docs/install/README.md");
-    assert.match(readme, /\| Qwen Code \| `qwen extensions install https:\/\/github\.com\/mksglu\/context-mode:context-mode` \| `qwen extensions update context-mode` \|/, "README row for Qwen Code does not name the extension command");
+    assert.match(readme, /\| Qwen Code \| `qwen extensions install https:\/\/github\.com\/mksglu\/huahua-context-mode:huahua-context-mode` \| `qwen extensions update huahua-context-mode` \|/, "README row for Qwen Code does not name the extension command");
   });
 
   test("kiro guide does not claim the release hook file uses PromptSubmit or that hook.mjs drops UserPromptSubmit", () => {
@@ -458,7 +458,7 @@ describe("ADR-0023 simple wording", { concurrency: CONC }, () => {
 
   test("install-docs-simple: the simple forms pass", () => {
     const ok = ["```sh", "npm i -g context-mode", "context-mode setup", "context-mode setup --agents codex",
-      "context-mode setup --print codex", "claude plugin marketplace add mksglu/context-mode", "context-mode doctor", "```"].join("\n");
+      "context-mode setup --print codex", "claude plugin marketplace add azure5100/huahua-context-mode", "context-mode doctor", "```"].join("\n");
     assert.deepEqual(checkSimpleLines("ok.md", ok), []);
   });
 

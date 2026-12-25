@@ -11,7 +11,7 @@ HOME below is `%USERPROFILE%`. Native install is the host's own command (ADR-002
 
 | Host | Windows paths setup writes | Native install on Windows | Windows CLI in the matrix | Open items |
 |---|---|---|---|---|
-| claude-code | `%USERPROFILE%\.claude\plugins\cache\...` (copy the host makes), `%USERPROFILE%\.claude\settings.json` | `claude plugin marketplace add <dir>` + `claude plugin install context-mode@context-mode` (run by setup) | `@anthropic-ai/claude-code` 2.1.312 | No logged-in session; hook-seen stays WARN. |
+| claude-code | `%USERPROFILE%\.claude\plugins\cache\...` (copy the host makes), `%USERPROFILE%\.claude\settings.json` | `claude plugin marketplace add <dir>` + `claude plugin install huahua-context-mode@huahua-context-mode` (run by setup) | `@anthropic-ai/claude-code` 2.1.312 | No logged-in session; hook-seen stays WARN. |
 | codex | `%USERPROFILE%\.codex\config.toml`, `hooks.json`, `skills\` (or `%CODEX_HOME%`) | `codex plugin marketplace add` + `codex plugin add` | `@openai/codex` 0.165.0 | Codex ignores HOME on Windows (Rust `dirs`); the matrix sets CODEX_HOME inside the test HOME (D-WIN-CODEXHOME-E2E-1). A user with a normal profile needs nothing. |
 | gemini | `%USERPROFILE%\.gemini\extensions\context-mode`, `settings.json` | `gemini extensions link <dir> --consent` (run by setup; D-INST-1) | `@google/gemini-cli` 0.66.0 | gemini 0.66.0 exits 0xC0000409 after a successful link; setup accepts it only when `extensions list` shows the extension (D-WIN-EXITCRASH-1). Gemini runs hooks through PowerShell (GEM-WIN-5). |
 | qwen | `%USERPROFILE%\.qwen\extensions\context-mode`, `settings.json` | `qwen extensions link <dir>` (run by setup; `y` on stdin) | `@qwen-code/qwen-code` 0.26.2 | none |

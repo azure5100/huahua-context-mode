@@ -19,7 +19,7 @@ Agent: Claude Code (agent version not stated in the source). GS6 status: **FAIL*
 | Live 1 MiB check | 134 ms | `HOOK_COMBINED_P95_MS` 60 ms | over |
 | Bare Node, p95 | 31 to 33 ms | reference only | - |
 
-The misses at 64 KB and in `T-GS6` are 1 to 2 ms over the budget. The 1 MiB case is about 2x over. Open items: `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/BLOCKED-M7.md`; fixes so far: D-M7-FT-1, D-M7-FT-2 in `docs/architecture/modules/DEVIATIONS.md`.
+The misses at 64 KB and in `T-GS6` are 1 to 2 ms over the budget. The 1 MiB case is about 2x over. Open items: `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/BLOCKED-M7.md`; fixes so far: D-M7-FT-1, D-M7-FT-2 in `docs/architecture/modules/DEVIATIONS.md`.
 
 ## Context bytes
 
@@ -28,4 +28,4 @@ Final A/B (`bench/live/results/ab-final.json`, `bench/RESULTS.md`, 2026-10-20, C
 Saving score, median of 3 runs (`bench/saving-score.mjs`, 2026-10-21, `980272a5`): M1 94.21, M2 87.23, `guardsOk` false (gate guard). Final A/B (`bench/live/results/ab-final2.json`, 2026-10-21): large tasks median tool_result bytes off 4,694.5, with the plugin 734.5.
 
 See `bench/RESULTS.md` for the offline replay (byte count over real transcripts) and the live runs, and `bench/routing-results.md` for live routing.
-A short summary is in the README "Benchmarks" section and in `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/LAUNCH.md`.
+A short summary is in the README "Benchmarks" section and in `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/LAUNCH.md`.

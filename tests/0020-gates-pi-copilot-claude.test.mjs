@@ -443,7 +443,7 @@ createInterface({ input: process.stdin }).on("line", (l) => {
 
     const SKIP = process.platform === "win32" && "fake agent binaries are sh scripts";
     const REPO = path.resolve(import.meta.dirname, "..");
-    const PLUGIN = "context-mode@context-mode";
+    const PLUGIN = "huahua-context-mode@huahua-context-mode";
 
     // The text `claude plugin list` prints (2.1.274): a block per plugin, the Status line ends in enabled / disabled.
     const FAKE = (state) => `case "$1 $2" in
@@ -500,7 +500,7 @@ createInterface({ input: process.stdin }).on("line", (l) => {
       writeFileSync(`${s.state}.off`, "");
       const before = await runDoctor(opts(s));
       assert.equal(before.exitCode, 1, "doctor FAILs while the plugin is disabled");
-      assert.match(before.agents[0].reason, /hook-enabled: .*disabled.*claude plugin enable context-mode@context-mode/);
+      assert.match(before.agents[0].reason, /hook-enabled: .*disabled.*claude plugin enable huahua-context-mode@huahua-context-mode/);
       const res = await runSetup({ ...opts(s), runId: "r1" });
       assert.equal(res.agents[0].status, "PASS", JSON.stringify(res.agents[0], null, 2));
       assert.equal(readFileSync(`${s.state}.log`, "utf8"), "enabled\n", "setup ran claude plugin enable once");

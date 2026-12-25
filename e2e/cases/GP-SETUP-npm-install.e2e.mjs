@@ -264,7 +264,7 @@ int main(int argc, char **argv) {
   if (argc > 2 && strcmp(argv[1], "plugin") == 0) {
     if (strcmp(argv[2], "install") == 0) { FILE *f = fopen(state, "w"); if (f) fclose(f); return 0; }
     if (strcmp(argv[2], "uninstall") == 0) { remove(state); return 0; }
-    if (strcmp(argv[2], "list") == 0) { FILE *f = fopen(state, "r"); if (f) { fclose(f); puts("context-mode@context-mode 2.0.0"); } return 0; }
+    if (strcmp(argv[2], "list") == 0) { FILE *f = fopen(state, "r"); if (f) { fclose(f); puts("huahua-context-mode@huahua-context-mode 2.0.0"); } return 0; }
   }
   return 0;
 }

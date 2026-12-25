@@ -36,7 +36,7 @@ Exactly one line is added to each of v1's two existing output paths:
 ### 1.2 Exact text
 
 ```
-context-mode v2 is available: https://github.com/mksglu/context-mode/blob/main/README.md#upgrading-from-v1
+context-mode v2 is available: https://github.com/azure5100/huahua-context-mode/blob/main/README.md#upgrading-from-v1
 ```
 
 This is Assumption A1 (§7 below): ADR-0011 names the sentence ("context-mode v2 is available: <link to Upgrading from v1>") but not the literal URL. The link target is `README.md`'s §5 heading, anchored by GitHub's own heading-to-anchor rule (`## Upgrading from v1` → `#upgrading-from-v1`), because ADR-0011 §"d) npm deprecate" already names the README as "the main channel" and gives no second doc.
@@ -193,9 +193,9 @@ None owned by this module. The harness constants (`--model claude-sonnet-5 --eff
 
    | Agent | Rollback command |
    |---|---|
-   | Claude Code | `npm install -g context-mode` (reinstall the last v1 npm version), then `claude plugin uninstall context-mode@context-mode` to remove the v2 marketplace entry |
+   | Claude Code | `npm install -g context-mode` (reinstall the last v1 npm version), then `claude plugin uninstall huahua-context-mode@huahua-context-mode` to remove the v2 marketplace entry |
    | Codex | revert `config.toml`'s `[mcp_servers.context-mode*]` block to the v1 entry (`npx -y context-mode mcp`), then restart Codex |
-   | Gemini | `gemini extensions uninstall context-mode`, then add the v1 entry by hand in `~/.gemini/settings.json`: `"mcpServers": {"context-mode": {"command": "npx", "args": ["-y", "context-mode", "mcp"]}}` (ADR-0011 "Facts": no CLI-native rollback exists for this install path) |
+   | Gemini | `gemini extensions uninstall huahua-context-mode`, then add the v1 entry by hand in `~/.gemini/settings.json`: `"mcpServers": {"context-mode": {"command": "npx", "args": ["-y", "context-mode", "mcp"]}}` (ADR-0011 "Facts": no CLI-native rollback exists for this install path) |
    | Qwen | same as Gemini, under `~/.qwen/settings.json` (ADR-0011 "Facts") |
    | Copilot CLI | `npm install -g context-mode`, then recreate `~/.copilot/hooks/context-mode.json` from the v1 release's own install step |
    | VS Code | `npm install -g context-mode`, then recreate `<project>/.github/hooks/context-mode.json` from the v1 release's own install step |
@@ -237,7 +237,7 @@ None.
 
 | # | Assumption | Reason |
 |---|---|---|
-| A1 | The v1 patch's doctor/stats line links to `https://github.com/mksglu/context-mode/blob/main/README.md#upgrading-from-v1`. | ADR-0011 names the sentence but not the URL; README.md is already named as "the main channel" in the same ADR, and GitHub's own anchor rule gives this exact fragment for the `## Upgrading from v1` heading. |
+| A1 | The v1 patch's doctor/stats line links to `https://github.com/azure5100/huahua-context-mode/blob/main/README.md#upgrading-from-v1`. | ADR-0011 names the sentence but not the URL; README.md is already named as "the main channel" in the same ADR, and GitHub's own anchor rule gives this exact fragment for the `## Upgrading from v1` heading. |
 | A2 | `build/check-removed.mjs`'s `REMOVED_PATHS` list is the literal set from ADR-0015's "Largest items deleted" bullets, not every one of the "489 files / 10,089,511 bytes" counted there. | ADR-0015 gives a full byte count but only enumerates the largest items by name; checking every one of 489 files would require a second, unwritten ledger (ADR-0015 itself defers `tests/` deletion "once the GS4 ledger is complete" — that ledger is out of this module's scope). |
 | A3 | `plantV1Install`'s fixture content is the literal file/path text from ADR-0011's v1-cleanup table per agent, not a byte-for-byte copy of any real v1 release artifact. | ADR-0011's table is the only source of truth for "what a v1 install leaves behind" available to this spec; no v1 fixture file is named in the sources list. |
 | A4 | Rollback commands for Copilot CLI, VS Code, Kiro and ZCode reinstall v1 via `npm install -g context-mode` plus hand-recreating the hook file "from the v1 release's own install step". | ADR-0011 marks these agents "test first, then document" and gives no rollback command; since their forward-install path is exactly "the agent's git install" after `npm uninstall -g` (ADR-0011 "npm users" row), the symmetric rollback is reinstalling the npm package that still carries the original install logic — the same reasoning ADR-0011 uses explicitly for Pi and OpenCode 2 (reverse the exact forward-install edit). |
@@ -246,5 +246,5 @@ None.
 ## Changes
 
 - 2026-10-16 (DECISIONS-r9, S8): added §6 naming each v1 env var's v2 fate (E2 `CONTEXT_MODE_REQUIRE_SECURITY` kept as `REQUIRE_SECURITY_ENV`, E3 `CONTEXT_MODE_BASH_NUDGE_MIN_COMMAND_BYTES` ignored); renumbered old §6 Assumptions to §7 and fixed its one cross-reference.
-- 2026-10-19 (M7-S1): sign-off run recorded in TECH-SPEC §1.1. `check-removed.mjs` FAIL (22 paths), live T-CMP FAIL, R1/R2 PENDING owner. M7 stays open in `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/progress.json`.
-- 2026-10-19 (M7-S2): second-pass DEVIATION blocks copied into DEVIATIONS.md (T9-1/2, F5-1, CA-1, W3-1, CX-1/2, W4-1). `check-removed.mjs` exit 0 and the 6 `v1-migration-*` live cases PASS, so R3–R8 PASS; R1, R2 PENDING owner (D-M7-arch-5). TECH-SPEC §1.1 lists GS6 and GS11 FAIL; M7 stays open in `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/progress.json`.
+- 2026-10-19 (M7-S1): sign-off run recorded in TECH-SPEC §1.1. `check-removed.mjs` FAIL (22 paths), live T-CMP FAIL, R1/R2 PENDING owner. M7 stays open in `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/progress.json`.
+- 2026-10-19 (M7-S2): second-pass DEVIATION blocks copied into DEVIATIONS.md (T9-1/2, F5-1, CA-1, W3-1, CX-1/2, W4-1). `check-removed.mjs` exit 0 and the 6 `v1-migration-*` live cases PASS, so R3–R8 PASS; R1, R2 PENDING owner (D-M7-arch-5). TECH-SPEC §1.1 lists GS6 and GS11 FAIL; M7 stays open in `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/progress.json`.

@@ -79,7 +79,7 @@ LV1 confirms, rather than decides, that Claude Code ignores `allow` + `updatedIn
 - The main thread of `claude --agent x` (carries `agent_type`, no `agent_id`) → treated as the main session, not a subagent
 - A subagent with `disallowedTools: mcp__*` in its frontmatter → ctx tools are excluded from its tool set, so it gets case B/C, never a case-A deny naming a tool it cannot call
 
-## r3 decisions (2026-10-14, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
+## r3 decisions (2026-10-14, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
 
 - **Q3:** case B never uses `allow` + `updatedInput`. The deny reason carries the full rewritten wrapper command; the subagent runs it with its own Bash.
 - **Q1:** case C also covers other MCP servers' tools (`mcp__<other>__*`).

@@ -878,7 +878,7 @@ describe("ADR-0007: Pi agent dir", { concurrency: CONC }, () => {
   // Concurrent: explicit env and temp home per test.
   const WIN_HOME = "C:\\Users\\Jo Doe";
   const WIN_PI = "D:\\pi agent";
-  const PI_GIT = "git:github.com/mksglu/context-mode@release";
+  const PI_GIT = "git:github.com/azure5100/huahua-context-mode@release";
 
   function tmp(t) {
     const dir = realpathSync.native(mkdtempSync(path.join(tmpdir(), "cm-pidir-")));

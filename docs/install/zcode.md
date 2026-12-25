@@ -3,14 +3,14 @@
 ## Install
 
 ```sh
-zcode plugins marketplace add mksglu/context-mode
-zcode plugins install context-mode@context-mode
+zcode plugins marketplace add azure5100/huahua-context-mode
+zcode plugins install huahua-context-mode@huahua-context-mode
 ```
 
 Update:
 
 ```sh
-zcode plugins update context-mode@context-mode
+zcode plugins update huahua-context-mode@huahua-context-mode
 ```
 
 Check: `context-mode doctor`
@@ -49,12 +49,12 @@ context-mode doctor --agents zcode
 zcode plugins list
 ```
 
-`context-mode@context-mode` must be listed as `[enabled]`. Then run `/ctx-doctor` in ZCode.
+`huahua-context-mode@huahua-context-mode` must be listed as `[enabled]`. Then run `/ctx-doctor` in ZCode.
 
 ## Remove
 
 ```sh
-zcode plugins uninstall context-mode@context-mode
+zcode plugins uninstall huahua-context-mode@huahua-context-mode
 ```
 
 If you also ran setup, undo it first:
@@ -77,7 +77,7 @@ ZCode 0.17.0 (built from zai-org/ZCode `3c5b2276`) reads `~/.zcode/cli/config.js
 
 ## Report a problem
 
-Run `context-mode doctor --agents zcode`. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/mksglu/context-mode/issues/new?template=bug.yml) and paste the report.
+Run `context-mode doctor --agents zcode`. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/azure5100/huahua-context-mode/issues/new?template=bug.yml) and paste the report.
 
 ## Verified
 
@@ -90,4 +90,4 @@ Tested on macOS (arm64), Node 26, a clean temporary HOME, the npm-packed build o
 | `context-mode doctor --agents zcode` | not installed | 2026-10-23 | Pass |
 | `context-mode setup --remove --yes` | not installed | 2026-10-23 | Pass: files restored (`Restored N file(s).`) |
 
-ZCode was not installed, so a Pass here means the config entry and the MCP handshake checked out, not that ZCode loaded the server. See [CLI report](https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md) and the [engine tests](../../tests/0019-setup-engine.test.mjs), [DEVIATIONS](../architecture/modules/DEVIATIONS.md). Windows commands are not run.
+ZCode was not installed, so a Pass here means the config entry and the MCP handshake checked out, not that ZCode loaded the server. See [CLI report](https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md) and the [engine tests](../../tests/0019-setup-engine.test.mjs), [DEVIATIONS](../architecture/modules/DEVIATIONS.md). Windows commands are not run.

@@ -14,7 +14,7 @@ import { ctxSearch } from "../src/core/tools/search.ts";
 
 describe("ADR-0017: every v1 PreToolUse call through the built v2 hook bundle", () => {
   // Differential test: every PreToolUse call the v1 suite makes (tests/fixtures/v1-cases/pretooluse.json, recorded from
-  // context-mode 1.0.169 by https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/scripts/v1-cases/) goes through the built v2 hook bundle. v1 allow/deny must equal v2 allow/deny,
+  // context-mode 1.0.169 by https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/scripts/v1-cases/) goes through the built v2 hook bundle. v1 allow/deny must equal v2 allow/deny,
   // or the difference must sit in ALLOW below with a DEVIATIONS row id. A difference in neither fails the test: no silent skips.
   // Serial: one shared before/after (built bundle and temp dir), and each test spawns the hook once.
   const ROOT = join(import.meta.dirname, "..");

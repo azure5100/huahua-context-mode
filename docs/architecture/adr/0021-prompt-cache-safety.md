@@ -1,7 +1,7 @@
 # ADR-0021: Prompt-cache safety
 
 - Status: Accepted.
-- Evidence: `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/cache/RESULT.md`. Deviation: D-CACHE-PI-1.
+- Evidence: `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/cache/RESULT.md`. Deviation: D-CACHE-PI-1.
 
 ## Context
 

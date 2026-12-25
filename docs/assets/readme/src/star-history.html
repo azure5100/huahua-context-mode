@@ -6,7 +6,7 @@
 svg .tl{font-family:var(--mono);font-size:12px;fill:var(--muted)}svg .end{font-family:var(--mono);font-size:15px;font-weight:600;fill:var(--fg)}
 svg .ev{font-family:var(--mono);font-size:12px;fill:var(--fg)}</style></head><body>
 <main class="art" id="art"><div class="dots"></div>
-<div class="abs eyebrow" style="left:64px;top:52px">GitHub stars, mksglu/context-mode</div>
+<div class="abs eyebrow" style="left:64px;top:52px">GitHub stars, azure5100/huahua-context-mode</div>
 <div class="h h2"><span id="hs"></span> stars <em id="hsince"></em></div>
 <svg id="sv" class="abs" style="left:64px;top:150px" width="1152" height="400"></svg>
 <div class="cap">Cumulative stars per day from the GitHub stargazers API (starredAt), read <span id="hread"></span>; the last point is the total on that day.
@@ -15,7 +15,7 @@ Hacker News front page 2026-02-28 (item 47193064). Green ticks: days on GitHub T
 <script>
 // D-README-STAR-1: sv and NS are set here, before any drawing; window.__drawn tells render.mjs that the chart is drawn.
 var sv=document.getElementById("sv"),NS="http://www.w3.org/2000/svg";
-// Days on GitHub Trending: the 14 issues "Check trending repo: mksglu/context-mode" in github.com/uibm/trending-watcher (read 2026-11-01).
+// Days on GitHub Trending: the 14 issues "Check trending repo: azure5100/huahua-context-mode" in github.com/uibm/trending-watcher (read 2026-11-01).
 var TRENDING=["2026-04-24","2026-05-06","2026-09-08","2026-09-09","2026-10-01","2026-10-02","2026-10-03","2026-10-04","2026-10-11","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-17"];
 var HN="2026-02-28";
 document.getElementById("hs").textContent=STARS.toLocaleString("en-US");document.getElementById("hsince").textContent="since "+D[0][0]+".";document.getElementById("hread").textContent=READ_AT;

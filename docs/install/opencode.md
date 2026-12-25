@@ -85,7 +85,7 @@ It puts each touched file back. To remove the package too, see [Uninstall](./REA
 
 ## Report a problem
 
-Run `context-mode doctor --agents opencode`. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/mksglu/context-mode/issues/new?template=bug.yml) and paste the report.
+Run `context-mode doctor --agents opencode`. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/azure5100/huahua-context-mode/issues/new?template=bug.yml) and paste the report.
 
 ## Verified
 
@@ -100,6 +100,6 @@ Tested on macOS (arm64), Node 26, a clean temporary HOME, the npm-packed build o
 
 Read, not run: the 1.19.4 plugin resolver treats a `file://` value, an absolute path and a drive-letter path (`C:\\` or `C:/`) as a file entry and converts it with `pathToFileURL`, so setup writes the bare absolute path on Windows too (D-WIN-OCENTRY-1). On macOS a path with spaces showed as `file:///.../home%20dir/...` in `opencode debug config`.
 
-Live fire (OpenCode 1.19.5, macOS arm64, temp HOME, fake local OpenAI-compatible provider, no key): the plugin installed with `opencode plugin context-mode --global` replaced the output of `cat big.log` (192 KB) with a 160-byte `ctx_execute` redirect. Test: `tests/e2e/opencode-fire.test.mjs`, skipped when `opencode` is not on PATH. Not run: Windows commands. Evidence: [CLI report](https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md), [engine tests](../../tests/0019-setup-engine.test.mjs), [DEVIATIONS](../architecture/modules/DEVIATIONS.md).
+Live fire (OpenCode 1.19.5, macOS arm64, temp HOME, fake local OpenAI-compatible provider, no key): the plugin installed with `opencode plugin context-mode --global` replaced the output of `cat big.log` (192 KB) with a 160-byte `ctx_execute` redirect. Test: `tests/e2e/opencode-fire.test.mjs`, skipped when `opencode` is not on PATH. Not run: Windows commands. Evidence: [CLI report](https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md), [engine tests](../../tests/0019-setup-engine.test.mjs), [DEVIATIONS](../architecture/modules/DEVIATIONS.md).
 
 Live fire (OpenCode 2.2.5 `@opencode/cli`, macOS arm64, temp HOME, fake local provider, no key): the built package directory in the `plugin` list loaded with no warning, the model request listed `ctx_execute`, `ctx_search` and `ctx_stats`, and `cat big.log` was replaced with the `ctx_execute` redirect. Before the fix the 2.2.5 loader logged `failed to load plugin ... app.tool is not a function`. Test: `tests/0020-fire-plugin-ext.test.mjs` (`CM_OPENCODE2_DIR`; CI installs 1.19.5 and 2.2.5 on all 3 OS). The doctor reads the host version, then reads the server entry with `debug config --pure` on 1.x and `debug config --standalone` on 2.x (D-OC2-DOCTOR-1, D-OC2-LIST-1, D-OC1-LIST-2). Not run: Windows commands.

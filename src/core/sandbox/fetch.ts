@@ -80,7 +80,7 @@ const STATUS_REDIRECT: ReadonlySet<number> = new Set([301, 302, 303, 307, 308]);
 // D-1380-FETCH-UA-1 (#1380): every request names itself, as v1's undici fetch did (user-agent and accept). Some
 // hosts (en.wikipedia.org) answer 403 to a request with no user-agent. The version comes once from the bundle's
 // package.json; the dev tree has none, so it is "dev".
-const UA_HOME = "https://github.com/mksglu/context-mode";
+const UA_HOME = "https://github.com/azure5100/huahua-context-mode";
 const UA_DEV_VERSION = "dev";
 let namedHeaders: Readonly<Record<string, string>> | undefined;
 function baseHeaders(): Readonly<Record<string, string>> {

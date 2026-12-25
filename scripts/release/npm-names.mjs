@@ -58,7 +58,7 @@ const README = (name, main, bins) => `# ${name}
 
 Context Mode lives at [${main}](https://www.npmjs.com/package/${main}). This package installs ${main} and gives you the ${bins.map((b) => "\`" + b + "\`").join(" and ")} command.
 
-Source: https://github.com/mksglu/context-mode
+Source: https://github.com/azure5100/huahua-context-mode
 `;
 
 // One shim package: package.json, root.mjs (finds the main package), cli.mjs, opencode/plugin.js, pi/index.js, README.md, LICENSE.

@@ -102,7 +102,7 @@
    ],
    "mcp_servers": [
     {
-     "name": "plugin:context-mode:context-mode",
+     "name": "plugin:huahua-context-mode:huahua-context-mode",
      "status": "connected",
      "source": "plugin"
     }
@@ -208,7 +208,7 @@
     {
      "name": "context-mode",
      "path": "/TMP",
-     "source": "context-mode@context-mode",
+     "source": "huahua-context-mode@huahua-context-mode",
      "version": "2.0.0-next.26"
     },
     {

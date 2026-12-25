@@ -1,4 +1,4 @@
-// e2e/checks/windows-hosts.mjs: the Windows host proof (https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/windows-all.workflow.js, phase Matrix).
+// e2e/checks/windows-hosts.mjs: the Windows host proof (https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/windows-all.workflow.js, phase Matrix).
 // Runs on windows-latest, ubuntu-latest and macos-latest from ci.yml job "windows hosts". Black box (GS4): spawns the
 // packed npm bin and the host CLIs; no src/ import.
 //
@@ -316,7 +316,7 @@ function stepCodexPlugin(home, env) {
   mkdirSync(e.CODEX_HOME, { recursive: true });
   const mk = run(codex, ["plugin", "marketplace", "add", outDir], { env: e });
   if (mk.status !== 0) return record("codex", "plugin-route", false, `marketplace add exit ${mk.status} ${tail(mk.stderr)} ${tail(mk.stdout)}`);
-  const add = run(codex, ["plugin", "add", "context-mode@context-mode"], { env: e });
+  const add = run(codex, ["plugin", "add", "huahua-context-mode@huahua-context-mode"], { env: e });
   if (add.status !== 0) return record("codex", "plugin-route", false, `plugin add exit ${add.status} ${tail(add.stderr)} ${tail(add.stdout)}`);
   const r = run(cmBin, ["setup", "--yes", "--agents", "codex", "--json"], { env: e });
   const json = lastJson(r.stdout);

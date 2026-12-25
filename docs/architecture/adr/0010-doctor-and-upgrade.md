@@ -95,7 +95,7 @@ Cases:
 
 Golden: the doctor table, the upgrade diff, rollback, and no baked paths.
 
-## r3 decision (2026-10-14, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
+## r3 decision (2026-10-14, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
 
 - Q16: uninstall is a mode of `ctx_upgrade` (`mode: uninstall`). It requires the tool argument `confirmDelete: true` to remove user data; when that argument is absent, on any host, the default is `false` and user data is preserved. Either way, it always stops the server and removes the cache and context-mode's own config entries.
 

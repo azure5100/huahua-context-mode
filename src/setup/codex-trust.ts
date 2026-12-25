@@ -245,7 +245,7 @@ export function pluginTrustEntries(hooks: PluginHook[], doc?: unknown): [readonl
   });
 }
 
-/** The plugin id Codex gives our package (`codex plugin add context-mode@context-mode`). */
+/** The plugin id Codex gives our package (`codex plugin add huahua-context-mode@huahua-context-mode`). */
 export const CODEX_PLUGIN_ID = `${SERVER_KEY}@${SERVER_KEY}`;
 /** The one-line fix both doctors print when Codex lists our plugin hooks untrusted. */
 export const CODEX_UNTRUSTED_FIX = "run: context-mode setup";

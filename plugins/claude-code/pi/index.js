@@ -20235,7 +20235,7 @@ var STATS_WAYS = Object.freeze([
   ["replace", "\u2591", "hook cut down"]
 ]);
 var STATS_INDEX_TOOLS = Object.freeze(["ctx_index", "ctx_search"]);
-var STATS_FOOTER_URL = "https://contextmode.ai/engine?utm_source=ctx_stats&utm_medium=stats";
+var STATS_FOOTER_URL = "https://github.com/azure5100/huahua-context-mode";
 var PURGE_SCOPES = Object.freeze(["session", "source", "project"]);
 var PURGE_NO_SCOPE_LINE = "ctx_purge: pick one scope \u2014 session, source, or project.";
 var PURGE_MANY_SCOPES_LINE = "ctx_purge: pick only one scope \u2014 session, source, or project.";
@@ -20249,7 +20249,7 @@ var DECISION_TOOL = "AskUserQuestion";
 var DECISION_ANSWERS_KEY = "answers";
 var DECISION_OPTION_KEY = "option";
 var DECISION_LABEL_JOIN = " | ";
-var RELEASE_REPO_URL = "https://github.com/mksglu/context-mode.git";
+var RELEASE_REPO_URL = "https://github.com/azure5100/huahua-context-mode.git";
 var BUNDLE_SHA = true ? "372449b31cfa6585ad7b0dd07ff05ef273eeaab5" : void 0;
 var DOCTOR_CHECK_ORDER = Object.freeze(["D1", "D2", "D3", "D4", "D5", "D5b", "D6", "D7", "D8", "D9", "D10", "D11"]);
 var DOCTOR_LABEL = Object.freeze({
@@ -20571,7 +20571,7 @@ var UNSUPPORTED_HOSTS = Object.freeze([
     source: "v1.0.169:src/adapters/client-map.ts:23-25; detect.ts:213,600"
   })
 ]);
-var SUPPORTED_AGENTS_DOCS_URL = "https://github.com/mksglu/context-mode/blob/main/docs/install/README.md";
+var SUPPORTED_AGENTS_DOCS_URL = "https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md";
 var D3_ROOT_FIX_JOIN = " or ";
 function D3_ROOT_FIX(installs) {
   return `remove the extra install: ${installs.map((i) => `claude plugin uninstall ${i.key} --scope ${i.scope}`).join(D3_ROOT_FIX_JOIN)}`;
@@ -20658,11 +20658,11 @@ var HEAL_TS_SEP = ".";
 var OWNER_STOP_EXT = ".stop";
 var UPGRADE_DATA_DELETED = "user data deleted";
 var UPGRADE_HOST_COMMAND = Object.freeze({
-  "claude-code": "claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode",
-  codex: "codex plugin marketplace upgrade context-mode && context-mode setup --agents codex",
+  "claude-code": "claude plugin marketplace update huahua-context-mode && claude plugin update huahua-context-mode@huahua-context-mode",
+  codex: "codex plugin marketplace upgrade huahua-context-mode && context-mode setup --agents codex",
   // #1599: setup writes the hook trust Codex asks again
-  gemini: "gemini extensions update context-mode",
-  qwen: "qwen extensions update context-mode",
+  gemini: "gemini extensions update huahua-context-mode",
+  qwen: "qwen extensions update huahua-context-mode",
   pi: "pi update --extensions",
   omp: "omp plugin upgrade context-mode",
   // ADR-0026 decision 4: OMP native update
@@ -20670,15 +20670,15 @@ var UPGRADE_HOST_COMMAND = Object.freeze({
   "copilot-cli": "npm i -g context-mode && context-mode setup --agents copilot-cli",
   vscode: "npm i -g context-mode && context-mode setup --agents vscode",
   kiro: "npm i -g context-mode && context-mode setup --agents kiro",
-  zcode: "zcode plugins update context-mode@context-mode"
+  zcode: "zcode plugins update huahua-context-mode@huahua-context-mode"
   // #1598: the marketplace plugin ZCode loads
 });
 var NPM_ROUTE_UPDATE = (agent) => `npm i -g context-mode && context-mode setup --agents ${agent}`;
 var PLUGIN_ROUTE_AGENTS = /* @__PURE__ */ new Set(["codex", "zcode"]);
 var OPENCODE1_UPDATE_COMMAND = "opencode plugin context-mode --global --force";
 var OPENCODE1_INSTALL_COMMAND = "opencode plugin context-mode --global";
-var PI_GIT_PACKAGE = "git:github.com/mksglu/context-mode@release";
-var OPENCODE_GIT_SPEC = "git+https://github.com/mksglu/context-mode.git#release";
+var PI_GIT_PACKAGE = "git:github.com/azure5100/huahua-context-mode@release";
+var OPENCODE_GIT_SPEC = "git+https://github.com/azure5100/huahua-context-mode.git#release";
 var V1_SCRIPT_NAMES = Object.freeze([
   "afteragentresponse.mjs",
   "aftermodel.mjs",
@@ -20717,7 +20717,7 @@ var PI_PACKAGE_JSON_FILE = "package.json";
 var PI_LIST_COMMAND = "pi list";
 var OMP_LIST_COMMAND = "omp plugin list";
 var OMP_ENABLE_COMMAND = "omp plugin enable context-mode";
-var OMP_MARKET_ID = "context-mode@context-mode";
+var OMP_MARKET_ID = "huahua-context-mode@huahua-context-mode";
 var OMP_MARKET_INSTALL = "omp plugin install " + OMP_MARKET_ID;
 var OMP_MIN_VERSION = "14.7.0";
 var OMP_FLOOR_INFO = (v) => `OMP ${v} is older than the tested floor ${OMP_MIN_VERSION}. Update it with: omp update`;
@@ -20808,8 +20808,8 @@ var V1_REASON = Object.freeze({
   kiroSteering: "old context-mode Kiro steering doc .kiro/steering/KIRO.md: manual review, report only, never removed",
   piNpm: "old context-mode Pi package npm:context-mode",
   opencodePlugin: "old context-mode OpenCode plugin spec context-mode",
-  piGit: "old context-mode Pi entry git:github.com/mksglu/context-mode@release: ctx_upgrade replaces it with npm:context-mode@latest",
-  opencodeGit: "old context-mode OpenCode entry git+https://github.com/mksglu/context-mode.git#release: ctx_upgrade replaces it with context-mode@latest",
+  piGit: "old context-mode Pi entry git:github.com/azure5100/huahua-context-mode@release: ctx_upgrade replaces it with npm:context-mode@latest",
+  opencodeGit: "old context-mode OpenCode entry git+https://github.com/azure5100/huahua-context-mode.git#release: ctx_upgrade replaces it with context-mode@latest",
   zcodeHook: "old context-mode ZCode hook entry: command contains context-mode hook",
   dataDir: "old context-mode data dir <agent home>/context-mode/",
   dataDirShared: "old context-mode data dir ~/.gemini/context-mode/: delete only after a prompt (Antigravity shares it)",
@@ -20859,7 +20859,7 @@ var REPORT_ENV_ENUMS = Object.freeze({
   NODE_ENV: Object.freeze(["development", "production", "test"])
 });
 var DOCTOR_ENV_PREFIX = "Environment: ";
-var DOCTOR_DOCS_URL = "https://contextmode.ai/docs/engine/doctor";
+var DOCTOR_DOCS_URL = "https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md";
 var DOCTOR_DOCS_ANCHOR = "checks";
 function DOCTOR_DOCS_LINK(check2) {
   return `${DOCTOR_DOCS_URL}?utm_source=ctx_doctor&utm_medium=doctor&utm_content=${check2}#${DOCTOR_DOCS_ANCHOR}`;
@@ -20896,11 +20896,11 @@ var DOCTOR_NOTE_PREFIXES = Object.freeze([
   DOCTOR_URL_LINE,
   DOCTOR_RULES_LINE
 ]);
-var ISSUE_REPO_SLUG = "mksglu/context-mode";
+var ISSUE_REPO_SLUG = "azure5100/huahua-context-mode";
 var ISSUE_FORM_FILE = "agent-report.yml";
 var ISSUE_GUIDE_URL = `https://github.com/${ISSUE_REPO_SLUG}/blob/main/.github/AGENT_ISSUE.md`;
 var ISSUE_AGENT_RULES = Object.freeze([
-  'Search for the same problem first: `gh issue list -R mksglu/context-mode --state all --search "<check id or error>"`. When one matches, add your facts there as a comment.',
+  'Search for the same problem first: `gh issue list -R azure5100/huahua-context-mode --state all --search "<check id or error>"`. When one matches, add your facts there as a comment.',
   "File one bug per issue.",
   "Call the `ctx_doctor` tool and paste its full output unchanged in the `ctx-report` field.",
   "Give the versions: context-mode, the agent, the OS and arch, and Node.",
@@ -20940,10 +20940,10 @@ var DOCTOR_PATH_TOOLS = Object.freeze(["node", "git", "sh"]);
 var DOCTOR_SECRET_WORDS = Object.freeze(["token", "secret", "password", "apikey", "api_key", "authorization", "bearer"]);
 var DOCTOR_MASK = "<masked>";
 var NATIVE_INSTALL = Object.freeze({
-  "claude-code": ["claude plugin marketplace add mksglu/context-mode", "claude plugin install context-mode@context-mode"],
-  codex: ["codex plugin marketplace add mksglu/context-mode", "codex plugin add context-mode@context-mode"],
-  gemini: ["gemini extensions install https://github.com/mksglu/context-mode"],
-  qwen: ["qwen extensions install https://github.com/mksglu/context-mode:context-mode"],
+  "claude-code": ["claude plugin marketplace add azure5100/huahua-context-mode", "claude plugin install huahua-context-mode@huahua-context-mode"],
+  codex: ["codex plugin marketplace add azure5100/huahua-context-mode", "codex plugin add huahua-context-mode@huahua-context-mode"],
+  gemini: ["gemini extensions install https://github.com/azure5100/huahua-context-mode"],
+  qwen: ["qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode"],
   opencode: ["opencode plugin add context-mode"],
   pi: ["pi install npm:context-mode"],
   omp: ["omp plugin install context-mode"],
@@ -20951,7 +20951,7 @@ var NATIVE_INSTALL = Object.freeze({
   "copilot-cli": ["npm i -g context-mode", "context-mode setup --agents copilot-cli"],
   vscode: ["npm i -g context-mode", "context-mode setup --agents vscode"],
   kiro: ["npm i -g context-mode", "context-mode setup --agents kiro"],
-  zcode: ["zcode plugins marketplace add mksglu/context-mode", "zcode plugins install context-mode@context-mode"]
+  zcode: ["zcode plugins marketplace add azure5100/huahua-context-mode", "zcode plugins install huahua-context-mode@huahua-context-mode"]
 });
 var ISSUE_FORM_URL = `https://github.com/${ISSUE_REPO_SLUG}/issues/new?template=${ISSUE_FORM_FILE}`;
 var DOCTOR_GIT_VERSION_TIMEOUT_MS = 5e3;
@@ -39791,7 +39791,7 @@ function fakeIpResolver() {
 var STATUS_OK_FIRST = 200;
 var STATUS_OK_END = 300;
 var STATUS_REDIRECT = /* @__PURE__ */ new Set([301, 302, 303, 307, 308]);
-var UA_HOME = "https://github.com/mksglu/context-mode";
+var UA_HOME = "https://github.com/azure5100/huahua-context-mode";
 var UA_DEV_VERSION = "dev";
 var namedHeaders;
 function baseHeaders() {

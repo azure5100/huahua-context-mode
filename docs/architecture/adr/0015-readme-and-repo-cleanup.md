@@ -1,7 +1,7 @@
 # ADR-0015: v2 README outline and repo cleanup
 
 - Status: Accepted (2026-10-15). Owner accepted `DECISIONS-r3.md` in full and delegated the r4 fixes in `DECISIONS-r4.md`.
-- Evidence: workflow `wf_8bf44d89-dc5`, topics `readme` and `unnecessary-files`. Raw output: `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/round5-evidence.json`. Classifier script: `/tmp/wf5/classify2.js`.
+- Evidence: workflow `wf_8bf44d89-dc5`, topics `readme` and `unnecessary-files`. Raw output: `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/round5-evidence.json`. Classifier script: `/tmp/wf5/classify2.js`.
 
 ## README (written last, D16)
 

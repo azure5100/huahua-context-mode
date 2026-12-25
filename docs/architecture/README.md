@@ -5,7 +5,7 @@ This is the map. Start here, then follow the links.
 ## 1. Status
 
 - v2 is ready for implementation. The owner accepted `DECISIONS-r3.md` in full ("doğru, tamamı ok") and delegated the r4 fixes in `DECISIONS-r4.md`. All 17 ADRs are Accepted (one, ADR-0016, is Accepted as a requirement; its mechanism stays Proposed until live checks LV8–LV10 pass).
-- Three spikes are closed: S-NODE, S-TIMEOUT, and the ADR-0006 re-probe (`https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/`).
+- Three spikes are closed: S-NODE, S-TIMEOUT, and the ADR-0006 re-probe (`https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/`).
 - Five spikes stay open and gate specific milestones (§9 below).
 - No work starts on `main`. `v2` work happens on its own branch named `v2`; `main` stays frozen until release (ADR-0011).
 
@@ -17,10 +17,10 @@ This is the map. Start here, then follow the links.
 | [`TECH-SPEC.md`](TECH-SPEC.md) | The build spec: test strategy, prompt delivery, tool names per agent, open spikes, decisions. |
 | `adr/0001`–`0019` | One decision each. Table below. |
 | [`docs/architecture/modules/`](modules/README.md) | Per-module implementation files for `src/`: exact paths, signatures, pseudocode, constants. Binding under ADR-0018. |
-| [`review/DECISIONS-r3.md`](https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md) | Owner answers to the round-3 open questions (Q1–Q24). |
-| [`review/DECISIONS-r4.md`](https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r4.md) | Round-4 fixes, one row per root cause, merged from 4 reviewers. |
+| [`review/DECISIONS-r3.md`](https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md) | Owner answers to the round-3 open questions (Q1–Q24). |
+| [`review/DECISIONS-r4.md`](https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r4.md) | Round-4 fixes, one row per root cause, merged from 4 reviewers. |
 | `review/` (other files) | Round outputs: `REVIEW-r2/r3/r4a.md`, `BOTTLENECKS-r3/r4.md`, `ISSUE-OUTCOMES-r2/r3/r4.md`, `TEST-TRIAGE-r2.md`, `OWNER-QUESTIONS-r3/r4.md`, raw data under `review/out/`. |
-| `https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/` | Spike write-ups: `S-NODE.md`, `S-TIMEOUT.md`, `ADR-0006-reprobe.md`. |
+| `https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/` | Spike write-ups: `S-NODE.md`, `S-TIMEOUT.md`, `ADR-0006-reprobe.md`. |
 | `review/agent-issue-intake/` | The issue form and the rules an AI agent must follow to file one (ADR-0014). Proposed, needs an explicit owner accept before it merges to `main`. |
 
 ### ADRs
@@ -135,11 +135,11 @@ node e2e/live/run.mjs --model claude-sonnet-5 --effort low --budget 0.25   # def
 | S-CODEX | Are Codex's MCP tools deferred, and when does the model see them? | M0 (gates GP-LIVE-ROUTING for all 10 agents) |
 | G25 | Do hooks fire for MCP tools on Copilot CLI, ZCode, Pi and OpenCode 2? | Starts M0, closes M3, gates release |
 
-S-NODE, S-TIMEOUT and the ADR-0006 re-probe are closed; see `https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/`.
+S-NODE, S-TIMEOUT and the ADR-0006 re-probe are closed; see `https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/`.
 
 ## Changes
 
-- 2026-10-16 (r9, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r9.md`, S8): §1 names the v2 code branch `v2` (G1); new §2a glossary for GS/G/Q/D/R/GP/LV/T and the GS6 hook-budget numbers (G4).
-- 2026-10-16 (r6, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r6.md`): §5 gains the RRF, timeline-cursor and decision-trigger rows and the corrected v1 category count (19, not 26); new §5a table maps each v1 memory feature to its v2 replacement.
-- 2026-10-16 (r7, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r7.md`): §5 RRF row gains the measured recall@5 numbers (0.48 vs v1's 0.27) and states that MMR gave no gain.
-- 2026-10-16 (r8, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r8.md`): ADR-0008 row now reads "replaces the mechanisms that caused v1's bugs, including a Read deny (was hint-only)"; deny rules now stop 87.64% of large-output bytes, up from 0.11%.
+- 2026-10-16 (r9, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r9.md`, S8): §1 names the v2 code branch `v2` (G1); new §2a glossary for GS/G/Q/D/R/GP/LV/T and the GS6 hook-budget numbers (G4).
+- 2026-10-16 (r6, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r6.md`): §5 gains the RRF, timeline-cursor and decision-trigger rows and the corrected v1 category count (19, not 26); new §5a table maps each v1 memory feature to its v2 replacement.
+- 2026-10-16 (r7, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r7.md`): §5 RRF row gains the measured recall@5 numbers (0.48 vs v1's 0.27) and states that MMR gave no gain.
+- 2026-10-16 (r8, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r8.md`): ADR-0008 row now reads "replaces the mechanisms that caused v1's bugs, including a Read deny (was hint-only)"; deny rules now stop 87.64% of large-output bytes, up from 0.11%.

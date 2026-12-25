@@ -6,7 +6,7 @@
 //
 // Usage:
 //   node run.mjs --queries <dir> --journals <dir> --variants R0,R1,R2,R3,R4,R5
-//                [--out https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md]
+//                [--out https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md]
 //                [--privout /tmp/memory-retrieval-private/results]
 import fs from "node:fs";
 import path from "node:path";

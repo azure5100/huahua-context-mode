@@ -1,17 +1,17 @@
 {
-  "description": "Context window saver for 11 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.",
-  "name": "context-mode",
+  "description": "huahua 版本地上下文插件：工具输出留在本机 SQLite，按需 FTS5 检索与沙箱执行；支持 11 个 coding agent。",
+  "name": "huahua-context-mode",
   "owner": {
-    "name": "context-mode"
+    "name": "huahua"
   },
   "plugins": [
     {
       "author": {
-        "name": "Mert Koseoglu",
-        "url": "https://github.com/mksglu/context-mode#readme"
+        "name": "huahua",
+        "url": "https://github.com/azure5100"
       },
-      "description": "Context window saver for 11 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.",
-      "name": "context-mode",
+      "description": "huahua 版本地上下文插件：工具输出留在本机 SQLite，按需 FTS5 检索与沙箱执行；支持 11 个 coding agent。",
+      "name": "huahua-context-mode",
       "source": "./plugins/claude-code",
       "version": "2.2.24",
       "keywords": [

@@ -18,9 +18,9 @@
 ## Build the plugin trees
 
 ```
-git clone https://github.com/mksglu/context-mode.git v1 && git -C v1 checkout a92cf6a77ac02971fb5fafe2155e5ee229491884
+git clone https://github.com/azure5100/huahua-context-mode.git v1 && git -C v1 checkout a92cf6a77ac02971fb5fafe2155e5ee229491884
 (cd v1 && npm install --omit=dev)                                   # plugin dir: v1
-git clone --branch v2-design https://github.com/mksglu/context-mode.git v2 && git -C v2 checkout 8f38bdbca6d2be974d90492e683b1b3073f1b63c
+git clone --branch v2-design https://github.com/azure5100/huahua-context-mode.git v2 && git -C v2 checkout 8f38bdbca6d2be974d90492e683b1b3073f1b63c
 (cd v2 && npm install --no-package-lock && node build/build.mjs --out release-out --sha 8f38bdbca6d2be974d90492e683b1b3073f1b63c)
                                                                     # plugin dir: v2/release-out
 ```

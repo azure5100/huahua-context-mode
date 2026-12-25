@@ -25,8 +25,8 @@ Use a separate HOME so your own settings stay as they are, then install with the
 
 ```sh
 export HOME="$(mktemp -d)"
-claude plugin marketplace add mksglu/context-mode#release
-claude plugin install context-mode@context-mode
+claude plugin marketplace add azure5100/huahua-context-mode#release
+claude plugin install huahua-context-mode@huahua-context-mode
 mkdir -p "$HOME/work" && cd "$HOME/work"
 claude -p "$(node -e 'console.log(require(process.argv[1]).find(p=>p.id==="04-api-json").prompt)' "$OLDPWD/prompts.json")" \
   --model claude-haiku-5-5 --output-format stream-json --verbose > 04-api-json.jsonl

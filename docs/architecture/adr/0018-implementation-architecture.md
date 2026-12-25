@@ -5,7 +5,7 @@
 
 ## Context
 
-The design for v2.0 is final across ADR-0001–0017, `PRD-v2.md`, `TECH-SPEC.md`, `DECISIONS-r3.md`, `DECISIONS-r4.md`, and the closed spikes in `https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/`. An implementing agent still has to turn that design into a source tree: file paths, import rules, exported signatures, constants, and error text. Left open, each module writer would pick these again, and the picks would drift between modules (P1, "one path").
+The design for v2.0 is final across ADR-0001–0017, `PRD-v2.md`, `TECH-SPEC.md`, `DECISIONS-r3.md`, `DECISIONS-r4.md`, and the closed spikes in `https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spikes-r5/`. An implementing agent still has to turn that design into a source tree: file paths, import rules, exported signatures, constants, and error text. Left open, each module writer would pick these again, and the picks would drift between modules (P1, "one path").
 
 `docs/architecture/modules/00-architecture.md` already states the source tree, the module graph, the shared types and constants, and the cross-module call surface, built from the ADRs above. `docs/architecture/modules/README.md` already lists one file per module (`01-contracts.md` … `15-v1-transition.md`) and the read order. Those two files need a decision record: that they are binding, not advisory, and that no later doc may re-open a choice they already made.
 

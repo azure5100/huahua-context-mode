@@ -439,7 +439,7 @@ describe("ADR-0018 build: manifests", () => {
     }
   });
 
-  // #1574: `omp plugin install context-mode@context-mode` (Marketplace) loads the omp.extensions extension and, from the
+  // #1574: `omp plugin install huahua-context-mode@huahua-context-mode` (Marketplace) loads the omp.extensions extension and, from the
   // plugin's .claude-plugin/plugin.json, the Claude Code MCP server too: every ctx_* tool twice. OMP 19.8.6 reads
   // .omp-plugin/plugin.json before .claude-plugin/plugin.json for mcpServers (discovery/claude-plugins.ts
   // resolvePluginMCPConfig); an empty map there registers no server. Claude Code never reads .omp-plugin/.
@@ -478,7 +478,7 @@ describe("ADR-0018 build: manifests", () => {
       name: "context-mode",
       omp: { extensions: ["./omp/index.js"] }, // ADR-0026 D-OMP-MANIFEST-1: OMP reads its own key; pi key unchanged
       pi: { extensions: ["./pi/index.js"], skills: ["./pi/skills"] },
-      repository: { type: "git", url: "git+https://github.com/mksglu/context-mode.git" },
+      repository: { type: "git", url: "git+https://github.com/azure5100/huahua-context-mode.git" },
       type: "module",
       version: "2.0.0",
     });
@@ -491,7 +491,7 @@ describe("ADR-0018 build: manifests", () => {
       name: "context-mode", version: "2.0.0", type: "module", bin: { "context-mode": "cli.mjs" }, engines: { node: ">=24.15.0" },
       files: D1_FILES, main: "./opencode/plugin.js", exports: { ".": "./opencode/plugin.js", "./server": "./opencode/plugin.js" }, pi: { extensions: ["./pi/index.js"], skills: ["./pi/skills"] },
       omp: { extensions: ["./omp/index.js"] },
-      repository: { type: "git", url: "git+https://github.com/mksglu/context-mode.git" },
+      repository: { type: "git", url: "git+https://github.com/azure5100/huahua-context-mode.git" },
     };
     assert.doesNotThrow(() => assertOutPackageJson(ok));
     assert.throws(() => assertOutPackageJson({ ...ok, dependencies: { "better-sqlite3": "1.0.0" } }), /dependencies/);
@@ -507,7 +507,7 @@ describe("ADR-0018 build: manifests", () => {
     assert.throws(() => assertOutPackageJson({ ...ok, omp: { extensions: ["./omp/index.js"], skills: ["./skills"] } }), /omp/);
     // D-RN-REPO-1: npm provenance (E422) needs repository.url to name the source repo; npm pkg fix form, so it stays a no-op.
     assert.throws(() => assertOutPackageJson({ ...ok, repository: { type: "git", url: "" } }), /repository/);
-    assert.throws(() => assertOutPackageJson({ ...ok, repository: { type: "git", url: "https://github.com/mksglu/context-mode" } }), /repository/);
+    assert.throws(() => assertOutPackageJson({ ...ok, repository: { type: "git", url: "https://github.com/azure5100/huahua-context-mode" } }), /repository/);
     for (const key of ["description", "keywords", "license", "homepage", "bugs"]) { // D-PKG-META-1: must equal the repo package.json
       assert.throws(() => assertOutPackageJson({ ...ok, [key]: "x" }), new RegExp(key));
     }
@@ -571,9 +571,9 @@ describe("ADR-0018 build: package metadata and dependency use", () => {
   });
 
   test("package-meta: homepage, repository, bugs name this repo in npm-normal form", () => {
-    assert.equal(pkg.homepage, "https://github.com/mksglu/context-mode#readme");
-    assert.deepEqual(pkg.repository, { type: "git", url: "git+https://github.com/mksglu/context-mode.git" });
-    assert.deepEqual(pkg.bugs, { url: "https://github.com/mksglu/context-mode/issues" });
+    assert.equal(pkg.homepage, "https://github.com/azure5100/huahua-context-mode#readme");
+    assert.deepEqual(pkg.repository, { type: "git", url: "git+https://github.com/azure5100/huahua-context-mode.git" });
+    assert.deepEqual(pkg.bugs, { url: "https://github.com/azure5100/huahua-context-mode/issues" });
   });
 
   test("package-meta: release package.json carries the dev package.json fields, never a hand copy", (t) => {
@@ -880,7 +880,7 @@ describe("ADR-0019 build: npm package", () => {
       name: "context-mode",
       omp: { extensions: ["./omp/index.js"] }, // ADR-0026 D-OMP-MANIFEST-1
       pi: { extensions: ["./pi/index.js"], skills: ["./pi/skills"] },
-      repository: { type: "git", url: "git+https://github.com/mksglu/context-mode.git" }, // D-RN-REPO-1
+      repository: { type: "git", url: "git+https://github.com/azure5100/huahua-context-mode.git" }, // D-RN-REPO-1
       type: "module",
       version: "2.0.0",
     });
@@ -907,8 +907,8 @@ describe("ADR-0019 build: npm package", () => {
     assert.ok(targetsOf(repoText).some((t) => t.startsWith("docs/")), "the repo README keeps its relative paths");
     const rel = targetsOf(npmText).filter((t) => !t.startsWith("https://") && !t.startsWith("http://") && !t.startsWith("#"));
     assert.deepEqual(rel, [], "every target of the npm README is absolute");
-    assert.ok(npmText.includes('srcset="https://raw.githubusercontent.com/mksglu/context-mode/v2.0.0/docs/assets/readme/hero-dark.png"'));
-    const BLOB = "https://github.com/mksglu/context-mode/blob/v2.0.0/";
+    assert.ok(npmText.includes('srcset="https://raw.githubusercontent.com/azure5100/huahua-context-mode/v2.0.0/docs/assets/readme/hero-dark.png"'));
+    const BLOB = "https://github.com/azure5100/huahua-context-mode/blob/v2.0.0/";
     // D-README-DWELL-1 (owner 2026-11-03: "GitHub reposuna ekledigimiz bench dizini ya da diger dizinlerdeki referanslari ekleyelim"):
     // architecture records (ADRs, HOOKS-FIRE) may be linked; guides stay on contextmode.ai.
     // D-README-HOW-2 (owner 2026-11-03: "kronolojik hikayesi"): How it works ends with one link to docs/how-it-works.md.
@@ -916,13 +916,13 @@ describe("ADR-0019 build: npm package", () => {
     const docPages = targetsOf(npmText).filter((t) => t.startsWith(BLOB + "docs/") && !t.startsWith(BLOB + "docs/architecture/") && t !== BLOB + "docs/how-it-works.md" &&
       t.split("#")[0] !== BLOB + "docs/install/README.md" && t.split("#")[0].split("?")[0].endsWith(".md"));
     assert.deepEqual(docPages, [], "the npm README links no repo guide page (D-README-LINKS-2)");
-    assert.ok(npmText.includes("](https://github.com/mksglu/context-mode/blob/v2.0.0/LICENSE)"));
+    assert.ok(npmText.includes("](https://github.com/azure5100/huahua-context-mode/blob/v2.0.0/LICENSE)"));
   });
 
   test("[NPM-README] build/readme-rewrite: markdown links go to blob, images to raw, both at the release tag; absolute and anchor targets stay, fenced code stays", async () => {
     const { rewriteReadmeLinks } = await import("../build/readme.mjs");
-    const B = "https://github.com/mksglu/context-mode/blob/v2.0.0/";
-    const R = "https://raw.githubusercontent.com/mksglu/context-mode/v2.0.0/";
+    const B = "https://github.com/azure5100/huahua-context-mode/blob/v2.0.0/";
+    const R = "https://raw.githubusercontent.com/azure5100/huahua-context-mode/v2.0.0/";
     const fence = "`".repeat(3);
     const input = [
       "[a](docs/a.md#x) [b](https://x.test/b) [c](#top) [d](mailto:a@b.c) ![i](docs/i.png) [![bd](https://img.test/b.svg)](LICENSE)",
@@ -935,7 +935,7 @@ describe("ADR-0019 build: npm package", () => {
       fence, "[keep](docs/k.md)", '<img src="docs/k.png">', fence, "",
     ].join("\n");
     assert.equal(rewriteReadmeLinks(input, "2.0.0"), want);
-    assert.equal(rewriteReadmeLinks("[a](docs/a.md)", "2.0.0-next.24"), "[a](https://github.com/mksglu/context-mode/blob/v2.0.0-next.24/docs/a.md)", "a prerelease tag is used as it is");
+    assert.equal(rewriteReadmeLinks("[a](docs/a.md)", "2.0.0-next.24"), "[a](https://github.com/azure5100/huahua-context-mode/blob/v2.0.0-next.24/docs/a.md)", "a prerelease tag is used as it is");
     for (const bad of [undefined, "", "main", "v2.0.0", "2.0"]) {
       assert.throws(() => rewriteReadmeLinks("[a](docs/a.md)", bad), /release version/, `version ${String(bad)} must fail`);
     }
@@ -949,7 +949,7 @@ describe("ADR-0019 build: npm package", () => {
       const r = spawnSync(process.execPath, [path.join(REPO, "build", "build.mjs"), "--out", dest], { encoding: "utf8" });
       assert.equal(r.status, 0, r.stderr);
       const text = readFileSync(path.join(dest, "README.md"), "utf8");
-      assert.ok(text.includes(`https://github.com/mksglu/context-mode/blob/v${pkgVersion}/LICENSE)`), "links use the package.json version tag");
+      assert.ok(text.includes(`https://github.com/azure5100/huahua-context-mode/blob/v${pkgVersion}/LICENSE)`), "links use the package.json version tag");
       assert.ok(!text.includes("/blob/main/") && !text.includes("context-mode/main/"), "no link points at main");
     } finally {
       rmSync(scratchDir, { recursive: true, force: true });
@@ -1251,7 +1251,7 @@ describe("ADR-0023 build: native host manifests", () => {
     assert.equal(typeof mk.owner.name, "string");
     assert.equal(mk.plugins.length, 1);
     const [entry] = mk.plugins;
-    assert.equal(entry.name, "context-mode", "entry name equals plugin.json name (/plugin install context-mode@context-mode)");
+    assert.equal(entry.name, "context-mode", "entry name equals plugin.json name (/plugin install huahua-context-mode@huahua-context-mode)");
     assert.equal(entry.source, "./plugins/claude-code");
     assert.equal(entry.version, VERSION);
     const root = path.join(main, "plugins", "claude-code");
@@ -1276,7 +1276,7 @@ describe("ADR-0023 build: native host manifests", () => {
     assert.equal(mk.name, "context-mode");
     assert.equal(mk.plugins.length, 1);
     const [entry] = mk.plugins;
-    assert.equal(entry.name, "context-mode", "codex plugin add context-mode@context-mode");
+    assert.equal(entry.name, "context-mode", "codex plugin add huahua-context-mode@huahua-context-mode");
     assert.deepEqual(entry.source, { source: "local", path: "./plugins/claude-code" });
     assert.ok(!JSON.stringify(mk).includes('"npm"'), "no npm entry");
     const root = path.join(main, "plugins", "claude-code");
@@ -1559,7 +1559,7 @@ describe("ADR-0023 build: npm package on Claude Code (scorer and child env)", ()
 
   test("scoreArm: bytes from tool_result, answer from result, hook fired from PreToolUse/PostToolUse hook events", () => {
     const out = [
-      L({ type: "system", subtype: "init", mcp_servers: [{ name: "plugin:context-mode:context-mode", status: "connected" }] }),
+      L({ type: "system", subtype: "init", mcp_servers: [{ name: "plugin:huahua-context-mode:huahua-context-mode", status: "connected" }] }),
       L({ type: "system", subtype: "hook_response", hook_event: "SessionStart", stdout: "x" }),
       L({ type: "assistant", message: { id: "m1", content: [{ type: "tool_use", id: "t1", name: "Bash", input: { command: "cat logs/app.log" } }] } }),
       L({ type: "system", subtype: "hook_response", hook_event: "PreToolUse", stdout: "{}" }),

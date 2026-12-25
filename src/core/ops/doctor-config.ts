@@ -141,9 +141,9 @@ function mcpFile(row: AdapterRow, home: string, env: NodeJS.ProcessEnv): string 
   return null; // marketplace/extension/plugin: the MCP entry ships in the plugin manifest under the plugin root
 }
 
-// D-C166-NATIVE-CWD-1: `codex plugin add context-mode@context-mode` writes no mcp_servers entry and no hooks.json. Codex
+// D-C166-NATIVE-CWD-1: `codex plugin add huahua-context-mode@huahua-context-mode` writes no mcp_servers entry and no hooks.json. Codex
 // keeps the plugin's own .codex-plugin/{mcp,hooks}.json in <CODEX_HOME>/plugins/cache/<marketplace>/context-mode/<version>
-// and the switch in config.toml [plugins."context-mode@context-mode"]. D3 reads those when the switch is on.
+// and the switch in config.toml [plugins."huahua-context-mode@huahua-context-mode"]. D3 reads those when the switch is on.
 const CODEX_PLUGIN_KEY = `${SERVER_KEY}@${SERVER_KEY}`;
 const CODEX_PLUGIN_SUBDIR = ".codex-plugin";
 const CODEX_PLUGIN_MCP_FILE = "mcp.json";

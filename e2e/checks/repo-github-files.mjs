@@ -70,7 +70,7 @@ export function check() {
     // D-DOCTOR-ISSUE-1: security, doctor docs (UTM), Discord, install guide.
     need((src.match(/^\s+- name:/gm) || []).length === 4, "config.yml exactly four contact_links");
     need(src.includes("https://discord.gg/DCN9jUgN5v"), "config.yml Discord link");
-    need(src.includes("https://contextmode.ai/docs/engine/doctor?utm_source=github"), "config.yml doctor docs link with UTM");
+    need(src.includes("https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md?utm_source=github"), "config.yml doctor docs link with UTM");
   }
 
   // agent-report.yml (D-DOCTOR-ISSUE-1): the form ctx_doctor's report file fills.

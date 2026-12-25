@@ -1,7 +1,7 @@
 # ADR-0013: Maximum release automation: one `/release` command
 
 - Status: Accepted r2 (2026-10-14). Owner: releases are frequent; no SSH signing; one local skill does the release; workflows may go to `main`.
-- Evidence: workflow `wf_8bf44d89-dc5`, topic `release-automation`: 16 findings verified, 5 unverified, 1 refuted. Raw output: `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/round5-evidence.json`.
+- Evidence: workflow `wf_8bf44d89-dc5`, topic `release-automation`: 16 findings verified, 5 unverified, 1 refuted. Raw output: `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/round5-evidence.json`.
 
 ## Today (v1)
 
@@ -63,7 +63,7 @@ On `v2`:
 - `weekly.yml` goes to `main` (owner: "main'e ekleyelim").
 - No signed tags, no `release` environment approval.
 
-## r3 decision (2026-10-14, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
+## r3 decision (2026-10-14, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
 
 - Q14: branch protection on `main`. The protection rule is set once by a checked-in script, `scripts/release/branch-protection.mjs`, run by hand with a repo-admin token (not CI — changing protection rules needs a human with admin rights). It calls `gh api repos/$REPO/branches/main/protection -X PUT` with:
 

@@ -1,9 +1,9 @@
 {
-  "name": "context-mode",
+  "name": "huahua-context-mode",
   "version": "2.2.24",
   "type": "module",
-  "description": "Context window saver for 11 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.",
-  "author": "Mert Koseoglu",
+  "description": "huahua 版本地上下文插件：工具输出留在本机 SQLite，按需 FTS5 检索与沙箱执行；支持 11 个 coding agent。",
+  "author": "huahua",
   "license": "Elastic-2.0",
   "keywords": [
     "claude-code",
@@ -25,11 +25,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mksglu/context-mode.git"
+    "url": "git+https://github.com/azure5100/huahua-context-mode.git"
   },
-  "homepage": "https://github.com/mksglu/context-mode#readme",
+  "homepage": "https://github.com/azure5100/huahua-context-mode#readme",
   "bugs": {
-    "url": "https://github.com/mksglu/context-mode/issues"
+    "url": "https://github.com/azure5100/huahua-context-mode/issues"
   },
   "scripts": {
     "build": "node scripts/v1-upgrade-stop.mjs",

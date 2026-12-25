@@ -117,7 +117,7 @@ Twelve pairs cannot confirm or reject the published rows. A real check needs a n
 ## Verify it yourself
 
 ```
-git clone --branch v2-design https://github.com/mksglu/context-mode.git
+git clone --branch v2-design https://github.com/azure5100/huahua-context-mode.git
 cd context-mode/bench/evidence/gateway
 node analyze.mjs --check   # exit 0: ab.json and index.json match the run files
 node analyze.mjs           # writes them again and prints one line per task

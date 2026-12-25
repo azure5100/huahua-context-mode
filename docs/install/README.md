@@ -14,14 +14,14 @@ The agents with no install command of their own use the npm route: `npm i -g con
 
 | Agent | Install | Update |
 |---|---|---|
-| Claude Code | `claude plugin marketplace add mksglu/context-mode`, then `claude plugin install context-mode@context-mode` | `claude plugin update context-mode@context-mode` |
-| Codex | `codex plugin marketplace add mksglu/context-mode`, then `codex plugin add context-mode@context-mode` | `codex plugin marketplace upgrade context-mode` |
-| Gemini CLI | `gemini extensions install https://github.com/mksglu/context-mode` | `gemini extensions update context-mode` |
-| Qwen Code | `qwen extensions install https://github.com/mksglu/context-mode:context-mode` | `qwen extensions update context-mode` |
+| Claude Code | `claude plugin marketplace add azure5100/huahua-context-mode`, then `claude plugin install huahua-context-mode@huahua-context-mode` | `claude plugin update huahua-context-mode@huahua-context-mode` |
+| Codex | `codex plugin marketplace add azure5100/huahua-context-mode`, then `codex plugin add huahua-context-mode@huahua-context-mode` | `codex plugin marketplace upgrade huahua-context-mode` |
+| Gemini CLI | `gemini extensions install https://github.com/azure5100/huahua-context-mode` | `gemini extensions update huahua-context-mode` |
+| Qwen Code | `qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode` | `qwen extensions update huahua-context-mode` |
 | Pi | `pi install npm:context-mode` | `pi update --extensions` |
 | OMP | `omp plugin install context-mode` | `omp plugin upgrade context-mode` |
 | OpenCode | `opencode plugin add context-mode` (1.19: `opencode plugin context-mode --global`) | `opencode plugin update` (1.19: `opencode plugin context-mode --global --force`) |
-| ZCode | `zcode plugins marketplace add mksglu/context-mode`, then `zcode plugins install context-mode@context-mode` | `zcode plugins update context-mode@context-mode` |
+| ZCode | `zcode plugins marketplace add azure5100/huahua-context-mode`, then `zcode plugins install huahua-context-mode@huahua-context-mode` | `zcode plugins update huahua-context-mode@huahua-context-mode` |
 | Copilot CLI, Kiro, VS Code | `npm i -g context-mode`, then `context-mode setup --agents <id>` | `context-mode upgrade` |
 
 Fallback for any agent, and the only route for Copilot CLI, Kiro and VS Code:
@@ -96,7 +96,7 @@ Each agent installs from `main` or from npm ([ADR-0023](../architecture/adr/ADR-
 
 Every agent gets hooks and the skills `/ctx-doctor`, `/ctx-stats`, `/ctx-upgrade` ([ADR-0020](../architecture/adr/0020-hooks-and-skills-on-every-agent.md)). Each agent has one hook channel and one saving effect. R = the call runs, then a large result is replaced. D = a large call is denied and the reason names `ctx_execute`.
 
-"Live saving" is the bytes of one large tool result that reach the model: without context-mode -> with context-mode. No run used a logged-in model session: each run piped the host's documented payload into the installed hook or plugin. Full runs: [hooks-all RESULT](https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/hooks-all/RESULT.md).
+"Live saving" is the bytes of one large tool result that reach the model: without context-mode -> with context-mode. No run used a logged-in model session: each run piped the host's documented payload into the installed hook or plugin. Full runs: [hooks-all RESULT](https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/hooks-all/RESULT.md).
 
 | Agent | Hook channel | Skills | Effect | Live saving (bytes off -> v2) | Date | Host version | Doc-verified |
 |---|---|---|---|---|---|---|---|
@@ -136,7 +136,7 @@ If you update with npm yourself (`npm i -g context-mode`), most agents need noth
 
 | Agent | After `npm i -g` |
 |---|---|
-| Claude Code | Claude Code runs its own copy of the plugin. Run `context-mode setup --repair` (it runs `claude plugin marketplace update context-mode` and `claude plugin update context-mode@context-mode` in the profile it found), or run those two commands yourself. `context-mode doctor` fails with this fix line while the copy is old. |
+| Claude Code | Claude Code runs its own copy of the plugin. Run `context-mode setup --repair` (it runs `claude plugin marketplace update context-mode` and `claude plugin update huahua-context-mode@huahua-context-mode` in the profile it found), or run those two commands yourself. `context-mode doctor` fails with this fix line while the copy is old. |
 | Codex, Copilot CLI, Gemini CLI, Kiro, OMP, OpenCode, Pi, Qwen Code, VS Code, Z Code | Nothing. Restart the agent. |
 
 Run `context-mode doctor` to check. It changes nothing.
@@ -162,7 +162,7 @@ Never run `rm -rf ~/.context-mode`: the plugin and the Private AI Gateway CLI bo
 
 Run `context-mode doctor`. It checks each agent and changes nothing. On a TTY, a failed agent gets one question: fix now.
 
-A failed check prints the agent, the reason, a fix command, and a `gh issue create` command. The report file is under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/mksglu/context-mode/issues/new?template=bug.yml) and paste it.
+A failed check prints the agent, the reason, a fix command, and a `gh issue create` command. The report file is under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/azure5100/huahua-context-mode/issues/new?template=bug.yml) and paste it.
 
 ## Verified
 
@@ -184,4 +184,4 @@ The first run failed, and the failures were real defects. All four are fixed and
 | The npm package had no `.claude-plugin/marketplace.json`, and Claude Code needs an `owner` object in it | D-INST-3 |
 | Install-docs checker had no rule for CLI flags or page content | D-INST-4 |
 
-Open: Kiro, VS Code and ZCode were not installed, so their rows prove the config entry and handshake only. No logged-in agent session fired a hook. Evidence: [CLI report](https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md), [engine tests](../../tests/0019-setup-engine.test.mjs), [manifest tests](../../tests/0018-build.test.mjs) ("ADR-0018 build: manifests").
+Open: Kiro, VS Code and ZCode were not installed, so their rows prove the config entry and handshake only. No logged-in agent session fired a hook. Evidence: [CLI report](https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md), [engine tests](../../tests/0019-setup-engine.test.mjs), [manifest tests](../../tests/0018-build.test.mjs) ("ADR-0018 build: manifests").

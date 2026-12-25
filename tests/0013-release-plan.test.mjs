@@ -580,11 +580,11 @@ if (!process.env.STUB_GEMINI_CHILD) {
     assert.ok(r.err.startsWith("codex: FAIL: codex mcp list --json"), r.err);
   });
 
-  test("[M6] release/smoke: claude-code installs context-mode@context-mode from <repo>@<ref> in a throwaway HOME and validates it", { skip: !POSIX }, (t) => {
+  test("[M6] release/smoke: claude-code installs huahua-context-mode@huahua-context-mode from <repo>@<ref> in a throwaway HOME and validates it", { skip: !POSIX }, (t) => {
     const fx = fixture(t, { stubs: ["claude"] });
     const r = smoke(fx, "--ref", "release-staging", "--agent", "claude-code", "--repo", fx.repo);
     assert.equal(r.status, 0, r.err);
-    assert.ok(r.out.startsWith("claude-code: PASS: installed context-mode@context-mode"), r.out);
+    assert.ok(r.out.startsWith("claude-code: PASS: installed huahua-context-mode@huahua-context-mode"), r.out);
     const probe = JSON.parse(readFileSync(path.join(fx.tmp, "probe-claude.json"), "utf8"));
     assert.notEqual(probe.home, process.env.HOME);
     assert.deepEqual(probe.argv.slice(0, 2), ["plugin", "validate"], "validate is the last step");
@@ -595,7 +595,7 @@ if (!process.env.STUB_GEMINI_CHILD) {
     const fx = fixture(t, { stubs: ["claude"] });
     const r = smoke(fx, "--ref", "no-such-branch", "--agent", "claude-code", "--repo", fx.repo);
     assert.equal(r.status, 1);
-    assert.ok(r.err.startsWith(`claude-code: FAIL: ${realpathSync(path.join(fx.root, "bin", "claude"))} plugin install context-mode@context-mode`), r.err);
+    assert.ok(r.err.startsWith(`claude-code: FAIL: ${realpathSync(path.join(fx.root, "bin", "claude"))} plugin install huahua-context-mode@huahua-context-mode`), r.err);
     const probe = JSON.parse(readFileSync(path.join(fx.tmp, "probe-claude.json"), "utf8"));
     assert.equal(probe.argv[1], "install", "no later step ran");
   });
@@ -699,7 +699,7 @@ if (!process.env.STUB_GEMINI_CHILD) {
     const fx = mainFixture(t, { stubs: ["claude"] });
     const r = smoke(fx, "--ref", "main", "--layout", "main", "--agent", "claude-code", "--repo", fx.repo);
     assert.equal(r.status, 0, r.err);
-    assert.ok(r.out.startsWith("claude-code: PASS: installed context-mode@context-mode"), r.out);
+    assert.ok(r.out.startsWith("claude-code: PASS: installed huahua-context-mode@huahua-context-mode"), r.out);
   });
 
   // Owner decision 2026-10-28: Codex is installed the native way from the cloned main tree: marketplace add, plugin add
@@ -708,9 +708,9 @@ if (!process.env.STUB_GEMINI_CHILD) {
     const fx = mainFixture(t, { stubs: ["codex"] });
     const r = smoke(fx, "--ref", "main", "--layout", "main", "--agent", "codex", "--repo", fx.repo);
     assert.equal(r.status, 0, r.err);
-    assert.ok(r.out.startsWith("codex: PASS: installed context-mode@context-mode"), r.out);
+    assert.ok(r.out.startsWith("codex: PASS: installed huahua-context-mode@huahua-context-mode"), r.out);
     const calls = readFileSync(path.join(fx.tmp, "codex-argv.log"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
-    assert.deepEqual(calls.slice(0, 2).map((c) => c.slice(0, 3).join(" ")), ["plugin marketplace add", "plugin add context-mode@context-mode"]);
+    assert.deepEqual(calls.slice(0, 2).map((c) => c.slice(0, 3).join(" ")), ["plugin marketplace add", "plugin add huahua-context-mode@huahua-context-mode"]);
     assert.ok(calls.some((c) => c[0] === "plugin" && c[1] === "list"), "plugin list read back");
     const probe = JSON.parse(readFileSync(path.join(fx.tmp, "probe-codex.json"), "utf8"));
     assert.ok(!existsSync(path.join(probe.codexHome, "config.toml")), "no hand-written config.toml entry (native install only)");
@@ -1142,8 +1142,8 @@ describe("[WHO] D-REL-WHO-1 release plan: who gets this release", { concurrency:
       "",
       "| Agent | Channel | Update with |",
       "|---|---|---|",
-      "| Claude Code | GitHub | `claude plugin update context-mode@context-mode` |",
-      "| Codex | GitHub, npm for the hook trust step after each update | `codex plugin marketplace upgrade context-mode` |",
+      "| Claude Code | GitHub | `claude plugin update huahua-context-mode@huahua-context-mode` |",
+      "| Codex | GitHub, npm for the hook trust step after each update | `codex plugin marketplace upgrade huahua-context-mode` |",
       "| Pi | npm | `pi update --extensions` |",
       "",
       "Same version, no code change: Gemini CLI, Qwen Code, Copilot CLI, VS Code (Copilot), Kiro, ZCode, OpenCode, OMP.",

@@ -66,6 +66,6 @@ Use v2 for local, private context handling at no cost. Move to the gateway when 
 ## Sources
 
 - [v1-v2-gateway/](../v1-v2-gateway/), [try-it/](../try-it/), [fixtures/](../fixtures/), [data/](../data/)
-- [https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/search/DIAGNOSIS.md](../../v2/spikes/search/DIAGNOSIS.md)
-- [https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/ISSUE-COVERAGE.md](../../v2/ISSUE-COVERAGE.md), [https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/OPEN-ITEMS.md](../../v2/OPEN-ITEMS.md), [https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md](../../v2/CLI-REPORT.md)
+- [https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/search/DIAGNOSIS.md](../../v2/spikes/search/DIAGNOSIS.md)
+- [https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/ISSUE-COVERAGE.md](../../v2/ISSUE-COVERAGE.md), [https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/OPEN-ITEMS.md](../../v2/OPEN-ITEMS.md), [https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md](../../v2/CLI-REPORT.md)
 - [README Privacy](../../../README.md#privacy), [.github/workflows/ci.yml](../../../.github/workflows/ci.yml)

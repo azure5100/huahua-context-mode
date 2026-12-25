@@ -2,7 +2,7 @@
 
 - Status: Accepted for the order (G22, 2026-10-14). Each outward step still needs its own approval. Agents marked "test first" are open.
 - Decided by the owner on 2026-10-14: branch `v2` (not `next`); no data migration.
-- Evidence: workflow `wf_98d74014-ea1`, topics `release` and `v1-settings`. Raw output: `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/round3-evidence.json`.
+- Evidence: workflow `wf_98d74014-ea1`, topics `release` and `v1-settings`. Raw output: `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/round3-evidence.json`.
 
 ## Branches
 
@@ -31,19 +31,19 @@ Every outward step needs its own approval.
    - set `"version": "2.0.0"` in `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` on `release`
    - do not set a version in the marketplace entry (v1 sets it in both places)
 2. **b) Marketplace ref.** On `main`, edit only `.claude-plugin/marketplace.json` `plugins[0]`:
-   - set `"source": {"source":"github","repo":"mksglu/context-mode","ref":"release"}`
+   - set `"source": {"source":"github","repo":"azure5100/huahua-context-mode","ref":"release"}`
    - remove its `version`
    - run `claude plugin validate .`
-   - test in a clean HOME: `claude plugin marketplace add mksglu/context-mode`, then `claude plugin install context-mode@context-mode`
+   - test in a clean HOME: `claude plugin marketplace add azure5100/huahua-context-mode`, then `claude plugin install huahua-context-mode@huahua-context-mode`
 3. **c) Docs and release note**, with the exact update commands:
 
 | Agent | Command |
 |---|---|
-| Claude Code | `claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode` (auto-update is off by default for third-party marketplaces) |
+| Claude Code | `claude plugin marketplace update huahua-context-mode && claude plugin update huahua-context-mode@huahua-context-mode` (auto-update is off by default for third-party marketplaces) |
 | Codex | re-write `config.toml`'s `[mcp_servers.context-mode*]` block to the v2 entry, then restart Codex to pick it up (Codex has no marketplace-upgrade command for a git-sourced plugin; the config.toml rewrite is `ctx_upgrade`'s step 4, same as every other config-rewrite agent) |
-| Gemini / Qwen | remove the v1 MCP entry, then `gemini extensions install https://github.com/mksglu/context-mode --ref release --auto-update` (Qwen: same form) |
-| Pi | `pi install git:github.com/mksglu/context-mode@release` (source only, test first) |
-| OpenCode 2 | remove the bare npm spec (`"context-mode"`) from `.plugin[]`, then add the v2 git spec: `"git+https://github.com/mksglu/context-mode.git#release"` (git spec kept for the OpenCode plugin path; `context-mode setup` writes the MCP entry, ADR-0019; test first) |
+| Gemini / Qwen | remove the v1 MCP entry, then `gemini extensions install https://github.com/azure5100/huahua-context-mode --ref release --auto-update` (Qwen: same form) |
+| Pi | `pi install git:github.com/azure5100/huahua-context-mode@release` (source only, test first) |
+| OpenCode 2 | remove the bare npm spec (`"context-mode"`) from `.plugin[]`, then add the v2 git spec: `"git+https://github.com/azure5100/huahua-context-mode.git#release"` (git spec kept for the OpenCode plugin path; `context-mode setup` writes the MCP entry, ADR-0019; test first) |
 | Copilot CLI, VS Code, Kiro, ZCode | test first, then document |
 | npm users | `npm uninstall -g context-mode`, then the agent's git install. On first run, `ctx_doctor` lists the v1 leftovers and `ctx_upgrade` removes them |
 
@@ -83,7 +83,7 @@ Facts:
 - The README badges read `stats.json` (`npm_downloads`, `stars`). The workflow `.github/workflows/readme-stats.yml` writes it each day with `GITHUB_TOKEN` only (D-README-STATS-1). It replaces `update-stats.yml`.
 - The repo has no `metrics/` directory (D-REPO-NO-METRICS-1). The live-skip streak is in `e2e/live/skip-streak.json`.
 
-## r3 decision (2026-10-14, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
+## r3 decision (2026-10-14, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
 
 - Q14: `main` is protected by GitHub branch protection.
 - ADR-0017 R3: upgrade order is install v2 → `/ctx-upgrade` → `npm uninstall -g` last.

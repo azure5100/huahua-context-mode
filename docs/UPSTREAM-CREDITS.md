@@ -2,7 +2,7 @@
 
 context-mode references a small set of operating-discipline skills
 authored by Matt Pocock (MIT). They are the operational backbone of the
-[`context-mode-ops`](https://github.com/mksglu/context-mode/tree/next/.claude/skills/context-mode-ops)
+[`context-mode-ops`](https://github.com/azure5100/huahua-context-mode/tree/next/.claude/skills/context-mode-ops)
 skill (`/diagnose`, `/tdd`, `/grill-me`, `/grill-with-docs`,
 `/improve-codebase-architecture`).
 
@@ -38,7 +38,7 @@ npx skills add mattpocock/skills \
 ## Why reference instead of vendor?
 
 The owner operating directive at the top of
-[`context-mode-ops/SKILL.md`](https://github.com/mksglu/context-mode/tree/next/.claude/skills/context-mode-ops/SKILL.md)
+[`context-mode-ops/SKILL.md`](https://github.com/azure5100/huahua-context-mode/tree/next/.claude/skills/context-mode-ops/SKILL.md)
 treats these skills as mandatory tools, not advisory references.
 Maintainers running `/context-mode-ops` install the upstream skills
 once via the command above; end users do not need them. This keeps

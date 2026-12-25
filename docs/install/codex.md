@@ -3,21 +3,21 @@
 ## Install
 
 ```sh
-codex plugin marketplace add mksglu/context-mode
-codex plugin add context-mode@context-mode
+codex plugin marketplace add azure5100/huahua-context-mode
+codex plugin add huahua-context-mode@huahua-context-mode
 ```
 
 Update:
 
 ```sh
-codex plugin marketplace upgrade context-mode
+codex plugin marketplace upgrade huahua-context-mode
 ```
 
 Codex binds hook trust to the plugin contents, so it asks to approve the plugin hooks again after each plugin update. Type `/hooks` in Codex, or restart Codex and pick "Trust all and continue". `context-mode setup --agents codex` does the same step from the terminal.
 
 Check: `context-mode doctor`
 
-The plugin brings the MCP server, the hooks and the skills. Codex runs a hook only when it is trusted. After `codex plugin add`, Codex 0.156.1 lists the plugin hooks `untrusted` (`hooks/list`). Run `context-mode setup --agents codex` after the install and after each plugin update: it asks Codex (`codex app-server`, `hooks/list`) for the hooks of `context-mode@context-mode` and writes one `[hooks.state]` trust table per hook in `config.toml`, with the key and hash Codex reports. It trusts only our own plugin hooks, never user hooks or other plugins. Checked live on Codex 0.156.1 in a clean CODEX_HOME: 4 of 4 hooks `trusted`, and a `cat` of a 192 KB log in `codex exec` is blocked by the PreToolUse hook. Restart Codex after the install.
+The plugin brings the MCP server, the hooks and the skills. Codex runs a hook only when it is trusted. After `codex plugin add`, Codex 0.156.1 lists the plugin hooks `untrusted` (`hooks/list`). Run `context-mode setup --agents codex` after the install and after each plugin update: it asks Codex (`codex app-server`, `hooks/list`) for the hooks of `huahua-context-mode@huahua-context-mode` and writes one `[hooks.state]` trust table per hook in `config.toml`, with the key and hash Codex reports. It trusts only our own plugin hooks, never user hooks or other plugins. Checked live on Codex 0.156.1 in a clean CODEX_HOME: 4 of 4 hooks `trusted`, and a `cat` of a 192 KB log in `codex exec` is blocked by the PreToolUse hook. Restart Codex after the install.
 
 The trust step needs the `context-mode` command, so install it from npm first:
 
@@ -63,7 +63,7 @@ codex mcp list
 ## Remove
 
 ```sh
-codex plugin remove context-mode@context-mode
+codex plugin remove huahua-context-mode@huahua-context-mode
 ```
 
 `codex plugin remove` uninstalls the plugin and removes its local cache. If you also ran setup, undo it first:
@@ -83,7 +83,7 @@ It puts each touched file back. To remove the package too, see [Uninstall](./REA
 
 ## Report a problem
 
-Run `context-mode doctor --agents codex`. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/mksglu/context-mode/issues/new?template=bug.yml) and paste the report.
+Run `context-mode doctor --agents codex`. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/azure5100/huahua-context-mode/issues/new?template=bug.yml) and paste the report.
 
 ## Verified
 
@@ -91,11 +91,11 @@ Tested on macOS (arm64), Node 26, a clean temporary HOME, the npm-packed build o
 
 | Command | Codex version | Date | Result |
 |---|---|---|---|
-| `codex plugin marketplace add <npm-packed dir>` + `codex plugin add context-mode@context-mode` | 0.156.1 | 2026-10-25 | Pass: `codex plugin list` shows installed, enabled; `codex mcp list` shows context-mode enabled |
+| `codex plugin marketplace add <npm-packed dir>` + `codex plugin add huahua-context-mode@huahua-context-mode` | 0.156.1 | 2026-10-25 | Pass: `codex plugin list` shows installed, enabled; `codex mcp list` shows context-mode enabled |
 | `context-mode doctor --agents codex` after the plugin install | 0.156.1 | 2026-10-25 | Pass: list, mcp, hook, hook-registered, hook-runs, skills (hook-seen WARN) |
 | `context-mode setup --yes --agents codex` | 0.164.0 | 2026-10-23 | Pass: `~/.codex/config.toml` written |
 | `context-mode setup --yes --agents codex` (second run) | 0.164.0 | 2026-10-23 | Pass |
 | `context-mode doctor --agents codex` | 0.164.0 | 2026-10-23 | Pass |
 | `context-mode setup --remove --yes` | 0.164.0 | 2026-10-23 | Pass: files restored (`Restored N file(s).`) |
 
-Not run: a live, logged-in Codex session that fires the hooks. Windows commands. Evidence: [CLI report](https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md), [engine tests](../../tests/0019-setup-engine.test.mjs), [DEVIATIONS](../architecture/modules/DEVIATIONS.md).
+Not run: a live, logged-in Codex session that fires the hooks. Windows commands. Evidence: [CLI report](https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/CLI-REPORT.md), [engine tests](../../tests/0019-setup-engine.test.mjs), [DEVIATIONS](../architecture/modules/DEVIATIONS.md).

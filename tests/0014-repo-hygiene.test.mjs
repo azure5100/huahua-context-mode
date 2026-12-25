@@ -1362,7 +1362,7 @@ describe("ADR-0015 repo: doc facts", () => {
   }
 
   test("siteLinks: finds the root, Gateway pages and plugin pages; drops query and anchor; skips subdomains (D-OSS-GW-LINK-1)", () => {
-    const text = 'a "https://contextmode.ai/?utm_source=x" b [d](https://contextmode.ai/docs/engine/doctor#checks)\n' +
+    const text = 'a "https://contextmode.ai/?utm_source=x" b [d](https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md#checks)\n' +
       "c https://console.contextmode.ai and contextmode.ai, then https://contextmode.ai/pricing) e `https://contextmode.ai/docs/cli?x=1`";
     assert.deepEqual(siteLinks(text), [["/", 1], ["/docs/engine/doctor", 1], ["", 2], ["/pricing", 2], ["/docs/cli", 2]]);
   });
@@ -1472,8 +1472,8 @@ describe("ADR-0015 repo: README agent lines", () => {
     // Owner main rule: "tum agentlerin kendi native install commandleri ne ise onlari kullanalim userler yabancilik cekmesin".
     // A reader who copies the cell runs the whole install: Claude Code and Codex need the marketplace step first.
     const by = Object.fromEntries(agentRows().map((r) => [r.id, r.install]));
-    assert.equal(by["claude-code"], "`claude plugin marketplace add mksglu/context-mode`<br>`claude plugin install context-mode@context-mode`");
-    assert.equal(by.codex, "`codex plugin marketplace add mksglu/context-mode`<br>`codex plugin add context-mode@context-mode`");
+    assert.equal(by["claude-code"], "`claude plugin marketplace add azure5100/huahua-context-mode`<br>`claude plugin install huahua-context-mode@huahua-context-mode`");
+    assert.equal(by.codex, "`codex plugin marketplace add azure5100/huahua-context-mode`<br>`codex plugin add huahua-context-mode@huahua-context-mode`");
     assert.ok(!by.gemini.includes("<br>") && !by.pi.includes("<br>"), "one-command agents keep one command");
     const rows = readFileSync(path.join(REPO, "docs/architecture/DEVIATIONS.md"), "utf8").split("\n").filter((l) => l.startsWith("| D-README-INSTALL-CELL-1 |"));
     assert.equal(rows.length, 1, "DEVIATIONS has one D-README-INSTALL-CELL-1 row");
@@ -1679,12 +1679,12 @@ describe("ADR-0015 / ADR-0024 repo: no dev folders, no v2 dir names (D-REPO-CLEA
 
   test("pinned(): a permalink passes, a bare path and a short sha fail", () => {
     const sha = "274600e2ffab843e89c1dfa09b0d649e650c962f";
-    const ok = "https://github.com/mksglu/context-mode/blob/" + sha + "/tickets/x.md";
+    const ok = "https://github.com/azure5100/huahua-context-mode/blob/" + sha + "/tickets/x.md";
     assert.equal(pinned(ok, ok.indexOf("tickets/")), true);
-    const tree = "https://github.com/mksglu/context-mode/tree/" + sha + "/docs/v2/review";
+    const tree = "https://github.com/azure5100/huahua-context-mode/tree/" + sha + "/docs/v2/review";
     assert.equal(pinned(tree, tree.indexOf("docs/v2/")), true);
     assert.equal(pinned("see tickets/x.md", 4), false);
-    const short = "https://github.com/mksglu/context-mode/blob/274600e2/tickets/x.md";
+    const short = "https://github.com/azure5100/huahua-context-mode/blob/274600e2/tickets/x.md";
     assert.equal(pinned(short, short.indexOf("tickets/")), false);
     assert.deepEqual(unpinned("a tickets/x and my-tickets/y", "tickets/"), [2]);
   });
@@ -2425,7 +2425,7 @@ describe("ADR-0015 repo: README thesis, links and figures (D-README-THESIS-1)", 
     assert.ok(sec.includes("`/ctx-stats`"), "Try it names the stats command");
     assert.ok(sec.includes("(" + dir + "README.md)"), "Try it links the evidence");
     const ev = readRepo(dir + "README.md");
-    for (const need of ["## Rerun", "claude plugin marketplace add mksglu/context-mode#release", "claude-haiku-5-5"]) assert.ok(ev.includes(need), `evidence README lacks ${need}`);
+    for (const need of ["## Rerun", "claude plugin marketplace add azure5100/huahua-context-mode#release", "claude-haiku-5-5"]) assert.ok(ev.includes(need), `evidence README lacks ${need}`);
     const gw = readme.slice(readme.indexOf("\n## Context Mode Gateway\n"), readme.indexOf("\n## License\n"));
     for (const q of ["Move this project from Jest to Vitest.", "Pick up where we stopped yesterday", "Which date library did we choose on Tuesday"]) {
       assert.ok(gw.includes("```text\n" + q), `Gateway prompt in a fence: ${q}`);
@@ -3179,7 +3179,7 @@ describe("ADR-0014 issue flow: fixed-on-main label on push, close on release (D-
 
   // D-RELEASE-COMMENT-CLI-1 (v2.2.22 close run): a setup or doctor report ("<command> FAIL: <agents> (<fp>)") came from the
   // context-mode CLI, so its fix reaches the reporter through the npm package, not the agent's plugin update. #1551
-  // (`context-mode setup`, codex) got `codex plugin marketplace upgrade context-mode`; #1557 (`context-mode doctor`, an
+  // (`context-mode setup`, codex) got `codex plugin marketplace upgrade huahua-context-mode`; #1557 (`context-mode doctor`, an
   // opencode.exe that does not start) got `opencode plugin update`.
   test("release comment for a setup or doctor report: update the CLI with npm, then run the same command again", async () => {
     const { closePlan, MARKER } = await bot();
@@ -3199,7 +3199,7 @@ describe("ADR-0014 issue flow: fixed-on-main label on push, close on release (D-
     assert.equal(bodies[0], head + " `context-mode setup --agents codex`" + tail);
     assert.equal(bodies[1], head + " `context-mode doctor --agents opencode`" + tail);
     assert.equal(bodies[2], head + " `context-mode setup`" + tail);
-    assert.ok(bodies[3].includes("claude plugin update context-mode@context-mode"), "an agent's own issue keeps its update command");
+    assert.ok(bodies[3].includes("claude plugin update huahua-context-mode@huahua-context-mode"), "an agent's own issue keeps its update command");
   });
 
   test("close plan against the v2.1.10 tag stub: in-tag fixes close with one comment; later fixes, maintainer comments, no fix skip", async () => {

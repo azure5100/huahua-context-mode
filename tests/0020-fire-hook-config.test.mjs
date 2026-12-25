@@ -32,7 +32,7 @@ describe("ADR-0020 fire, hook-config hosts", { concurrency: CONC }, () => {
     const CLAUDE = hostBin("claude", process.env).file;
     const has = CLAUDE !== undefined && spawnSync(CLAUDE, ["--version"], { stdio: "ignore" }).status === 0;
     const LOG_BYTES = 200_000;
-    const PLUGIN = "context-mode@context-mode";
+    const PLUGIN = "huahua-context-mode@huahua-context-mode";
 
     const ev = (type, o) => `event: ${type}\ndata: ${JSON.stringify({ type, ...o })}\n\n`;
     /** Answers the main request with one Bash tool call, then with a final text. Keeps the tool_result text it was sent. */

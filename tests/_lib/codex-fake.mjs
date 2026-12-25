@@ -8,7 +8,7 @@ import { join } from "node:path";
 // when trusted_hash is the hook hash and trusted_content_hash is the plugin hash; with no trusted_content_hash Codex compares
 // the plugin hash with a one-time legacy baseline (<home>/.hook-trust/<sha>, never updated). FAKE_CONTENT sets the plugin
 // hash now (default "ab"x32), FAKE_LEGACY_BASELINE the baseline (default: the plugin hash now, a fresh install).
-export const PLUGIN_ID = "context-mode@context-mode";
+export const PLUGIN_ID = "huahua-context-mode@huahua-context-mode";
 export const PLUGIN_KEY = (ev) => `${PLUGIN_ID}:.codex-plugin/hooks.json:${ev}:0:0`;
 export const PLUGIN_EVENTS = ["pre_tool_use", "post_tool_use", "session_start", "user_prompt_submit"];
 export const OTHER_KEY = "other@x:.codex-plugin/hooks.json:pre_tool_use:0:0";
@@ -55,7 +55,7 @@ rl.on("line", (l) => {
   if (m.id === 1) process.stdout.write(JSON.stringify({ id: 1, result: { codexHome: home } }) + "\\n");
   if (m.id === 2) {
     const toml = existsSync(home + "/config.toml") ? readFileSync(home + "/config.toml", "utf8") : "";
-    const pluginHere = process.env.FAKE_PLUGIN_BY_HOME !== "1" || toml.includes(${JSON.stringify(`[plugins."${"context-mode@context-mode"}"]
+    const pluginHere = process.env.FAKE_PLUGIN_BY_HOME !== "1" || toml.includes(${JSON.stringify(`[plugins."${"huahua-context-mode@huahua-context-mode"}"]
 enabled = true`)});
     const data = hooks.filter((h) => pluginHere || h.pluginId !== ${JSON.stringify(PLUGIN_ID)}).map((h) => ({ ...h, eventName: "preToolUse", currentHash: hash(h.key),
       trustStatus: statusOf(toml, h.key) }));

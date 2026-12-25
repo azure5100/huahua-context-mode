@@ -47,7 +47,7 @@ Rules per field, each citing its source:
 | `ProjectContext` | `source` | one `ProjectSourceKind`, never inferred by trying more than one | Q11, Q24, PRD §5 |
 | `ToolDef<I>` | `alwaysLoad` | `true` only for `ctx_execute` | ADR-0006 |
 | `AdapterRow` | `denyChannel` | `"deny-reason"` for hosts that read a hard deny reason; `"hint-only"` for hosts with no deny channel | ADR-0001 §4, README §6 Gaps |
-| `AdapterRow` | `compactSummary` | `"host"` (Claude Code, verified): inject only `COMPACT_POINTER_LINE` after compaction, no state block — `ctx_resume()` with no `seq` returns the 2,048 B block on demand. `"none"` (every other agent): inject the 2,048 B D1 block through that agent's ADR-0009 §6 delivery path, until its LV-COMPACT live check (M3) proves the host writes its own summary | DECISIONS-r6 D6, https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md |
+| `AdapterRow` | `compactSummary` | `"host"` (Claude Code, verified): inject only `COMPACT_POINTER_LINE` after compaction, no state block — `ctx_resume()` with no `seq` returns the 2,048 B block on demand. `"none"` (every other agent): inject the 2,048 B D1 block through that agent's ADR-0009 §6 delivery path, until its LV-COMPACT live check (M3) proves the host writes its own summary | DECISIONS-r6 D6, https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md |
 | `AdapterRow` | `toolNamePrefix` | Codex is `"mcp__context_mode__"` (underscore): Codex replaces every char that is not ASCII alnum or `_` with `_` in the server name; all other hosts keep the hyphen form | DECISIONS-r9 R1 |
 | `AdapterRow` | `nativeTools` | `{ shell: string[]; read?: string[]; grep?: string[]; webfetch?: string[]; edit?: string[] }`; feeds the generated PreToolUse/PostToolUse matcher `^(<all nativeTools values>|<escaped toolNamePrefix>ctx_.*)$` and the in-body filter for hosts with no host-side matcher | DECISIONS-r9 R4 |
 | `AdapterRow` | `execReadOnlyHint` | `boolean`; `true` only for `codex`, sets `annotations.readOnlyHint = true` on `ctx_execute`; every other row is `false` | DECISIONS-r9 R5 |
@@ -227,6 +227,6 @@ ADR-0017 `covers`: `src/core/contracts/errors.ts`.
 
 ## Changes
 
-- `AdapterRow.compactSummary` row added to the field table (DECISIONS-r6 D6, https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md).
+- `AdapterRow.compactSummary` row added to the field table (DECISIONS-r6 D6, https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md).
 - A-C4: `MCP_HINT_EVERY`'s env override (`CTX_MCP_HINT_EVERY`) falls back to `10` on a non-numeric or non-positive value, since Q1 names the default and the override but not its own validation rule.
 - `AdapterRow` gains `toolNamePrefix` Codex note, `nativeTools`, `execReadOnlyHint` rows; constants gain `SYNC_INDEX_MAX_BYTES`, `RATIO_SECTION_DECAY`, `MAX_CANDIDATES_TOTAL`, `SEARCH_PAGE_SIZE`, `MAX_CHUNK_BYTES`, `SNIPPET_MAX_BYTES`, `REQUIRE_SECURITY_ENV`; `ErrorCode` and the error table gain `INVALID_ARGS`, `ONE_OF_INPUT`, `SPAWN_FAILED`; §4.3 step 2 spells out the full scan algorithm for `<name>` tokens, and A-C5 states the no-nesting/no-escape rule (DECISIONS-r9).

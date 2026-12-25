@@ -1,6 +1,6 @@
 # 14a — Issue-row test cases
 
-Generated from `verdict-*.json` in https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/gp-gap (2026-10-17). Every row of `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/v2-issue-map.md` has one verdict in its `v2 test` column: GP 170, LIVE 2, REMOVED 110, N/A 69 (351 rows, 0 empty). This file lists the cases that are new, with their Given/When/Then. Cases already in `14-tests.md` §4 are not repeated.
+Generated from `verdict-*.json` in https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/gp-gap (2026-10-17). Every row of `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/v2-issue-map.md` has one verdict in its `v2 test` column: GP 170, LIVE 2, REMOVED 110, N/A 69 (351 rows, 0 empty). This file lists the cases that are new, with their Given/When/Then. Cases already in `14-tests.md` §4 are not repeated.
 
 Each case lives at `e2e/cases/GPn-<slug>.e2e.mjs` (LIVE: `e2e/live/cases/<id>.json`) with a golden file under `e2e/golden/GPn/`. A case is written in the milestone of its GP (TECH-SPEC §12).
 

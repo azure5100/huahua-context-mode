@@ -1,6 +1,6 @@
-# Install Context Mode (Local OSS Plugin)
+# 安装 huahua-context-mode（本地 OSS 插件）
 
-You were asked to install Context Mode from https://github.com/mksglu/context-mode.
+你要安装的是 huahua 版 context-mode：https://github.com/azure5100/huahua-context-mode （上游 https://github.com/mksglu/context-mode ，ELv2）。
 This repository is the **Local OSS Plugin** (npm package `context-mode`). It runs on the user's machine.
 Install it with the agent's own plugin command below. The full guide: [docs/install/README.md](docs/install/README.md).
 
@@ -14,21 +14,21 @@ Run the lines for the user's agent. Restart the agent after the install. Each ag
 ### Claude Code ([page](docs/install/claude-code.md))
 
 ```sh
-claude plugin marketplace add mksglu/context-mode
-claude plugin install context-mode@context-mode
+claude plugin marketplace add azure5100/huahua-context-mode
+claude plugin install huahua-context-mode@huahua-context-mode
 ```
 
 Remove:
 
 ```sh
-claude plugin marketplace remove context-mode
+claude plugin marketplace remove huahua-context-mode
 ```
 
 ### Codex ([page](docs/install/codex.md))
 
 ```sh
-codex plugin marketplace add mksglu/context-mode
-codex plugin add context-mode@context-mode
+codex plugin marketplace add azure5100/huahua-context-mode
+codex plugin add huahua-context-mode@huahua-context-mode
 ```
 
 Codex runs a plugin hook only when it is trusted. Trust the context-mode hooks from the terminal:
@@ -41,13 +41,13 @@ context-mode setup --agents codex
 Remove:
 
 ```sh
-codex plugin remove context-mode@context-mode
+codex plugin remove huahua-context-mode@huahua-context-mode
 ```
 
 ### Gemini CLI ([page](docs/install/gemini.md))
 
 ```sh
-gemini extensions install https://github.com/mksglu/context-mode
+gemini extensions install https://github.com/azure5100/huahua-context-mode
 ```
 
 Gemini CLI asks to confirm the install. Answer `Y`.
@@ -55,13 +55,13 @@ Gemini CLI asks to confirm the install. Answer `Y`.
 Remove:
 
 ```sh
-gemini extensions uninstall context-mode
+gemini extensions uninstall huahua-context-mode
 ```
 
 ### Qwen Code ([page](docs/install/qwen.md))
 
 ```sh
-qwen extensions install https://github.com/mksglu/context-mode:context-mode
+qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode
 ```
 
 Qwen Code asks to confirm the install. Answer `Y`.
@@ -69,7 +69,7 @@ Qwen Code asks to confirm the install. Answer `Y`.
 Remove:
 
 ```sh
-qwen extensions uninstall context-mode
+qwen extensions uninstall huahua-context-mode
 ```
 
 ### Pi ([page](docs/install/pi.md))
@@ -118,14 +118,14 @@ context-mode setup --remove --agents opencode    # OpenCode 1.19, then drop it f
 ### ZCode ([page](docs/install/zcode.md))
 
 ```sh
-zcode plugins marketplace add mksglu/context-mode
-zcode plugins install context-mode@context-mode
+zcode plugins marketplace add azure5100/huahua-context-mode
+zcode plugins install huahua-context-mode@huahua-context-mode
 ```
 
 Remove:
 
 ```sh
-zcode plugins uninstall context-mode@context-mode
+zcode plugins uninstall huahua-context-mode@huahua-context-mode
 ```
 
 ### Copilot CLI ([page](docs/install/copilot-cli.md))

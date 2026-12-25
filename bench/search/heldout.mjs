@@ -1,4 +1,4 @@
-// Held-out search eval (https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/search/DIAGNOSIS.md §4). Plain Node, no network, no model calls.
+// Held-out search eval (https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/spikes/search/DIAGNOSIS.md §4). Plain Node, no network, no model calls.
 // Indexes every source of e2e/fixtures/search/heldout.json over MCP (ctx_index), asks each query in its
 // own ctx_search call (source-scoped), and scores the reply against the frozen `expect` substrings.
 // Also runs the 7 part-2 bench scenarios (no-hit count, code blocks whole) and a p95 latency pass with
@@ -35,7 +35,7 @@ function part2Content(s) {
   return JSON.parse(readFileSync(path.join(DATA, s.mcpTools), "utf8")).map((t) => `### ${t.name}\n\n${t.description}`).join("\n\n---\n\n");
 }
 const fences = (t) => t.match(/```[\s\S]*?```/g) ?? [];
-// 1 MB of extra markdown for the latency pass: https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2 files (review/out excluded), in name order.
+// 1 MB of extra markdown for the latency pass: https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2 files (review/out excluded), in name order.
 function megabyte() {
   const files = [];
   const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {

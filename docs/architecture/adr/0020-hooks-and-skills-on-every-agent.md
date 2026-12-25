@@ -45,7 +45,7 @@ Skills are rendered from the single source `skills/` with the agent's own tool n
 
 ## Sources
 
-- https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spike-hooks-verified.md §2 (hook files, shapes, outputs per host).
+- https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spike-hooks-verified.md §2 (hook files, shapes, outputs per host).
 - Host CLIs installed to a temp prefix on 2026-10-25: claude 2.1.310, codex-cli 0.164.0 (`hooks/list` probe, trust states),
   qwen 0.26.1, gemini-cli, copilot, opencode, pi. Gemini bundle has a `SKILL.md` loader; the OpenCode binary has the
   `{skill,skills}` and `skills/**/SKILL.md` globs.

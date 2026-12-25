@@ -11,7 +11,7 @@ tests grew to 242 files. Many hold 1 to 5 tests and exist because one fix needed
 
 Git archaeology: ADR-0003 chose process-boundary tests and kept unit tests for modules. ADR-0017 kept v1 tests until v2 passes them. TEST-TRIAGE-r2 maps v1 tests to KEEP, PORT or RETIRED. None of them decides the file layout of tests, so this ADR does not reverse them.
 
-Baseline (see https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/test-layout/BASELINE.md): 2398 unit tests, 188 e2e/cases tests, suite wall time 96 s on 10 cores, longest file 51 s (hook-fuzz).
+Baseline (see https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/test-layout/BASELINE.md): 2398 unit tests, 188 e2e/cases tests, suite wall time 96 s on 10 cores, longest file 51 s (hook-fuzz).
 
 ## Decision
 
@@ -21,7 +21,7 @@ Baseline (see https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1df
 4. Shared helpers: tests/_lib/, one copy of each.
 5. Layers do not change. e2e/ files never import src/. Files in tests/e2e that import src/ stay in tests/.
 6. The move is tests only. Every test keeps its name and its assertions. No budget or timeout goes up. src/, build/ and scripts/release/ stay as they are.
-7. Check: the sorted list of test names (status and name) before and after the move must be equal. The tool was https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/test-layout/collect-names.mjs (a review script, deleted after the check; see git history).
+7. Check: the sorted list of test names (status and name) before and after the move must be equal. The tool was https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/test-layout/collect-names.mjs (a review script, deleted after the check; see git history).
 
 ## Consequences
 

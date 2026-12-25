@@ -25,7 +25,7 @@ Fix: `ctx_doctor` D5 now asks Codex (`hooks/list`) and FAILs with the setup comm
 Please rerun on the new version:
 
 ```sh
-codex plugin marketplace upgrade context-mode
+codex plugin marketplace upgrade huahua-context-mode
 context-mode setup --agents codex
 context-mode doctor --agents codex
 ```

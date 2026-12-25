@@ -3,7 +3,7 @@
 - Status: Proposed (2026-11-06).
 - Scope: one ADR and one PRD in a single file, as the owner asked ("Bu konu ve acik issueler icin tek bir md olacak sekilde ADR+PDR yazalim").
 - Keeps: ADR-0008 (enforcement and the one OUTPUT_CAP), ADR-0016 (large output stays out of the context), ADR-0010 (doctor is the verifier), ADR-0013 and ADR-0019 (npm is the release channel), ADR-0020 (hooks on every agent), ADR-0023 (native install per agent), ADR-0024 (tests by ADR area), the TRUNCATE rule.
-- Issues: [#1325](https://github.com/mksglu/context-mode/issues/1325), [#1321](https://github.com/mksglu/context-mode/issues/1321), [#1324](https://github.com/mksglu/context-mode/issues/1324), [#1323](https://github.com/mksglu/context-mode/issues/1323), [#1322](https://github.com/mksglu/context-mode/issues/1322); host audit rows vscode-2, copilot-cli-1, copilot-cli-2, copilot-cli-7.
+- Issues: [#1325](https://github.com/azure5100/huahua-context-mode/issues/1325), [#1321](https://github.com/azure5100/huahua-context-mode/issues/1321), [#1324](https://github.com/azure5100/huahua-context-mode/issues/1324), [#1323](https://github.com/azure5100/huahua-context-mode/issues/1323), [#1322](https://github.com/azure5100/huahua-context-mode/issues/1322); host audit rows vscode-2, copilot-cli-1, copilot-cli-2, copilot-cli-7.
 
 ## Context
 
@@ -20,7 +20,7 @@ Three groups of work are open on 2.1.4.
 3. **Codex `Stop` decodes as a known event (#1323).** The Claude-shape decoder accepts `Stop` and answers it with the empty allow reply. Setup and `ctx_upgrade` remove a context-mode `Stop` entry they find from an older install. Doctor D5 shows a past decode error as WARN with the event name, so a user sees it.
 4. **Codex doctor reads the full plugin list (#1322).** The host list command runs with a 16 MiB buffer. When the list command itself fails (ENOBUFS, timeout, exit code), doctor reports that error by name and does not take the legacy-entry path.
 5. **One shared Copilot hooks file (vscode-2).** Copilot CLI and VS Code both load every JSON file in `~/.copilot/hooks`. Setup writes one file, `context-mode.json`, for both. The hook reads the tool prefix of the caller (`context-mode-` for Copilot CLI, `mcp_context-mode_` for VS Code) and serves both from one entry. Setup removes the second file (`context-mode-vscode.json`) when it finds both.
-6. **Copilot CLI native plugin manifest (copilot-cli-1, -2, -7).** `build/manifests.ts` generates `.github/plugin/plugin.json`, which Copilot reads before `.claude-plugin/`. It starts the server with `--agent copilot-cli`, names the Copilot hooks file, and lists only files that ship. `copilot plugin install mksglu/context-mode` is the native install (ADR-0023). Doctor reads Copilot's own plugin list.
+6. **Copilot CLI native plugin manifest (copilot-cli-1, -2, -7).** `build/manifests.ts` generates `.github/plugin/plugin.json`, which Copilot reads before `.claude-plugin/`. It starts the server with `--agent copilot-cli`, names the Copilot hooks file, and lists only files that ship. `copilot plugin install azure5100/huahua-context-mode` is the native install (ADR-0023). Doctor reads Copilot's own plugin list.
 7. **Release practice.** All blocker fixes ship together in one patch release. After that, releases go out on a quiet weekly rhythm, npm and the GitHub plugins together. Issue comments say the fix is on main and ships in the next patch; they name no cadence or date.
 
 ## Consequences

@@ -16,7 +16,7 @@ Fix:
 Rerun on the new version:
 
 ```sh
-claude plugin update context-mode@context-mode
+claude plugin update huahua-context-mode@huahua-context-mode
 ```
 
 Restart the host, run the same Bash command that printed 163,751 B (`git diff --no-index`), then call `ctx_stats`. Expected: Returned is near the 421 B the model saw, and Saved is the difference. Sessions recorded before the update keep their old numbers.
@@ -32,7 +32,7 @@ Fix (`9e08df05`): one resolver picks the Codex home the running plugin belongs t
 Rerun on the new version, with your custom `CODEX_HOME` set as in your repro:
 
 ```sh
-codex plugin marketplace upgrade context-mode
+codex plugin marketplace upgrade huahua-context-mode
 context-mode doctor --agents codex
 ```
 
@@ -56,7 +56,7 @@ Fix (`b353268f`): D3 finds the marketplace root in this order: `CLAUDE_PLUGIN_RO
 Rerun on the new version, with the same mixed installs:
 
 ```sh
-claude plugin update context-mode@context-mode
+claude plugin update huahua-context-mode@huahua-context-mode
 ```
 
 Restart Claude Code and call `ctx_doctor`. Expected: D3 PASS for the install the project uses. If D3 FAILs, it lists the extra install and prints the uninstall command to run.

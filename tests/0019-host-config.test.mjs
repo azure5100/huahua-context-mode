@@ -887,7 +887,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     const CLAUDE = { id: "claude-code", installMode: "marketplace" };
     const put = (file, text) => { mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, text, "utf8"); };
-    const record = (installPath, extra = {}) => JSON.stringify({ version: 2, plugins: { "context-mode@context-mode": [{ scope: "user", installPath, version: "2.0.0-next.8", ...extra }] } }, null, 2);
+    const record = (installPath, extra = {}) => JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath, version: "2.0.0-next.8", ...extra }] } }, null, 2);
 
     for (const [layout, source] of [["release-branch", "./"], ["context7-main-subfolder", "./plugins/claude-code"]]) {
       test(`[D-DOC-D3-ROOT-1] plugin-root/${layout}: installPath of installed_plugins.json is the root, not the parent dir`, (t) => {
@@ -932,7 +932,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
       const b = path.join(base, "2.0.0");
       mkdirSync(a, { recursive: true });
       mkdirSync(b, { recursive: true });
-      put(path.join(home, ".claude", "plugins", "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "context-mode@context-mode": [{ installPath: a }, { installPath: b }] } }));
+      put(path.join(home, ".claude", "plugins", "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ installPath: a }, { installPath: b }] } }));
       assert.throws(() => resolvePluginRoot(CLAUDE, { HOME: home, USERPROFILE: home }), (e) => e instanceof CtxError && e.code === "PLUGIN_ROOT_MISSING");
     });
 
@@ -953,7 +953,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
       const b = path.join(base, "2.0.0");
       mkdirSync(a, { recursive: true });
       mkdirSync(b, { recursive: true });
-      put(path.join(home, ".claude", "plugins", "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "context-mode@context-mode": [{ installPath: a }, { installPath: b }] } }));
+      put(path.join(home, ".claude", "plugins", "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ installPath: a }, { installPath: b }] } }));
       assert.equal(runFromBundle(b, home), b);
     });
 
@@ -968,7 +968,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
       const { recordedInstallPaths } = await import("../src/core/ops/plugin-root.ts");
       const winPath = "C:\\Users\\Ada Lovelace\\AppData\\Roaming\\Claude\\plugins\\cache\\context-mode\\context-mode\\2.0.0-next.8";
       const text = "\uFEFF" + JSON.stringify({ version: 2, plugins: {
-        "context-mode@context-mode": [{ installPath: winPath }],
+        "huahua-context-mode@huahua-context-mode": [{ installPath: winPath }],
         "other@context-mode": [{ installPath: "C:\\x\\other" }],
         "context-mode@second": [{ installPath: "D:\\y\\context-mode\\1.0.0" }, { installPath: winPath }, { installPath: "" }, {}],
       } }, null, 2).split("\n").join("\r\n");
@@ -997,10 +997,10 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
       const cand = path.join(cache, "cand", "context-mode", "2.0.0-next.24");
       for (const dir of [user, cand, src]) put(path.join(dir, "hooks", "claude-code.json"), hooks);
       put(path.join(home, ".claude", "plugins", "installed_plugins.json"), JSON.stringify({ version: 2, plugins: {
-        "context-mode@context-mode": [{ scope: "user", installPath: user, version: "1.0.168" }],
+        "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: user, version: "1.0.168" }],
         "context-mode@cand": [{ scope: "project", projectPath: projectPath ?? wt, installPath: cand, version: "2.0.0-next.24" }],
       } }, null, 2));
-      put(path.join(home, ".claude", "settings.json"), JSON.stringify({ enabledPlugins: { "context-mode@context-mode": userOn } }));
+      put(path.join(home, ".claude", "settings.json"), JSON.stringify({ enabledPlugins: { "huahua-context-mode@huahua-context-mode": userOn } }));
       put(path.join(wt, ".claude", "settings.json"), JSON.stringify({ enabledPlugins: { "context-mode@cand": candOn } }));
       return { home, wt, src, user, cand, env: { HOME: home, USERPROFILE: home } };
     }
@@ -1089,7 +1089,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
       assert.equal(d3.status, "FAIL");
       assert.ok(!d3.detail.includes(C.D3_DETAIL([C.D3_PARTS[0]])), d3.detail);
       assert.ok(d3.detail.includes(s.user) && d3.detail.includes(s.cand), d3.detail);
-      assert.ok(d3.fixCommand.includes("claude plugin uninstall context-mode@context-mode --scope user"), d3.fixCommand);
+      assert.ok(d3.fixCommand.includes("claude plugin uninstall huahua-context-mode@huahua-context-mode --scope user"), d3.fixCommand);
       assert.ok(d3.fixCommand.includes("claude plugin uninstall context-mode@cand --scope project"), d3.fixCommand);
     });
   });

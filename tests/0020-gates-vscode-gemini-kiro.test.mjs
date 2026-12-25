@@ -333,7 +333,7 @@ rl.on("line", (l) => {
     writeFileSync(path.join(s.root, "list.txt"), "No extensions installed.\n");
     const a = await doctor(s);
     assert.equal(a.status, "FAIL", JSON.stringify(a, null, 2));
-    assert.equal(a.reason, "not set up, run context-mode setup, or run: gemini extensions install https://github.com/mksglu/context-mode");
+    assert.equal(a.reason, "not set up, run context-mode setup, or run: gemini extensions install https://github.com/azure5100/huahua-context-mode");
   });
 
   // D-R38-GEMINI-HOME-1 (host audit gemini-3): gemini-cli homedir() reads $GEMINI_CLI_HOME before os.homedir(), so the user

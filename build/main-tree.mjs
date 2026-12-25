@@ -3,9 +3,9 @@
 // unpacked npm package (the released bytes). The release workflow runs it in the release commit:
 //   plugins/claude-code/            the Claude Code plugin (package tree without its own marketplace file;
 //                                   SHA256SUMS rewritten for that tree, so ctx_upgrade verifies it)
-//   .claude-plugin/marketplace.json source "./plugins/claude-code" (/plugin marketplace add mksglu/context-mode)
+//   .claude-plugin/marketplace.json source "./plugins/claude-code" (/plugin marketplace add azure5100/huahua-context-mode)
 //   .agents/plugins/marketplace.json local source "./plugins/claude-code", the same built copy (codex plugin marketplace
-//                                   add mksglu/context-mode; owner decision 2026-10-28, context7 style, no npm entry)
+//                                   add azure5100/huahua-context-mode; owner decision 2026-10-28, context7 style, no npm entry)
 //   gemini-extension.json, hooks/hooks.json   Gemini CLI reads the repo root of the tagged release commit (no subfolder
 //   qwen-extension.json, hooks/qwen.json       option); Qwen reads the root when installed from the repo. Their paths point
 //                                              into the one built copy under plugins/claude-code (D-MO-1).

@@ -35,14 +35,14 @@ Check: `context-mode doctor`, or inside OMP call the `ctx_doctor` tool, or run `
 OMP can also install context-mode from this repository's marketplace:
 
 ```sh
-omp plugin marketplace add mksglu/context-mode
-omp plugin install context-mode@context-mode
+omp plugin marketplace add azure5100/huahua-context-mode
+omp plugin install huahua-context-mode@huahua-context-mode
 ```
 
 Update:
 
 ```sh
-omp plugin upgrade context-mode@context-mode
+omp plugin upgrade huahua-context-mode@huahua-context-mode
 ```
 
 The plugin ships `.omp-plugin/plugin.json`, which declares no MCP server, so OMP loads one native `ctx_*` set and no `mcp__context_mode_*` copy. This route works from context-mode 2.2.23, the first release that carries `.omp-plugin/plugin.json` (D-1574-OMP-MARKET-1).
@@ -82,7 +82,7 @@ context-mode doctor --agents omp
 omp plugin list
 ```
 
-`omp plugin list` must show `context-mode`. Inside OMP, `ctx_doctor` prints `agent omp`. Doctor reads the plugin store and checks that context-mode is there and enabled. For a Marketplace install it reads `installed_plugins.json` and checks that the install folder and its OMP extension are on disk. When a check fails, it prints the fix: `omp plugin install context-mode`, `omp plugin install context-mode@context-mode`, `omp plugin enable context-mode` or `omp plugin upgrade context-mode`.
+`omp plugin list` must show `context-mode`. Inside OMP, `ctx_doctor` prints `agent omp`. Doctor reads the plugin store and checks that context-mode is there and enabled. For a Marketplace install it reads `installed_plugins.json` and checks that the install folder and its OMP extension are on disk. When a check fails, it prints the fix: `omp plugin install context-mode`, `omp plugin install huahua-context-mode@huahua-context-mode`, `omp plugin enable context-mode` or `omp plugin upgrade context-mode`.
 
 ## Remove
 
@@ -110,7 +110,7 @@ These come from how OMP works:
 
 ## Report a problem
 
-Run `context-mode doctor --agents omp`, or call `ctx_doctor` inside OMP. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/mksglu/context-mode/issues/new?template=bug.yml) and paste the report.
+Run `context-mode doctor --agents omp`, or call `ctx_doctor` inside OMP. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/azure5100/huahua-context-mode/issues/new?template=bug.yml) and paste the report.
 
 ## Verified
 

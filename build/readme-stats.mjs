@@ -70,12 +70,12 @@ export function readmeCountsLine(readme, stats) {
 export const HISTORY_FILE = "docs/assets/readme/data/adoption-history.json";
 export const HISTORY_SERIES = ["github_clones", "github_views", "github_clones_14d", "github_views_14d", "github_referrers", "stars", "npm_totals", "npm_versions_last_week", "v1_marketplace"];
 const SERIES_TEXT = {
-  github_clones: "[day, clones, unique cloners] per UTC day. GitHub REST /repos/mksglu/context-mode/traffic/clones (keeps 14 days). Counts git clones and fetches of the repo: Claude Code, Codex, Gemini CLI and Qwen Code plugin installs and updates, CI machines and people.",
-  github_views: "[day, views, unique visitors] per UTC day. GitHub REST /repos/mksglu/context-mode/traffic/views (keeps 14 days).",
+  github_clones: "[day, clones, unique cloners] per UTC day. GitHub REST /repos/azure5100/huahua-context-mode/traffic/clones (keeps 14 days). Counts git clones and fetches of the repo: Claude Code, Codex, Gemini CLI and Qwen Code plugin installs and updates, CI machines and people.",
+  github_views: "[day, views, unique visitors] per UTC day. GitHub REST /repos/azure5100/huahua-context-mode/traffic/views (keeps 14 days).",
   github_clones_14d: "[read day, clones, unique cloners] for the 14 days GitHub keeps, as GitHub counts them (a person who clones on two days counts once). Do not add days of github_clones uniques together; use this.",
   github_views_14d: "[read day, views, unique visitors] for the 14 days GitHub keeps, as GitHub counts them.",
-  github_referrers: "[read day, [[referrer, views, unique visitors], ...]]: the top 10 referrers for the 14 days before the read day. GitHub REST /repos/mksglu/context-mode/traffic/popular/referrers.",
-  stars: "[read day, GitHub stars total]. GitHub REST /repos/mksglu/context-mode stargazers_count.",
+  github_referrers: "[read day, [[referrer, views, unique visitors], ...]]: the top 10 referrers for the 14 days before the read day. GitHub REST /repos/azure5100/huahua-context-mode/traffic/popular/referrers.",
+  stars: "[read day, GitHub stars total]. GitHub REST /repos/azure5100/huahua-context-mode stargazers_count.",
   npm_totals: "[read day, all-time, last week, last month] npm downloads of context-mode. api.npmjs.org/downloads/point/{2000-01-01:<day>,last-week,last-month}/context-mode. Counts installs, updates and CI runs of Pi, OpenCode, Copilot CLI, Kiro, VS Code and ZCode setups.",
   npm_versions_last_week: "[read day, 1.x downloads, -next downloads, other downloads, versions] for the last 7 days npm counted. api.npmjs.org/versions/context-mode/last-week.",
   v1_marketplace: "[day, unique cloners in the 14 days before, commit sha]: the 'marketplace' field of the v1 stats.json on main (written by .github/workflows/update-stats.yml from traffic/clones uniques), the last readable commit of each UTC day. Rounded as v1 wrote it (63.3k+ is 63300).",
@@ -219,7 +219,7 @@ async function historyMain() {
     return;
   }
   const calls = { n: 0 };
-  const fresh = await readHistory(process.env.GITHUB_REPOSITORY || "mksglu/context-mode", today, calls);
+  const fresh = await readHistory(process.env.GITHUB_REPOSITORY || "azure5100/huahua-context-mode", today, calls);
   if (backfill) {
     const { log, read } = readV1Log(process.env.V1_REF || "origin/main");
     fresh.v1_marketplace = v1Series(log, read);
@@ -267,7 +267,7 @@ async function main() {
   const dry = process.argv.includes("--dry-run");
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error("GITHUB_TOKEN is not set");
-  const slug = process.env.GITHUB_REPOSITORY || "mksglu/context-mode";
+  const slug = process.env.GITHUB_REPOSITORY || "azure5100/huahua-context-mode";
   const readAt = new Date().toISOString().slice(0, ISO_DAY);
   const [npmDownloads, { total, starredAt }] = await Promise.all([readNpmDownloads(readAt), readStars(token, slug)]);
   const stats = statsJson({ npmDownloads, stars: total, readAt });

@@ -2,7 +2,7 @@
 // In-memory node:sqlite DB built from a journal JSON, following the v2
 // `events` table shape in docs/architecture/modules/02-store.md §5.1, plus an FTS5
 // index over body/key/path (porter + unicode61 tokenizer, per
-// https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/memory-retrieval-r7.workflow.js step 1).
+// https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/memory-retrieval-r7.workflow.js step 1).
 //
 // Journal JSON shape (one file per project, produced from toJournal()):
 //   { projectKey, worktree, agent, rows: [

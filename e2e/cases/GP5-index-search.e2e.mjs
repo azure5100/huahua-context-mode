@@ -61,7 +61,7 @@ async function withClient(fn) {
   }
 }
 
-// Skeptic-M2 (https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/skeptic-M2.md): the three recall@5 cases below must search a corpus that
+// Skeptic-M2 (https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/skeptic-M2.md): the three recall@5 cases below must search a corpus that
 // actually holds a relevant row and distractor rows, never an empty project — a reply of
 // "No hits ... across 0 source(s)" would still byte-match a frozen golden even if ranking were
 // deleted or ctx_search returned a constant string, so each case now indexes a relevant doc plus

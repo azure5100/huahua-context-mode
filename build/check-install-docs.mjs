@@ -280,7 +280,7 @@ export function checkNativePages(pages) {
 // Trunk on main (merge-day ticket, "Trunk on main"): main holds v2 and is the only source. A user copies the plain
 // command: no release branch ref (claude #release, codex @release, gemini and qwen --ref release), no npm dist-tag @next,
 // and no "Until v2 is on main" or "After v2 is on main" note. No regex: plain string search.
-export const OLD_FORMS = Object.freeze(["mksglu/context-mode#release", "mksglu/context-mode@release", "--ref release", "context-mode@next", "Until v2 is on", "After v2 is on main"]);
+export const OLD_FORMS = Object.freeze(["azure5100/huahua-context-mode#release", "azure5100/huahua-context-mode@release", "--ref release", "context-mode@next", "Until v2 is on", "After v2 is on main"]);
 
 /** pages: { relative path: text }. Each line that holds an old release-branch or preview form. */
 export function checkPlainCommands(pages) {

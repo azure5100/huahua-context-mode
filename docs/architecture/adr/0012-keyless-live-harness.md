@@ -2,7 +2,7 @@
 
 - Status: Accepted (2026-10-14, owner: "API key veremem; Claude Code'da çalışan bir harness olursa arada bir kendim çalıştırırım")
 - Supersedes: TECH-SPEC §6.9 (the CI job with keys), and the GS2 wording
-- Evidence: workflow `wf_5b7e35b3-72f`, topic `keyless-e2e-harness`. Raw output: `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/round4-evidence.json`.
+- Evidence: workflow `wf_5b7e35b3-72f`, topic `keyless-e2e-harness`. Raw output: `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/round4-evidence.json`.
 
 ## Facts (verified live on the owner's Mac)
 
@@ -61,7 +61,7 @@ Hook timing comes from the v2 DB, because stream events carry no timestamp.
 
 **Kiro.** Same no-key rule as every other agent: never `KIRO_API_KEY`. Kiro's live case runs only through a `kiro-cli` the owner is already logged into on the Mac, the same shape as the Codex path (a locally logged-in CLI, no secret passed by the harness). Until `kiro-cli` is installed and logged in, Kiro prints `SKIPPED` with that reason, a documented gap, not a key.
 
-## r3 decision (2026-10-14, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
+## r3 decision (2026-10-14, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/DECISIONS-r3.md`)
 
 - ADR-0017: default model `claude-sonnet-5 --effort low`; step mode runs only the cases whose `covers` match the changed files.
 - Q24: Kiro's live case runs only through a locally logged-in `kiro-cli`, or is `SKIPPED` with a documented reason; never `KIRO_API_KEY`.

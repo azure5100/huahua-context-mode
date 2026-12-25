@@ -21,7 +21,7 @@ describe("GP11 Pi doctor paths and per-host hook schema", () => {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
   const OUT = path.join(path.resolve(__dirname, "..", ".."), "release-out");
   const PI_BUNDLE = path.join(OUT, "pi", "index.js");
-  const PI_GIT = "git:github.com/mksglu/context-mode@release";
+  const PI_GIT = "git:github.com/azure5100/huahua-context-mode@release";
 
   function tmp(t, tag) {
     const dir = realpathSync(mkdtempSync(path.join(tmpdir(), `cm-gp11-pi-${tag}-`)));
@@ -252,7 +252,7 @@ describe("GP11 release build audit", () => {
       assert.ok(!("private" in pkg), "release-out/package.json has private (ADR-0019 D1 publishes it)");
       assert.deepEqual(pkg.bin, { "context-mode": "cli.mjs" }, "release-out/package.json bin");
       assert.deepEqual(pkg.engines, { node: ">=24.15.0" }, "release-out/package.json engines");
-      assert.deepEqual(pkg.repository, { type: "git", url: "git+https://github.com/mksglu/context-mode.git" }, "release-out/package.json repository");
+      assert.deepEqual(pkg.repository, { type: "git", url: "git+https://github.com/azure5100/huahua-context-mode.git" }, "release-out/package.json repository");
       for (const k of ["description", "keywords", "license", "homepage", "bugs"]) assert.deepEqual(pkg[k], DEV[k], `release-out/package.json ${k} differs from package.json`);
     }
   });
@@ -535,7 +535,7 @@ describe("GP11 v1 upgrade against main", () => {
     for (const d of [prefix, home, proj, fakeBin, tmpd, pack]) mkdirSync(d, { recursive: true });
     writeFileSync(path.join(fakeBin, "pgrep"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
     const gitcfg = path.join(tmp, "gitconfig");
-    writeFileSync(gitcfg, `[url "${ROOT}"]\n\tinsteadOf = https://github.com/mksglu/context-mode.git\n`);
+    writeFileSync(gitcfg, `[url "${ROOT}"]\n\tinsteadOf = https://github.com/azure5100/huahua-context-mode.git\n`);
     const cache = execFileSync("npm", ["config", "get", "cache"], { encoding: "utf8" }).trim();
     const env = {
       PATH: `${fakeBin}${path.delimiter}${process.env.PATH ?? ""}`, HOME: home, USERPROFILE: home, TMPDIR: tmpd,

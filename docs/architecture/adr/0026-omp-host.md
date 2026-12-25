@@ -3,7 +3,7 @@
 - Status: Accepted (2026-11-14). Owner, 2026-11-14: "omp suresi onemli degil ok, omp yi main e gonder". P5 (doctor wall with OMP on PATH) stays over its +10% line after D-OMP-DOCTOR-PERF-1 (one `omp plugin list` per doctor call): main 571 ms, lane 850 ms median. The rest is the OMP row's own verify checks (plugin list, hook run, MCP check) that every CLI host row runs. The owner accepts this result.
 - Scope: one ADR (Part 1) and one PRD (Part 2) in one file, as the owner asked ("tek bir md istiyorum ama senden adr pdr birlesik").
 - Keeps: ADR-0010 (doctor tells the truth), ADR-0019 (setup), ADR-0020 (hooks and skills on every agent), ADR-0021 (prompt-cache safety, D-CACHE-PI-1), ADR-0023 (each agent's own native install), ADR-0024 (tests grouped by ADR).
-- Issue: [#1332](https://github.com/mksglu/context-mode/issues/1332).
+- Issue: [#1332](https://github.com/azure5100/huahua-context-mode/issues/1332).
 - Pinned evidence:
   - OMP source: `can1357/oh-my-pi` at `aa5f045f98a90f5c7bbc6b091f1e97e42263194d`. A **[src]** path without a leading `packages/`, `scripts/` or `docs/` is under `packages/coding-agent/src/`.
   - OMP npm and binary: `@oh-my-pi/pi-coding-agent` 18.20.0, `omp --version` = `omp/18.20.0`, macOS arm64, temp HOME only.

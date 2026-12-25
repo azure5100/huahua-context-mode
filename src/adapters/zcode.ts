@@ -10,7 +10,7 @@ import { decodeClaudeShape, encodeClaudeShape } from "./claude-code.ts";
 export const TOOL_NAME_PREFIX = "mcp__context-mode__";
 
 // D-R44-ZCODE-NATIVE-1: a plugin MCP server is shown to the model as mcp__plugin_<plugin>_<server>__<tool> (ZCode
-// core/src/mcp/name.ts sanitizes "plugin:context-mode:context-mode"), so the native install names tools with this prefix.
+// core/src/mcp/name.ts sanitizes "plugin:huahua-context-mode:huahua-context-mode"), so the native install names tools with this prefix.
 export const PLUGIN_TOOL_NAME_PREFIX = "mcp__plugin_context-mode_context-mode__";
 
 type Source = NonNullable<CanonicalHookEvent["source"]>;

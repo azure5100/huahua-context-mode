@@ -169,7 +169,7 @@ Checked 2026-10-20 by a second reader (no new model runs). Result: no number was
 - Live A/B, same tasks in both arms: 20 tasks, 3 runs each, 3 per arm per task (checked in the aggregate and in the private rows: 120 unique task/arm/run ids, 60 per arm). The aggregate medians, min and max recompute from `perTask` (median -0.0672 total, -0.1858 fresh).
 - Success not lower in the `on` arm: 60/60 on, 60/60 off. Per-group counts from the private rows agree (log 15/15, json 12/12, tests 12/12, file 12/12, git 9/9 in each arm). The success check is a script on the answer, so it cannot tell a better answer from a worse one; it only shows both found the value.
 - Cherry-picking: none found. All 120 sessions are in the aggregate, the `on` arm costs more ($1.4121 vs $1.2744) and reads more input, and the text says so. The claim "15 of 60 `on` sessions used a context-mode tool (10 of 12 json, 5 of 12 tests, 0 elsewhere)" matches the private rows.
-- Private data: in the measurement files (`bench/`, `bench/RESULTS.md`, `https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/prompt/`, `e2e/live/routing/`) no home path, e-mail (other than the noreply commit identity and fixture addresses on `example.*`) or prompt text was found. Raw rows stay in the private dir. Outside this scope, `git grep` finds a home path in `docs/architecture/modules/07-tools-ops.md`, `docs/architecture/modules/11-server.md`, `https://github.com/mksglu/context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/*` and `e2e/live/compact/results/*` (the last use a masked user name). They are not benchmark data and were not edited here; the owner should decide whether to scrub them.
+- Private data: in the measurement files (`bench/`, `bench/RESULTS.md`, `https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/prompt/`, `e2e/live/routing/`) no home path, e-mail (other than the noreply commit identity and fixture addresses on `example.*`) or prompt text was found. Raw rows stay in the private dir. Outside this scope, `git grep` finds a home path in `docs/architecture/modules/07-tools-ops.md`, `docs/architecture/modules/11-server.md`, `https://github.com/azure5100/huahua-context-mode/tree/274600e2ffab843e89c1dfa09b0d649e650c962f/docs/v2/review/*` and `e2e/live/compact/results/*` (the last use a masked user name). They are not benchmark data and were not edited here; the owner should decide whether to scrub them.
 - Weak points to keep in mind: (1) the routing verdict in `bench/routing-results.md` changed from FAIL to PASS because the scoring rule was changed after the first runs; the owner approved that on 2026-10-19, and both rule results are in the table, so read the PASS as "under the new rule". (2) Run 4 uses different model ids (sonnet-5-5, haiku-5-5) than runs 1-3, so it is not a like-for-like comparison. (3) Routing raw rows are not in the repo, so those tables cannot be recomputed from committed files; only the scorer and its tests are. (4) The offline replay "before" bytes already contain v1 effects (README, approximation 3). (5) Live A/B is one model, one agent version, small fixtures.
 
 ## Replace live proof
@@ -296,7 +296,7 @@ Fixture run (synthetic journals, `ci-smoke.mjs`, N = 6 queries, 2 per type):
 
 The fixture set is small. recall@5 = 1.000 on 6 queries is a smoke gate, not an estimate of real recall.
 
-Stored results from the earlier real-data runs (not re-run here; private journals are not in this clone). Source: `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md`, `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md`.
+Stored results from the earlier real-data runs (not re-run here; private journals are not in this clone). Source: `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-retrieval/eval/results.md`, `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/memory-r6/eval/results.md`.
 
 | Metric | Value | Set |
 |---|---|---|
@@ -364,7 +364,7 @@ Total cost 4.5222 USD. `resume_seq` 50/50. 0 of 50 sessions touched host memory.
 
 Reading:
 - The result is the same in every arm: the model never called `ctx_resume` or `ctx_search` from the pointer line, so no arm returned a byte. The arms do not differ on this case.
-- Arm a stays below its gates (correct 7/10 < 0.80, call rate 0/10 < 0.70). GS11 stays FAIL. This section does not decide the compaction policy; that is an open owner decision (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/BLOCKED-M7.md` item 3).
+- Arm a stays below its gates (correct 7/10 < 0.80, call rate 0/10 < 0.70). GS11 stays FAIL. This section does not decide the compaction policy; that is an open owner decision (`https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/.impl/BLOCKED-M7.md` item 3).
 - n = 10 per arm, one model, one date, one fixture set. The 15 misses come from one fixture, so they say little about other sessions.
 
 ## Replace live root cause

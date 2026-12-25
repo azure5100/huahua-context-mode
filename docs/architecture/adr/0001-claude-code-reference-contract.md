@@ -1,7 +1,7 @@
 # ADR-0001: Claude Code is the reference contract
 
 - Status: Accepted (2026-10-13)
-- Related: PRD-v2 §6 and §15.3 · README §6 · `https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spike-hooks-verified.md` · ADR-0004
+- Related: PRD-v2 §6 and §15.3 · README §6 · `https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spike-hooks-verified.md` · ADR-0004
 
 ## Context
 
@@ -15,7 +15,7 @@ v2 supports 11 agents (README §3; OMP since ADR-0026). Their hook events, paylo
      - `allow`: no output.
      - `hint`: `additionalContext`.
      - `deny`: comes only from the user's policy file.
-   - A tool error is read from the `is_error` / error field already inside the `PostToolUse` payload (`https://github.com/mksglu/context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spike-hooks-verified.md`). This is not a separate event; there is no distinct "tool failed" event in the canonical contract.
+   - A tool error is read from the `is_error` / error field already inside the `PostToolUse` payload (`https://github.com/azure5100/huahua-context-mode/blob/274600e2ffab843e89c1dfa09b0d649e650c962f/tickets/spike-hooks-verified.md`). This is not a separate event; there is no distinct "tool failed" event in the canonical contract.
    - `PreCompact`, `Stop`, `SubagentStop`, `SessionEnd` and `Notification` exist in Claude Code but are out of this canonical scope. They are used only where the per-agent gap table (README §6 "Gaps") names them for a specific agent; otherwise the adapter does not read them. This is a stated omission, not an oversight.
 2. The canonical tool contract is the server's MCP `tools/list` and `tools/call` surface. It is byte-identical for every agent (ADR-0005, rule PR9).
 3. An adapter only does two things:
