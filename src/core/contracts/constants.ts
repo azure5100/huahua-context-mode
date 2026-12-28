@@ -1195,7 +1195,7 @@ export const UPGRADE_KEEP_ASIDE_REASONS: readonly string[] = Object.freeze<strin
 
 // Pi / OpenCode in-process entries (impl/12 §3.1 A21, §4.1 A28, §4.4 step 1).
 export const PLUGIN_ID = SERVER_KEY;
-export const PLUGIN_NAME = SERVER_KEY;
+export const PLUGIN_NAME = PLUGIN_MARKETPLACE_NAME; // fork: plugin name = marketplace name (huahua-context-mode)
 export const OPENCODE_TOOL_PREFIX = SERVER_KEY + "_";
 
 // ops/plugin-root.ts, ops/host-config.ts (impl/07 §1-§2; DEVIATIONS D-M5-O1-1..3).

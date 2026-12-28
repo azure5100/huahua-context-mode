@@ -5,7 +5,7 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 
 import { ADAPTERS, getAdapter } from "../adapters/table.ts";
-import { AGENT_HOME_DIR, CLAUDE_MARKETPLACES_KEY, KNOWN_MARKETPLACES_FILE, SETTINGS_FILE, PLUGIN_MARKETPLACE_NAME, HOST_NODE_COMMAND, HOST_PLUGINS_DIR_NAME, INSTALLED_PLUGINS_FILE, MCP_ENV_FIELD, OPENCODE_BASE_CONFIG_FILE, OWN_MCP_ENTRY, SERVER_KEY, SETUP_BACKUP_DIR_NAME, TOOL_ORDER } from "../core/contracts/constants.ts";
+import { AGENT_HOME_DIR, CLAUDE_MARKETPLACES_KEY, KNOWN_MARKETPLACES_FILE, SETTINGS_FILE, PLUGIN_MARKETPLACE_NAME, PLUGIN_NAME, HOST_NODE_COMMAND, HOST_PLUGINS_DIR_NAME, INSTALLED_PLUGINS_FILE, MCP_ENV_FIELD, OPENCODE_BASE_CONFIG_FILE, OWN_MCP_ENTRY, SERVER_KEY, SETUP_BACKUP_DIR_NAME, TOOL_ORDER } from "../core/contracts/constants.ts";
 import type { AgentId, AdapterRow, HostConfigFormat } from "../core/contracts/types.ts";
 import { claudeDirOf, claudeProfileEnv, copilotDirOf, geminiDirOf, kiroDirOf, opencodeCacheDirOf, opencodeDirOf, ownMcpFileOf } from "../core/project/config-dir.ts";
 import { opencodeConfigFile, ownMcpValue } from "../core/ops/host-config.ts";
@@ -18,7 +18,7 @@ export const AGENT_FLAG = "--agent";
 export const STATE_DIR = ".context-mode";
 export const LOCK_FILE = "setup.lock";
 export const BACKUP_DIR = SETUP_BACKUP_DIR_NAME;
-const PLUGIN_ID = `${SERVER_KEY}@${SERVER_KEY}`;
+const PLUGIN_ID = `${PLUGIN_NAME}@${PLUGIN_MARKETPLACE_NAME}`;
 const SKILLS_DIR_NAME = "skills";
 
 // Routing-instruction files: setup never writes them, even if a row lists one by mistake (ADR-0019 section 3).
@@ -149,8 +149,8 @@ const EXTENSION_LIST = ["extensions", "list"];
 /** D-NI-EXT-DOCTOR-1: `qwen|gemini extensions install <source>` copies the package as an extension: the hooks are the
  *  row's package hook file, the skills are the package skills/ dir (qwen and gemini both load <extension>/skills). */
 function extensionPlugin(bin: string, id: AgentId): NativePlugin {
-  return { bin, args: EXTENSION_LIST, plugin: SERVER_KEY, hooksVia: getAdapter(id).hookChannel.path, skillsVia: SKILLS_DIR_NAME,
-    format: "extension", enable: ["extensions", "enable", SERVER_KEY] };
+  return { bin, args: EXTENSION_LIST, plugin: PLUGIN_NAME, hooksVia: getAdapter(id).hookChannel.path, skillsVia: SKILLS_DIR_NAME,
+    format: "extension", enable: ["extensions", "enable", PLUGIN_NAME] };
 }
 
 const NATIVE_PLUGIN: Partial<Record<AgentId, NativePlugin>> = {
@@ -253,12 +253,12 @@ function cliFor(ctx: SetupContext, id: AgentId): CliPlan | undefined {
         undoOf: (args) => (args[1] === "marketplace" ? claudeMarketplaceUndo(ctx) : undefined) };
     // D-INST-1: `extensions install <dir>` waits on a trust prompt even with --consent; `link` does not (ADR-0019 section 3).
     // Qwen has no consent flag, so its risk prompt gets `y` on stdin.
-    case "gemini": return { bin: "gemini", install: [["extensions", "link", ctx.pkgDir, "--consent"]], remove: [["extensions", "uninstall", SERVER_KEY]] };
-    case "qwen": return { bin: "qwen", install: [["extensions", "link", ctx.pkgDir]], remove: [["extensions", "uninstall", SERVER_KEY]], input: "y\n" };
+    case "gemini": return { bin: "gemini", install: [["extensions", "link", ctx.pkgDir, "--consent"]], remove: [["extensions", "uninstall", PLUGIN_NAME]] };
+    case "qwen": return { bin: "qwen", install: [["extensions", "link", ctx.pkgDir]], remove: [["extensions", "uninstall", PLUGIN_NAME]], input: "y\n" };
     case "copilot-cli": return { bin: "copilot", install: [["mcp", "add", SERVER_KEY, "--", ...s]], remove: [["mcp", "remove", SERVER_KEY]] };
     case "pi": return { bin: "pi", install: [["install", ctx.pkgDir]], remove: [["remove", ctx.pkgDir]] };
     // ADR-0026 decision 4: OMP installs from its own plugin store by name (T23, T24).
-    case "omp": return { bin: "omp", install: [["plugin", "install", SERVER_KEY]], remove: [["plugin", "uninstall", SERVER_KEY]] };
+    case "omp": return { bin: "omp", install: [["plugin", "install", PLUGIN_NAME]], remove: [["plugin", "uninstall", PLUGIN_NAME]] };
     default: return undefined;
   }
 }

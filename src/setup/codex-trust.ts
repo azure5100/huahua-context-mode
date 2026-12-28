@@ -9,7 +9,7 @@ import path from "node:path";
 
 import { spawn, spawnSync } from "node:child_process";
 
-import { SERVER_KEY } from "../core/contracts/constants.ts";
+import { PLUGIN_MARKETPLACE_NAME, PLUGIN_NAME, SERVER_KEY } from "../core/contracts/constants.ts";
 import { spawnForm, spawnShim, whichBin } from "./spawn-bin.ts";
 
 type Json = Record<string, unknown>;
@@ -246,7 +246,7 @@ export function pluginTrustEntries(hooks: PluginHook[], doc?: unknown): [readonl
 }
 
 /** The plugin id Codex gives our package (`codex plugin add huahua-context-mode@huahua-context-mode`). */
-export const CODEX_PLUGIN_ID = `${SERVER_KEY}@${SERVER_KEY}`;
+export const CODEX_PLUGIN_ID = `${PLUGIN_NAME}@${PLUGIN_MARKETPLACE_NAME}`;
 /** The one-line fix both doctors print when Codex lists our plugin hooks untrusted. */
 export const CODEX_UNTRUSTED_FIX = "run: context-mode setup";
 /** D-1483-CODEX-UPDATE-1: Codex hashes the whole plugin bundle (plugin_fingerprint.rs), so each plugin update lists our

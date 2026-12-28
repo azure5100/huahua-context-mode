@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
 import {
-  AGENT_ARG, D3_NO_SETUP_FIX, D3_OPENCODE_JSONC_DETAIL, NATIVE_INSTALL, V1_REASON, D3_ROOT_DETAIL, D3_ROOT_FIX, MCP_ARGS_FIELD, MCP_COMMAND_FIELD, PLUGIN_CACHE_DIR_NAME, SERVER_ENTRY_FILE, SERVER_KEY, CODEX_FEATURES_HOOKS_KEY, CONFIG_TOML_FILE, D3_DETAIL, D3_PARTS, D4_REASON_JOIN,
+  AGENT_ARG, D3_NO_SETUP_FIX, D3_OPENCODE_JSONC_DETAIL, NATIVE_INSTALL, V1_REASON, D3_ROOT_DETAIL, D3_ROOT_FIX, MCP_ARGS_FIELD, MCP_COMMAND_FIELD, PLUGIN_CACHE_DIR_NAME, PLUGIN_MARKETPLACE_NAME, PLUGIN_NAME, SERVER_ENTRY_FILE, SERVER_KEY, CODEX_FEATURES_HOOKS_KEY, CONFIG_TOML_FILE, D3_DETAIL, D3_PARTS, D4_REASON_JOIN,
   D5B_DETAIL, D5B_FIX, D5B_OPENCODE_DETAIL, D5B_OPENCODE_FIX, DOCTOR_FIX_UPGRADE, DOCTOR_LABEL, DOCTOR_PASS_DETAIL, HOOK_ARGS_FIELD, HOOK_COMMAND_FIELD, HOOK_COMMAND_SEP,
   HOOK_ENTRY_FILE, HOOK_SCRIPT_SEPS, HOOK_GROUP_HOOKS_FIELD, HOOKS_JSON_FILE, HOOK_HOST_FILE, HOOK_MATCHER_FIELD, HOST_CONFIG_DIR_NAME, HOST_NODE_COMMAND, EXE_SUFFIX,
   HOOKS_KEY, MCP_ANY_MATCH, POST_TOOL_USE, KIRO_ACTION_FIELD, KIRO_TOOL_MATCHERS, KIRO_TRIGGER_FIELD, MATCHER_ALT, MATCHER_ANY, MATCHER_CLOSE, MATCHER_OPEN,
@@ -144,7 +144,7 @@ function mcpFile(row: AdapterRow, home: string, env: NodeJS.ProcessEnv): string 
 // D-C166-NATIVE-CWD-1: `codex plugin add huahua-context-mode@huahua-context-mode` writes no mcp_servers entry and no hooks.json. Codex
 // keeps the plugin's own .codex-plugin/{mcp,hooks}.json in <CODEX_HOME>/plugins/cache/<marketplace>/context-mode/<version>
 // and the switch in config.toml [plugins."huahua-context-mode@huahua-context-mode"]. D3 reads those when the switch is on.
-const CODEX_PLUGIN_KEY = `${SERVER_KEY}@${SERVER_KEY}`;
+const CODEX_PLUGIN_KEY = `${PLUGIN_NAME}@${PLUGIN_MARKETPLACE_NAME}`;
 const CODEX_PLUGIN_SUBDIR = ".codex-plugin";
 const CODEX_PLUGIN_MCP_FILE = "mcp.json";
 const CODEX_PLUGIN_HOOKS_FILE = "hooks.json";
@@ -165,7 +165,7 @@ function codexNativeDir(env: NodeJS.ProcessEnv, home: string): string | null {
   if (!existsSync(cache)) return null;
   const found: string[] = [];
   for (const market of readdirSync(cache)) {
-    const plugin = join(cache, market, SERVER_KEY);
+    const plugin = join(cache, market, PLUGIN_NAME);
     if (!existsSync(plugin)) continue;
     for (const version of readdirSync(plugin).sort()) {
       const dir = join(plugin, version, CODEX_PLUGIN_SUBDIR);

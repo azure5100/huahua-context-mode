@@ -16,7 +16,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { claudeDirOf, codexDirOf, codexPluginHomeOf, copilotDirOf, dataRootOf, geminiDirOf, kiroDirOf, opencodeCacheDirOf, opencodeDirOf, piAgentDirOf } from "../core/project/config-dir.ts";
-import { AGENT_HOME_DIR, HOST_PLUGINS_DIR_NAME, INSTALLED_PLUGINS_FILE, D2_NODE_DETAIL, D2_NODE_FIX, D2_SQLITE_DETAIL, D2_SQLITE_FIX, DB_FILE_NAME, MCP_ENV_FIELD, MCP_ENV_VARS_FIELD, MCP_TOOLS_FIELD, SETUP_MANIFEST_FILE, NATIVE_INSTALL, OPENCODE_CONFIG_FILES, OPENCODE_PLUGIN_KEY, OPENCODE_PLUGINS_KEY, OPENCODE_PLUGIN_PATH, PI_NPM_UPDATE_ARGS, PROJECTS_DIR_NAME, SERVER_KEY, HOST_SEP_TOKEN, TOOL_ORDER, UPGRADE_KEEP_ASIDE_REASONS, UPGRADE_REPORT_ONLY_REASONS, V1_REASON } from "../core/contracts/constants.ts";
+import { AGENT_HOME_DIR, HOST_PLUGINS_DIR_NAME, PLUGIN_NAME, INSTALLED_PLUGINS_FILE, D2_NODE_DETAIL, D2_NODE_FIX, D2_SQLITE_DETAIL, D2_SQLITE_FIX, DB_FILE_NAME, MCP_ENV_FIELD, MCP_ENV_VARS_FIELD, MCP_TOOLS_FIELD, SETUP_MANIFEST_FILE, NATIVE_INSTALL, OPENCODE_CONFIG_FILES, OPENCODE_PLUGIN_KEY, OPENCODE_PLUGINS_KEY, OPENCODE_PLUGIN_PATH, PI_NPM_UPDATE_ARGS, PROJECTS_DIR_NAME, SERVER_KEY, HOST_SEP_TOKEN, TOOL_ORDER, UPGRADE_KEEP_ASIDE_REASONS, UPGRADE_REPORT_ONLY_REASONS, V1_REASON } from "../core/contracts/constants.ts";
 import { CtxError, formatError } from "../core/contracts/errors.ts";
 import { nodeTooOld } from "../core/hooks/fallback.ts";
 import { ADAPTERS, getAdapter } from "../adapters/table.ts";
@@ -770,7 +770,7 @@ function installExitLine(bin: string, file: string | undefined, args: string[], 
 
 /** D-1467-QWEN-LINK-GONE-1: the qwen link to a source dir with no qwen-extension.json, as a reason and the steps that clear it. */
 function qwenGone(row: CheckRow, ctx: SetupContext): { reason: string; fix: string } | undefined {
-  const g = row.id === "qwen" ? qwenLinkGone(ctx.env, ctx.home, SERVER_KEY, ctx.pkgDir) : undefined;
+  const g = row.id === "qwen" ? qwenLinkGone(ctx.env, ctx.home, PLUGIN_NAME, ctx.pkgDir) : undefined;
   return g && { reason: `qwen keeps a link to ${g.source} (${g.file}); qwen needs ${path.join(g.source, "qwen-extension.json")} there to remove it`, fix: g.fix };
 }
 
@@ -801,7 +801,7 @@ function extensionListAnswered(out: string): boolean {
 interface ExtensionRecord { dir: string; file: string; manifest?: string }
 function extensionRecord(id: string, env: SetupContext["env"], home: string): ExtensionRecord | undefined {
   const at = (root: string, meta: string, manifest?: string): ExtensionRecord => {
-    const dir = path.join(root, "extensions", SERVER_KEY);
+    const dir = path.join(root, "extensions", PLUGIN_NAME);
     return { dir, file: path.join(dir, meta), manifest };
   };
   if (id === "gemini") return at(geminiDirOf(env, home), ".gemini-extension-install.json");
@@ -882,7 +882,7 @@ function listState(row: CheckRow, ctx: SetupContext): ListState {
   // #1428 D-1428-GEMINI-LINK-LIST-1 (as D-1386-OC-LIST-EXIT-1): no list says nothing about our entry. The list check is a
   // WARN that quotes gemini's own lines; hook-registered reads the link on disk. A list without our entry stays red.
   // An exit-0 answer that names context-mode stays a list hit, as before #1428.
-  if (row.id === "gemini" && (r.status !== 0 || (!extensionListAnswered(out) && !out.includes(SERVER_KEY)))) {
+  if (row.id === "gemini" && (r.status !== 0 || (!extensionListAnswered(out) && !out.includes(PLUGIN_NAME)))) {
     const host = `${r.stderr}${r.stdout}`.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 3).join(" ").slice(0, 300);
     return { check: { name: "list", ok: true, warn: true, detail: `${what} gave no extension list (exit ${r.status}): ${host || "no output"}; context-mode checked the linked extension on disk` }, status: undefined, noList: true };
   }
