@@ -8,7 +8,7 @@ import { z } from "zod/v4";
 import { getAdapter } from "../../adapters/table.ts";
 import {
   D5_LAST_HOOK_ERROR, D5_PAST_HOOK_ERROR, DOCTOR_CHECK_ORDER, DOCTOR_DOCS_LABEL, DOCTOR_DOCS_LINK, DOCTOR_LABEL, OWNER_PID_EXT, OWNERS_DIR_NAME,
-  NATIVE_INSTALL, OMP_LIST_COMMAND, PI_LIST_COMMAND, PROJECTS_DIR_NAME, REPORT_ENV_ENUMS, BUNDLE_SHA, D1_REGISTRY_URL, DOCTOR_GIT_TIMEOUT_MS, REPORT_CAP, REPORT_SOURCE_LABEL,
+  NATIVE_INSTALL, OMP_INSTALL_COMMAND, OMP_LIST_COMMAND, PI_LIST_COMMAND, PROJECTS_DIR_NAME, REPORT_ENV_ENUMS, BUNDLE_SHA, D1_REGISTRY_URL, DOCTOR_GIT_TIMEOUT_MS, REPORT_CAP, REPORT_SOURCE_LABEL,
 } from "../contracts/constants.ts";
 import { CtxError } from "../contracts/errors.ts";
 import type {
@@ -260,7 +260,7 @@ export async function doctorReply(ctx: ToolContext, host: DoctorHost): Promise<T
 function ompCommand(rows: DoctorRow[], failed: boolean): string {
   if (!failed) return OMP_LIST_COMMAND;
   const d3 = rows.find((r) => r.id === "D3" && r.status === "FAIL");
-  return d3?.fixCommand ?? NATIVE_INSTALL.omp[0];
+  return d3?.fixCommand ?? OMP_INSTALL_COMMAND;
 }
 
 async function handler(_input: CtxDoctorInput, ctx: ToolContext): Promise<ToolReply> {

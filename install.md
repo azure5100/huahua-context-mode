@@ -75,44 +75,39 @@ qwen extensions uninstall huahua-context-mode
 ### Pi ([page](docs/install/pi.md))
 
 ```sh
-pi install npm:context-mode
+pi install git:github.com/azure5100/huahua-context-mode
 ```
 
 Remove:
 
 ```sh
-pi remove npm:context-mode
+pi remove git:github.com/azure5100/huahua-context-mode
 ```
 
 ### OMP ([page](docs/install/omp.md))
 
 ```sh
-omp plugin install context-mode
+omp plugin marketplace add azure5100/huahua-context-mode
+omp plugin install huahua-context-mode@huahua-context-mode
 ```
 
 Remove:
 
 ```sh
-omp plugin uninstall context-mode
+omp plugin uninstall huahua-context-mode@huahua-context-mode
 ```
 
 ### OpenCode ([page](docs/install/opencode.md))
 
 ```sh
-opencode plugin add context-mode
-```
-
-On OpenCode 1.19 (`opencode-ai`):
-
-```sh
-opencode plugin context-mode --global    # OpenCode 1.19
+git clone https://github.com/azure5100/huahua-context-mode.git
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode
 ```
 
 Remove:
 
 ```sh
-opencode plugin remove context-mode              # OpenCode 2
-context-mode setup --remove --agents opencode    # OpenCode 1.19, then drop it from "plugin"
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --remove --agents opencode
 ```
 
 ### ZCode ([page](docs/install/zcode.md))

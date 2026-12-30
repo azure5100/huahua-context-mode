@@ -5,7 +5,7 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 
 import { ADAPTERS, getAdapter } from "../adapters/table.ts";
-import { AGENT_HOME_DIR, CLAUDE_MARKETPLACES_KEY, KNOWN_MARKETPLACES_FILE, SETTINGS_FILE, PLUGIN_MARKETPLACE_NAME, PLUGIN_NAME, HOST_NODE_COMMAND, HOST_PLUGINS_DIR_NAME, INSTALLED_PLUGINS_FILE, MCP_ENV_FIELD, OPENCODE_BASE_CONFIG_FILE, OWN_MCP_ENTRY, SERVER_KEY, SETUP_BACKUP_DIR_NAME, TOOL_ORDER } from "../core/contracts/constants.ts";
+import { AGENT_HOME_DIR, CLAUDE_MARKETPLACES_KEY, KNOWN_MARKETPLACES_FILE, SETTINGS_FILE, PLUGIN_MARKETPLACE_NAME, PLUGIN_NAME, HOST_NODE_COMMAND, HOST_PLUGINS_DIR_NAME, INSTALLED_PLUGINS_FILE, MCP_ENV_FIELD, OMP_MARKET_REPO, OPENCODE_BASE_CONFIG_FILE, OWN_MCP_ENTRY, SERVER_KEY, SETUP_BACKUP_DIR_NAME, TOOL_ORDER } from "../core/contracts/constants.ts";
 import type { AgentId, AdapterRow, HostConfigFormat } from "../core/contracts/types.ts";
 import { claudeDirOf, claudeProfileEnv, copilotDirOf, geminiDirOf, kiroDirOf, opencodeCacheDirOf, opencodeDirOf, ownMcpFileOf } from "../core/project/config-dir.ts";
 import { opencodeConfigFile, ownMcpValue } from "../core/ops/host-config.ts";
@@ -257,8 +257,11 @@ function cliFor(ctx: SetupContext, id: AgentId): CliPlan | undefined {
     case "qwen": return { bin: "qwen", install: [["extensions", "link", ctx.pkgDir]], remove: [["extensions", "uninstall", PLUGIN_NAME]], input: "y\n" };
     case "copilot-cli": return { bin: "copilot", install: [["mcp", "add", SERVER_KEY, "--", ...s]], remove: [["mcp", "remove", SERVER_KEY]] };
     case "pi": return { bin: "pi", install: [["install", ctx.pkgDir]], remove: [["remove", ctx.pkgDir]] };
-    // ADR-0026 decision 4: OMP installs from its own plugin store by name (T23, T24).
-    case "omp": return { bin: "omp", install: [["plugin", "install", PLUGIN_NAME]], remove: [["plugin", "uninstall", PLUGIN_NAME]] };
+    // ADR-0026 decision 4: OMP installs from its own plugin store.
+    // fork: no npm — the plugin store resolves PLUGIN_NAME from registry.npmjs.org, and huahua-context-mode is not there,
+    // so setup adds this repo's marketplace (root .claude-plugin/marketplace.json → ./plugins/claude-code) and installs
+    // the plugin by its marketplace id, the GitHub route docs/install/omp.md names.
+    case "omp": return { bin: "omp", install: [["plugin", "marketplace", "add", OMP_MARKET_REPO], ["plugin", "install", PLUGIN_ID]], remove: [["plugin", "uninstall", PLUGIN_ID]] };
     default: return undefined;
   }
 }

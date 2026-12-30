@@ -865,7 +865,7 @@ describe("ADR-0020 plugins", () => {
       assert.ok(d7 && d7.includes("| PASS |"), d7);
       // #1312 point 4: a Pi user has no global context-mode CLI; the closing line names Pi's own commands.
       assert.ok(!r.content[0].text.includes("context-mode setup --agents pi"), r.content[0].text);
-      assert.match(r.content[0].text, /^Run in a terminal: pi (install npm:context-mode|list)$/m);
+      assert.match(r.content[0].text, /^Run in a terminal: pi (install git:github\.com\/azure5100\/huahua-context-mode|list)$/m);
     });
 
     // D-R38-PI-EDIT-1 (host audit pi-6): Pi's edit and write calls are journaled as edits, so ctx_resume names the files.

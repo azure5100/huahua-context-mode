@@ -1074,7 +1074,10 @@ export const OMP_ENABLE_COMMAND = "omp plugin enable context-mode";
 // #1574 D-1574-OMP-MARKET-1: the Marketplace route (`omp plugin marketplace add azure5100/huahua-context-mode`): catalog
 // context-mode, plugin context-mode. OMP's install verb takes plugin@catalog for a Marketplace plugin.
 export const OMP_MARKET_ID = "huahua-context-mode@huahua-context-mode";
+export const OMP_MARKET_REPO = "azure5100/huahua-context-mode"; // fork: the Marketplace source setup adds (no npm)
 export const OMP_MARKET_INSTALL = "omp plugin install " + OMP_MARKET_ID;
+// fork: the whole OMP install in one fix line (add this repo's marketplace, then install its plugin id)
+export const OMP_INSTALL_COMMAND = `omp plugin marketplace add ${OMP_MARKET_REPO} && ${OMP_MARKET_INSTALL}`;
 export const OMP_MIN_VERSION = "14.7.0"; // first OMP with systemPrompt: string[] (ADR-0026 decision 15)
 export const OMP_FLOOR_INFO = (v: string): string => `OMP ${v} is older than the tested floor ${OMP_MIN_VERSION}. Update it with: omp update`;
 export const OMP_CONTENT_INFO = "OMP keeps tool output in content; context-mode writes its notes there.";
@@ -1320,9 +1323,11 @@ export const NATIVE_INSTALL: Readonly<Record<string, readonly string[]>> = Objec
   codex: ["codex plugin marketplace add azure5100/huahua-context-mode", "codex plugin add huahua-context-mode@huahua-context-mode"],
   gemini: ["gemini extensions install https://github.com/azure5100/huahua-context-mode"],
   qwen: ["qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode"],
-  opencode: ["opencode plugin add context-mode"],
-  pi: ["pi install npm:context-mode"],
-  omp: ["omp plugin install context-mode"], // ADR-0026 decision 4: OMP native install
+  // fork: no npm. OpenCode loads the built package directory, Pi installs the repo (root package.json "pi" → plugins/claude-code),
+  // OMP installs from this repo's marketplace. The npm names stay below as the fallback route.
+  opencode: ["git clone https://github.com/azure5100/huahua-context-mode.git", "node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode"],
+  pi: ["pi install git:github.com/azure5100/huahua-context-mode"],
+  omp: ["omp plugin marketplace add azure5100/huahua-context-mode", "omp plugin install huahua-context-mode@huahua-context-mode"], // ADR-0026 decision 4: OMP native install
   "copilot-cli": ["npm i -g context-mode", "context-mode setup --agents copilot-cli"],
   vscode: ["npm i -g context-mode", "context-mode setup --agents vscode"],
   kiro: ["npm i -g context-mode", "context-mode setup --agents kiro"],

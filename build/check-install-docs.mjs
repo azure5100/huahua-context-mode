@@ -161,7 +161,7 @@ export function checkSimplePages(pages) {
 /** Hosts whose own native command installs context-mode (ADR-0023). Other hosts open with the npm fallback. */
 export const NATIVE_HOSTS = Object.freeze(["claude-code", "codex", "gemini", "qwen", "zcode", "pi", "opencode", "omp"]); // omp: ADR-0026 M8 (D-OMP-DOCS-1)
 export const CHECK_LINE = "Check: `context-mode doctor`";
-const UPDATE_WORDS = ["update", "upgrade", "--force"];
+const UPDATE_WORDS = ["update", "upgrade", "--force", "pull"]; // fork: a clone route updates with git pull + setup
 
 /** The lines of every fence in `text`, one array per fence (trimmed, empty lines dropped). */
 export function fencedBlocks(text) {
@@ -236,6 +236,11 @@ export const OPENCODE2_INSTALL = "opencode plugin add context-mode";
 export const OPENCODE2_UPDATE = "opencode plugin update";
 export const OPENCODE2_REMOVE = "opencode plugin remove context-mode";
 const OPENCODE1_FORM = "opencode plugin context-mode --global";
+// fork: the primary OpenCode route is the built package from a clone (no npm); the npm command stays as the fallback.
+export const OPENCODE_FORK_CLONE = "git clone https://github.com/azure5100/huahua-context-mode.git";
+export const OPENCODE_FORK_SETUP = "node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode";
+/** The first OpenCode install block: the fork's clone + setup block, or the npm fallback command. */
+const opencodePrimary = (block) => (block?.[0] === OPENCODE_FORK_CLONE && block.includes(OPENCODE_FORK_SETUP)) || block?.[0] === OPENCODE2_INSTALL;
 
 const OPENCODE_BLOCK = '<details id="install-opencode">';
 
@@ -251,7 +256,7 @@ export function checkOpencodeCommands(pages) {
     text.split("\n").forEach((line, i) => {
       if (line.includes(OPENCODE1_FORM) && !line.includes("1.19")) bad.push(`${name}:${i + 1} has the OpenCode 1.19 command as the OpenCode 2 line; OpenCode 2 is ${OPENCODE2_INSTALL}`);
     });
-    if (path.basename(name) === "opencode.md" && fencedBlocks(installSection(text))[0]?.[0] !== OPENCODE2_INSTALL) bad.push(`${name} first install line must be ${OPENCODE2_INSTALL}`);
+    if (path.basename(name) === "opencode.md" && !opencodePrimary(fencedBlocks(installSection(text))[0])) bad.push(`${name} first install line must be ${OPENCODE2_INSTALL} or the fork's clone + cli.mjs setup route`);
   }
   return bad;
 }
@@ -267,7 +272,7 @@ export function checkNativePages(pages) {
     const blocks = fencedBlocks(install);
     const first = blocks[0]?.[0] ?? "";
     const second = blocks[1]?.[0] ?? "";
-    if (id === "opencode" && first !== OPENCODE2_INSTALL) bad.push(`${name} first block must be the OpenCode 2 command: ${OPENCODE2_INSTALL}`);
+    if (id === "opencode" && !opencodePrimary(blocks[0])) bad.push(`${name} first block must be the OpenCode 2 command: ${OPENCODE2_INSTALL}`);
     if (NATIVE_HOSTS.includes(id)) {
       if (first.startsWith("npm i -g context-mode")) bad.push(`${name} first block is the npm route; a native host opens with its own command`);
       if (!UPDATE_WORDS.some((w) => second.includes(w))) bad.push(`${name} needs an update block (the native update command) right after the install block`);

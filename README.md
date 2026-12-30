@@ -99,14 +99,23 @@ omp plugin install huahua-context-mode@huahua-context-mode
 
 ### OpenCode / Copilot CLI / Kiro / VS Code
 
-这几个 agent 没有自己的 GitHub 安装命令，走上游的 npm 通道：
+这几个 agent 没有自己的 GitHub 安装命令：clone 仓库，让自带的 cli 从本地目录装（**不用 npm**）：
 
 ```sh
-npm i -g context-mode                       # npm 上的包名是上游的 context-mode（同一份代码）
-context-mode setup --agents copilot-cli     # 或 kiro / vscode / opencode
+git clone https://github.com/azure5100/huahua-context-mode.git
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode
 ```
 
-> 注：`npm i -g context-mode` 装的是上游发布的包；huahua 版目前走 GitHub（上面那些命令）。
+> `--agents` 换成 `copilot-cli` / `kiro` / `vscode` 即可；不带 `--agents` 即所有检测到的 agent。
+
+**备选（npm 两命令路径）**：npm 上的包名是上游的 `context-mode`（同一份代码），不想 clone 时用：
+
+```sh
+npm i -g context-mode
+context-mode setup
+```
+
+> 注：`npm i -g context-mode` 装的是上游发布的包；huahua 版走 GitHub（上面那些命令）。
 > 各 agent 的详细安装 / 卸载步骤见 [docs/install/README.md](docs/install/README.md)。
 
 安装完 **重启 agent**；检查：`context-mode doctor`，或在 agent 里运行 `/ctx-doctor`。

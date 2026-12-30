@@ -2,18 +2,34 @@
 
 ## Install
 
+Clone the repo and let setup wire OpenCode to the built package directory (no npm registry):
+
+```sh
+git clone https://github.com/azure5100/huahua-context-mode.git
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode
+```
+
+Update (pull, then run setup again):
+
+```sh
+git -C huahua-context-mode pull
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode
+```
+
+Fallback (npm, the same code under the upstream package name):
+
 ```sh
 opencode plugin add context-mode
 ```
 
-Update:
+Update the npm fallback:
 
 ```sh
 opencode plugin update                           # OpenCode 2
 opencode plugin context-mode --global --force    # OpenCode 1.19
 ```
 
-Install on OpenCode 1.19 (`opencode-ai`):
+On OpenCode 1.19 (`opencode-ai`):
 
 ```sh
 opencode plugin context-mode --global    # OpenCode 1.19
@@ -61,9 +77,10 @@ opencode mcp list --standalone    # OpenCode 2
 ## Remove
 
 ```sh
-opencode plugin remove context-mode              # OpenCode 2
-context-mode setup --remove --agents opencode    # OpenCode 1.19, then drop it from "plugin"
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --remove --agents opencode
 ```
+
+With the npm fallback, OpenCode 2 removes its own entry with `opencode plugin remove context-mode`, and 1.19 runs `context-mode setup --remove --agents opencode` then drops the entry from `plugin`.
 
 OpenCode 1.19 has no `plugin remove`. On 1.19, the setup line puts back the files setup changed; the `context-mode` entry that `opencode plugin context-mode --global` wrote to the `plugin` list of `opencode.jsonc` stays, so take it out of that list after the setup line.
 

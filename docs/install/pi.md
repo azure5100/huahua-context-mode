@@ -3,13 +3,21 @@
 ## Install
 
 ```sh
-pi install npm:context-mode
+pi install git:github.com/azure5100/huahua-context-mode
 ```
+
+Pi clones the repo and reads the `pi` manifest in its root `package.json` (`./plugins/claude-code/pi/index.js` and its skills), so no npm registry is needed.
 
 Update:
 
 ```sh
 pi update --extensions
+```
+
+Fallback (npm, the same code under the upstream package name):
+
+```sh
+pi install npm:context-mode
 ```
 
 Check: `context-mode doctor`
@@ -64,7 +72,7 @@ The package must be listed, and its `packages[]` entry in `settings.json` must n
 ## Remove
 
 ```sh
-pi remove npm:context-mode
+pi remove git:github.com/azure5100/huahua-context-mode
 ```
 
 `pi remove` uninstalls the package and drops it from `settings.json`. If you also ran setup, undo it first:

@@ -1,5 +1,6 @@
 Manual setup for omp. Run:
 
-omp plugin install context-mode
+omp plugin marketplace add azure5100/huahua-context-mode
+omp plugin install huahua-context-mode@huahua-context-mode
 
 Then restart the agent and check it: context-mode doctor --agents omp

@@ -338,7 +338,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
     assert.equal(d3.status, "FAIL");
     assert.ok(d3.detail.startsWith("wrong: MCP entry"), d3.detail);
     assert.ok(d3.detail.includes(path.join(custom, "settings.json")), d3.detail);
-    assert.equal(d3.fixCommand, "pi install npm:context-mode"); // D-R38-PI-D3-1: Pi's own install command
+    assert.equal(d3.fixCommand, "pi install git:github.com/azure5100/huahua-context-mode"); // D-R38-PI-D3-1: Pi's own install command
   });
 
   test("[D-N6-CODEX-DIRECT-1] doctor-config/D3 names the MCP entry when the codex entry lacks omit_tools_from deferred", (t) => {
@@ -832,8 +832,8 @@ describe("ADR-0010 doctor D3 fix: setup fixes a wrong or missing MCP entry (D-D3
       const d3 = checkHostConfig(row, env, home);
       assert.equal(d3.status, "FAIL", row.id);
       // D-R38-PI-D3-1: Pi's fix is its own install command (owner rule: each agent's native install).
-      if (row.id === "pi") assert.equal(d3.fixCommand, "pi install npm:context-mode", d3.detail);
-      else if (row.id === "omp") assert.equal(d3.fixCommand, "omp plugin install context-mode", d3.detail); // ADR-0026 T28
+      if (row.id === "pi") assert.equal(d3.fixCommand, "pi install git:github.com/azure5100/huahua-context-mode", d3.detail);
+      else if (row.id === "omp") assert.equal(d3.fixCommand, "omp plugin marketplace add azure5100/huahua-context-mode && omp plugin install huahua-context-mode@huahua-context-mode", d3.detail); // ADR-0026 T28
       else if (d3.detail.includes("MCP entry")) assert.equal(d3.fixCommand, `context-mode setup --agents ${row.id}`, row.id + ": " + d3.detail);
       else assert.ok(d3.fixCommand === "run ctx_upgrade" || d3.fixCommand.startsWith("context-mode setup"), row.id + ": " + d3.fixCommand);
     });
@@ -2992,7 +2992,7 @@ describe("ADR-0010 ctx_upgrade tool", { concurrency: CONC }, () => {
     assert.ok(v1.includes("Install route: opencode plugin context-mode --global\n"), v1);
     assert.ok(!v1.includes("opencode plugin add"), "the 1.19 report names the 2.x install line:\n" + v1);
     const v2 = await body(2);
-    assert.ok(v2.includes("\nopencode plugin add context-mode\n") && v2.includes("Install route: opencode plugin add context-mode\n"), v2);
+    assert.ok(v2.includes("\ngit clone https://github.com/azure5100/huahua-context-mode.git\n") && v2.includes("\nnode huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode\n") && v2.includes("Install route: git clone https://github.com/azure5100/huahua-context-mode.git && node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode\n"), v2);
     const brief = readFileSync(path.join(import.meta.dirname, "..", ".github", "AGENT_ISSUE.md"), "utf8");
     assert.ok(brief.includes("- OpenCode: `opencode plugin add context-mode` (OpenCode 1.19: `opencode plugin context-mode --global`)"), "AGENT_ISSUE.md section 2 names both OpenCode install lines");
   });
@@ -3533,19 +3533,19 @@ describe("ADR-0026 OMP doctor: agent omp, OMP plugin store, OMP verbs, host-limi
     assert.equal(r.text.includes(path.join(home, ".pi")), false, r.text);
     assert.equal(r.text.includes("~/.pi"), false, r.text);
     assert.equal(r.text.includes("context-mode doctor --agents omp") || r.text.includes("context-mode setup --agents omp"), false, r.text);
-    assert.ok(["omp plugin list", "omp plugin install context-mode"].map((c) => C.REPORT_COMMAND_PREFIX + c).includes(runLine(r.text)), runLine(r.text));
+    assert.ok(["omp plugin list", "omp plugin marketplace add azure5100/huahua-context-mode && omp plugin install huahua-context-mode@huahua-context-mode"].map((c) => C.REPORT_COMMAND_PREFIX + c).includes(runLine(r.text)), runLine(r.text));
   });
 
   test("[ADR-0026 T28] no lock entry, or no package.json dependency: D3 FAIL, fix omp plugin install context-mode", (t) => {
     const empty = tmp(t);
     const a = checkHostConfig(OMP, envOf(empty), empty);
     assert.equal(a.status, "FAIL");
-    assert.equal(a.fixCommand, "omp plugin install context-mode");
+    assert.equal(a.fixCommand, "omp plugin marketplace add azure5100/huahua-context-mode && omp plugin install huahua-context-mode@huahua-context-mode");
     const noDep = tmp(t);
     install(noDep, { dep: false });
     const b = checkHostConfig(OMP, envOf(noDep), noDep);
     assert.equal(b.status, "FAIL", JSON.stringify(b));
-    assert.equal(b.fixCommand, "omp plugin install context-mode");
+    assert.equal(b.fixCommand, "omp plugin marketplace add azure5100/huahua-context-mode && omp plugin install huahua-context-mode@huahua-context-mode");
     assert.ok(b.detail.includes(pkgFile(noDep)), b.detail);
   });
 
@@ -3597,7 +3597,7 @@ describe("ADR-0026 OMP doctor: agent omp, OMP plugin store, OMP verbs, host-limi
     marketInstall(noRecord, { record: false });
     const d = checkHostConfig(OMP, envOf(noRecord), noRecord);
     assert.equal(d.status, "FAIL", JSON.stringify(d));
-    assert.equal(d.fixCommand, "omp plugin install context-mode");
+    assert.equal(d.fixCommand, "omp plugin marketplace add azure5100/huahua-context-mode && omp plugin install huahua-context-mode@huahua-context-mode");
   });
 
   // #1415 (D-OMP-STORE-PATH-1): OMP keeps its plugin store at (xdgData ?? configRoot)/plugins, configRoot = HOME/(PI_CONFIG_DIR
@@ -3639,7 +3639,7 @@ describe("ADR-0026 OMP doctor: agent omp, OMP plugin store, OMP verbs, host-limi
     mkdirSync(path.join(xdg, "omp", "plugins"), { recursive: true });
     const d3 = checkHostConfig(OMP, envOf(home, { XDG_DATA_HOME: xdg, PI_CONFIG_DIR: ".config/pi" }), home);
     assert.equal(d3.status, "FAIL", JSON.stringify(d3));
-    assert.equal(d3.fixCommand, "omp plugin install context-mode");
+    assert.equal(d3.fixCommand, "omp plugin marketplace add azure5100/huahua-context-mode && omp plugin install huahua-context-mode@huahua-context-mode");
     assert.ok(d3.detail.includes(path.join(xdg, "omp", "plugins", "omp-plugins.lock.json")), d3.detail);
     assert.equal(d3.detail.includes(path.join(home, ".omp")), false, d3.detail);
   });
@@ -3722,7 +3722,7 @@ describe("ADR-0026 OMP doctor: agent omp, OMP plugin store, OMP verbs, host-limi
       const r = await reply(home, "pi", env, client);
       assert.equal(r.text.includes("agent omp"), false, r.text);
       assert.equal(r.text.includes("OMP") || r.text.includes("omp plugin") || r.text.includes(".omp"), false, r.text);
-      assert.ok(["pi list", "pi install npm:context-mode"].map((c) => C.REPORT_COMMAND_PREFIX + c).includes(runLine(r.text)), runLine(r.text));
+      assert.ok(["pi list", "pi install git:github.com/azure5100/huahua-context-mode"].map((c) => C.REPORT_COMMAND_PREFIX + c).includes(runLine(r.text)), runLine(r.text));
       assert.equal(d1UpdateCommand("pi", envOf(home, env), undefined), "pi update --extensions");
     }
   });
@@ -3731,7 +3731,7 @@ describe("ADR-0026 OMP doctor: agent omp, OMP plugin store, OMP verbs, host-limi
     const home = tmp(t);
     const r = await reply(home, "pi");
     const d3 = checkHostConfig(getAdapter("pi"), envOf(home), home);
-    assert.equal(d3.fixCommand, "pi install npm:context-mode");
+    assert.equal(d3.fixCommand, "pi install git:github.com/azure5100/huahua-context-mode");
     assert.ok(d3.detail.includes(path.join(home, ".pi", "agent", "settings.json")), d3.detail);
     assert.equal(r.text.includes("OMP") || r.text.includes("omp "), false, r.text);
   });

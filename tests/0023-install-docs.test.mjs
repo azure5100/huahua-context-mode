@@ -112,12 +112,14 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
     gemini: [["gemini extensions install https://github.com/azure5100/huahua-context-mode"], ["gemini extensions update huahua-context-mode"]],
     qwen: [["qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode"], ["qwen extensions update huahua-context-mode"]],
     zcode: [["zcode plugins marketplace add azure5100/huahua-context-mode", "zcode plugins install huahua-context-mode@huahua-context-mode"], ["zcode plugins update huahua-context-mode@huahua-context-mode"]],
-    pi: [["pi install npm:context-mode"], ["pi update --extensions"]],
+    pi: [["pi install git:github.com/azure5100/huahua-context-mode"], ["pi update --extensions"]],
     // D-OC2-NATIVE-CMD-1: OpenCode 2 first (@opencode/cli 2.2.5: `plugin add`, `plugin update`); the 1.19 form is a plain line after the block.
     // #1482: one update line per OpenCode version, each named in a trailing comment (opencode-ai 1.19.6 has no `plugin update`).
-    opencode: [["opencode plugin add context-mode"], ["opencode plugin update                           # OpenCode 2", "opencode plugin context-mode --global --force    # OpenCode 1.19"]],
+    // fork: the primary route is the built package from a clone (no npm); the npm command stays as the fallback.
+    opencode: [["git clone https://github.com/azure5100/huahua-context-mode.git", "node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode"], ["git -C huahua-context-mode pull", "node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode"]],
     // ADR-0026 M8 (D-OMP-DOCS-1): OMP's own verbs [run omp-r65-platform.md §7].
-    omp: [["omp plugin install context-mode"], ["omp plugin upgrade context-mode"]],
+    // fork: the Marketplace route from this repo first (no npm); `omp plugin install context-mode` stays as the fallback.
+    omp: [["omp plugin marketplace add azure5100/huahua-context-mode", "omp plugin install huahua-context-mode@huahua-context-mode"], ["omp plugin upgrade huahua-context-mode@huahua-context-mode"]],
   };
   const FALLBACK = ["copilot-cli", "vscode", "kiro"];
 
@@ -139,14 +141,14 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
 
   // D-OC2-NATIVE-CMD-1 (owner side, real @opencode/cli 2.2.5 in a temp HOME): `opencode plugin context-mode --global` is
   // 'Unknown subcommand "context-mode" for "opencode plugin"' plus 'Unrecognized flag: --global' on 2.x; it is the 1.19 form.
-  test("install-native: opencode.md opens with the OpenCode 2 command and names the 1.19 form on its own line", () => {
+  test("install-native: opencode.md opens with the clone + setup route and names the 1.19 form on its own line", () => {
     const page = read("docs", "install", "opencode.md");
     assert.equal(OPENCODE2_INSTALL, "opencode plugin add context-mode");
     const install = installSection(page);
     assert.ok(install.split("\n").some((l) => l.includes("1.19") && l.includes("opencode plugin context-mode --global")), "1.19 line");
     assert.ok(install.split("\n").some((l) => l.includes("1.19") && l.includes("opencode plugin context-mode --global --force")), "1.19 update line");
     const remove = page.slice(page.indexOf("\n## Remove\n"));
-    assert.equal(fencedBlocks(remove)[0][0], "opencode plugin remove context-mode              # OpenCode 2", "native remove first (#1482: named OpenCode 2)");
+    assert.equal(fencedBlocks(remove)[0][0], "node huahua-context-mode/plugins/claude-code/cli.mjs setup --remove --agents opencode", "native remove first");
   });
 
   // #1482 (@AlienAscension): on opencode-ai 1.19.6 the README line `opencode plugin add context-mode` prints help and
@@ -215,13 +217,14 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
     assert.ok(NATIVE_HOSTS.includes("omp"), "NATIVE_HOSTS has omp");
     assert.ok(existsSync(path.join(REPO, "docs", "install", "omp.md")), "docs/install/omp.md exists");
     const page = read("docs", "install", "omp.md");
-    for (const c of ["curl -fsSL https://omp.sh/install | sh", "irm https://omp.sh/install.ps1 | iex", "omp plugin install context-mode",
-      "omp plugin upgrade context-mode", "omp update", "omp plugin uninstall context-mode"]) assert.ok(fencedBlocks(page).flat().includes(c), `omp.md fence: ${c}`);
-    assert.equal(fencedBlocks(page.slice(page.indexOf("\n## Remove\n")))[0][0], "omp plugin uninstall context-mode", "native remove first");
+    for (const c of ["curl -fsSL https://omp.sh/install | sh", "irm https://omp.sh/install.ps1 | iex", "omp plugin marketplace add azure5100/huahua-context-mode", "omp plugin install huahua-context-mode@huahua-context-mode",
+      "omp plugin install context-mode",
+      "omp plugin upgrade huahua-context-mode@huahua-context-mode", "omp update", "omp plugin uninstall huahua-context-mode@huahua-context-mode"]) assert.ok(fencedBlocks(page).flat().includes(c), `omp.md fence: ${c}`);
+    assert.equal(fencedBlocks(page.slice(page.indexOf("\n## Remove\n")))[0][0], "omp plugin uninstall huahua-context-mode@huahua-context-mode", "native remove first");
     for (const bad of ["npm:context-mode", "context-mode@next", "#release", "PI_CODING_AGENT_DIR"]) assert.ok(!page.includes(bad), `omp.md has ${bad}`);
     const list = read("docs", "install", "README.md");
     assert.ok(list.includes("11 agents") && !list.includes("10 agents"), "docs/install/README.md says 11 agents");
-    assert.ok(list.includes("| OMP | `omp plugin install context-mode` | `omp plugin upgrade context-mode` |"), "docs/install/README.md OMP row");
+    assert.ok(list.includes("| OMP | `omp plugin marketplace add azure5100/huahua-context-mode`, then `omp plugin install huahua-context-mode@huahua-context-mode`"), "docs/install/README.md OMP row");
   });
 
   // ADR-0026 M8 (D-OMP-DOCS-1): the architecture docs name OMP as the 11th agent with its own verbs.
