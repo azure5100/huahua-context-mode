@@ -882,11 +882,14 @@ function listState(row: CheckRow, ctx: SetupContext): ListState {
   // #1428 D-1428-GEMINI-LINK-LIST-1 (as D-1386-OC-LIST-EXIT-1): no list says nothing about our entry. The list check is a
   // WARN that quotes gemini's own lines; hook-registered reads the link on disk. A list without our entry stays red.
   // An exit-0 answer that names context-mode stays a list hit, as before #1428.
-  if (row.id === "gemini" && (r.status !== 0 || (!extensionListAnswered(out) && !out.includes(PLUGIN_NAME)))) {
+  // fork: a host prints the MCP server key (context-mode) or the plugin/marketplace name (huahua-context-mode);
+  // both name our entry, so neither form sends gemini down the no-list path.
+  const namesUs = (text: string): boolean => text.includes(SERVER_KEY) || text.includes(PLUGIN_NAME);
+  if (row.id === "gemini" && (r.status !== 0 || (!extensionListAnswered(out) && !namesUs(out)))) {
     const host = `${r.stderr}${r.stdout}`.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 3).join(" ").slice(0, 300);
     return { check: { name: "list", ok: true, warn: true, detail: `${what} gave no extension list (exit ${r.status}): ${host || "no output"}; context-mode checked the linked extension on disk` }, status: undefined, noList: true };
   }
-  const ok = r.status === 0 && out.includes("context-mode");
+  const ok = r.status === 0 && namesUs(out);
   const check: Check = { name: "list", ok, detail: ok ? undefined : `${what} does not list context-mode` };
   return { check, status: r.status === 0 ? statusOf(row, `${r.stdout}`) : undefined };
 }
