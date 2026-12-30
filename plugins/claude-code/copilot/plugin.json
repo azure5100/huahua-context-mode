@@ -10,6 +10,6 @@
       "command": "node"
     }
   },
-  "name": "huahua-context-mode",
-  "version": "2.2.24"
+  "name": "context-mode",
+  "version": "1.0.0"
 }

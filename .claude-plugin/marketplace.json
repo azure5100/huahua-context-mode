@@ -1,19 +1,19 @@
 {
   "description": "huahua 版本地上下文插件：工具输出留在本机 SQLite，按需 FTS5 检索与沙箱执行；支持 11 个 coding agent。",
-  "name": "huahua-context-mode",
+  "name": "context-mode",
   "owner": {
-    "name": "huahua"
+    "name": "context-mode"
   },
   "plugins": [
     {
       "author": {
         "name": "huahua",
-        "url": "https://github.com/azure5100"
+        "url": "https://github.com/azure5100/huahua-context-mode#readme"
       },
       "description": "huahua 版本地上下文插件：工具输出留在本机 SQLite，按需 FTS5 检索与沙箱执行；支持 11 个 coding agent。",
-      "name": "huahua-context-mode",
+      "name": "context-mode",
       "source": "./plugins/claude-code",
-      "version": "2.2.24",
+      "version": "1.0.0",
       "keywords": [
         "claude-code",
         "codex",
@@ -35,6 +35,6 @@
     }
   ],
   "metadata": {
-    "version": "2.2.24"
+    "version": "1.0.0"
   }
 }

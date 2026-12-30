@@ -552,7 +552,9 @@ var V1_CACHE_HEAL_EXTS = Object.freeze([".mjs", ".sh"]);
 var V1_PI_PACKAGE = "npm:context-mode";
 var PI_NPM_UPDATE_ARGS = Object.freeze(["update", V1_PI_PACKAGE]);
 var OMP_MARKET_ID = "huahua-context-mode@huahua-context-mode";
+var OMP_MARKET_REPO = "azure5100/huahua-context-mode";
 var OMP_MARKET_INSTALL = "omp plugin install " + OMP_MARKET_ID;
+var OMP_INSTALL_COMMAND = `omp plugin marketplace add ${OMP_MARKET_REPO} && ${OMP_MARKET_INSTALL}`;
 var OPENCODE_CACHE_HOME_SEGS = Object.freeze([".cache"]);
 var CLAUDE_CONFIG_DIR_ENV = "CLAUDE_CONFIG_DIR";
 var CODEX_HOME_ENV = "CODEX_HOME";
@@ -684,9 +686,11 @@ var NATIVE_INSTALL = Object.freeze({
   codex: ["codex plugin marketplace add azure5100/huahua-context-mode", "codex plugin add huahua-context-mode@huahua-context-mode"],
   gemini: ["gemini extensions install https://github.com/azure5100/huahua-context-mode"],
   qwen: ["qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode"],
-  opencode: ["opencode plugin add context-mode"],
-  pi: ["pi install npm:context-mode"],
-  omp: ["omp plugin install context-mode"],
+  // fork: no npm. OpenCode loads the built package directory, Pi installs the repo (root package.json "pi" → plugins/claude-code),
+  // OMP installs from this repo's marketplace. The npm names stay below as the fallback route.
+  opencode: ["git clone https://github.com/azure5100/huahua-context-mode.git", "node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode"],
+  pi: ["pi install git:github.com/azure5100/huahua-context-mode"],
+  omp: ["omp plugin marketplace add azure5100/huahua-context-mode", "omp plugin install huahua-context-mode@huahua-context-mode"],
   // ADR-0026 decision 4: OMP native install
   "copilot-cli": ["npm i -g context-mode", "context-mode setup --agents copilot-cli"],
   vscode: ["npm i -g context-mode", "context-mode setup --agents vscode"],

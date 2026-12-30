@@ -1,7 +1,7 @@
 {
   "author": {
     "name": "huahua",
-    "url": "https://github.com/azure5100"
+    "url": "https://github.com/azure5100/huahua-context-mode#readme"
   },
   "description": "huahua 版本地上下文插件：工具输出留在本机 SQLite，按需 FTS5 检索与沙箱执行；支持 11 个 coding agent。",
   "hooks": "./.zcode-plugin/hooks.json",
@@ -15,6 +15,6 @@
       "command": "node"
     }
   },
-  "name": "huahua-context-mode",
-  "version": "2.2.24"
+  "name": "context-mode",
+  "version": "1.0.0"
 }

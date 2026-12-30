@@ -1,11 +1,11 @@
 {
-  "name": "huahua-context-mode",
+  "name": "context-mode",
   "interface": {
-    "displayName": "huahua-context-mode"
+    "displayName": "context-mode"
   },
   "plugins": [
     {
-      "name": "huahua-context-mode",
+      "name": "context-mode",
       "source": {
         "source": "local",
         "path": "./plugins/claude-code"

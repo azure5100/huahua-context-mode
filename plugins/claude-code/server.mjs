@@ -34940,7 +34940,7 @@ function PURGE_SUMMARY(rows, scope) {
 var DECISION_SOURCE = "decision";
 var DECISION_USER_LABEL = "decision (user)";
 var RELEASE_REPO_URL = "https://github.com/azure5100/huahua-context-mode.git";
-var BUNDLE_SHA = true ? "372449b31cfa6585ad7b0dd07ff05ef273eeaab5" : void 0;
+var BUNDLE_SHA = typeof __CTX_BUNDLE_SHA__ === "string" ? __CTX_BUNDLE_SHA__ : void 0;
 var DOCTOR_CHECK_ORDER = Object.freeze(["D1", "D2", "D3", "D4", "D5", "D5b", "D6", "D7", "D8", "D9", "D10", "D11"]);
 var DOCTOR_LABEL = Object.freeze({
   D1: "version",
@@ -35105,6 +35105,7 @@ function D9_INDEX_DETAIL(sources, chunks) {
   return `${sources} sources, ${chunks} chunks indexed`;
 }
 var PLUGIN_CACHE_DIR_NAME = "cache";
+var PLUGIN_MARKETPLACE_NAME = "huahua-context-mode";
 var DATA_PLUGINS_DIR_NAME = "plugins";
 var PLUGIN_CURRENT_LINK = "current";
 var EXTENSIONS_DIR_NAME = "extensions";
@@ -35406,7 +35407,9 @@ var PI_LIST_COMMAND = "pi list";
 var OMP_LIST_COMMAND = "omp plugin list";
 var OMP_ENABLE_COMMAND = "omp plugin enable context-mode";
 var OMP_MARKET_ID = "huahua-context-mode@huahua-context-mode";
+var OMP_MARKET_REPO = "azure5100/huahua-context-mode";
 var OMP_MARKET_INSTALL = "omp plugin install " + OMP_MARKET_ID;
+var OMP_INSTALL_COMMAND = `omp plugin marketplace add ${OMP_MARKET_REPO} && ${OMP_MARKET_INSTALL}`;
 var OMP_MIN_VERSION = "14.7.0";
 var OMP_FLOOR_INFO = (v) => `OMP ${v} is older than the tested floor ${OMP_MIN_VERSION}. Update it with: omp update`;
 var OMP_CONTENT_INFO = "OMP keeps tool output in content; context-mode writes its notes there.";
@@ -35507,7 +35510,7 @@ var V1_REASON = Object.freeze({
 });
 var UPGRADE_REPORT_ONLY_REASONS = Object.freeze([V1_REASON.statusLine, V1_REASON.vscodeMcp, V1_REASON.dataDirShared, V1_REASON.tmpFile, V1_REASON.kiroSteering, V1_REASON.piGit, V1_REASON.opencodeGit, V1_REASON.projectLink]);
 var UPGRADE_KEEP_ASIDE_REASONS = Object.freeze([V1_REASON.dataDir, V1_REASON.dataRoot]);
-var PLUGIN_NAME = SERVER_KEY;
+var PLUGIN_NAME = PLUGIN_MARKETPLACE_NAME;
 var OPENCODE_TOOL_PREFIX = SERVER_KEY + "_";
 var SERVER_ENTRY_FILE = "server.mjs";
 var VSCODE_WORKSPACE_VAR = "${workspaceFolder}";
@@ -35632,9 +35635,11 @@ var NATIVE_INSTALL = Object.freeze({
   codex: ["codex plugin marketplace add azure5100/huahua-context-mode", "codex plugin add huahua-context-mode@huahua-context-mode"],
   gemini: ["gemini extensions install https://github.com/azure5100/huahua-context-mode"],
   qwen: ["qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode"],
-  opencode: ["opencode plugin add context-mode"],
-  pi: ["pi install npm:context-mode"],
-  omp: ["omp plugin install context-mode"],
+  // fork: no npm. OpenCode loads the built package directory, Pi installs the repo (root package.json "pi" → plugins/claude-code),
+  // OMP installs from this repo's marketplace. The npm names stay below as the fallback route.
+  opencode: ["git clone https://github.com/azure5100/huahua-context-mode.git", "node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode"],
+  pi: ["pi install git:github.com/azure5100/huahua-context-mode"],
+  omp: ["omp plugin marketplace add azure5100/huahua-context-mode", "omp plugin install huahua-context-mode@huahua-context-mode"],
   // ADR-0026 decision 4: OMP native install
   "copilot-cli": ["npm i -g context-mode", "context-mode setup --agents copilot-cli"],
   vscode: ["npm i -g context-mode", "context-mode setup --agents vscode"],
@@ -46313,7 +46318,7 @@ function mcpFile(row5, home, env) {
   }
   return null;
 }
-var CODEX_PLUGIN_KEY = `${SERVER_KEY}@${SERVER_KEY}`;
+var CODEX_PLUGIN_KEY = `${PLUGIN_NAME}@${PLUGIN_MARKETPLACE_NAME}`;
 var CODEX_PLUGIN_SUBDIR = ".codex-plugin";
 var CODEX_PLUGIN_MCP_FILE = "mcp.json";
 var CODEX_PLUGIN_HOOKS_FILE = "hooks.json";
@@ -46332,7 +46337,7 @@ function codexNativeDir(env, home) {
   if (!existsSync12(cache)) return null;
   const found = [];
   for (const market of readdirSync8(cache)) {
-    const plugin = join14(cache, market, SERVER_KEY);
+    const plugin = join14(cache, market, PLUGIN_NAME);
     if (!existsSync12(plugin)) continue;
     for (const version2 of readdirSync8(plugin).sort()) {
       const dir = join14(plugin, version2, CODEX_PLUGIN_SUBDIR);
@@ -46635,7 +46640,7 @@ function checkOmpInstall(env, home) {
   const lock = join14(dir, OMP_LOCK_FILE);
   const pkg = join14(dir, PI_PACKAGE_JSON_FILE);
   const entry = ownEntry(readJson2(lock), "plugins");
-  const missing2 = (file2) => fail2("D3", D3_DETAIL([PART_MCP]) + D4_REASON_JOIN + file2, NATIVE_INSTALL.omp[0]);
+  const missing2 = (file2) => fail2("D3", D3_DETAIL([PART_MCP]) + D4_REASON_JOIN + file2, OMP_INSTALL_COMMAND);
   if (typeof entry !== "object" || entry === null) return missing2(lock);
   const npm = ownEntry(readJson2(pkg), "dependencies") !== void 0;
   const market = npm ? void 0 : ompMarketPath(dir);
@@ -48875,7 +48880,7 @@ function stopTree(pid, kill) {
   }
   kill();
 }
-var CODEX_PLUGIN_ID = `${SERVER_KEY}@${SERVER_KEY}`;
+var CODEX_PLUGIN_ID = `${PLUGIN_NAME}@${PLUGIN_MARKETPLACE_NAME}`;
 var CODEX_UNTRUSTED_FIX = "run: context-mode setup";
 var CODEX_MODIFIED_STEP = 'Codex asks to approve plugin hooks again after each plugin update: type /hooks in Codex or restart Codex and pick "Trust all and continue", or ';
 function untrustedPluginHooksDetail(hooks) {
@@ -49976,7 +49981,7 @@ async function doctorReply(ctx, host) {
 function ompCommand(rows, failed) {
   if (!failed) return OMP_LIST_COMMAND;
   const d3 = rows.find((r) => r.id === "D3" && r.status === "FAIL");
-  return d3?.fixCommand ?? NATIVE_INSTALL.omp[0];
+  return d3?.fixCommand ?? OMP_INSTALL_COMMAND;
 }
 async function handler2(_input, ctx) {
   return doctorReply(ctx, { env: process.env, bundleDir: ownBundleDir(), piCwd: ctx.piCwd });

@@ -2,7 +2,7 @@
 
 **huahua 的本地上下文抽屉：把工具输出和会话数据留在自己机器上，用的时候按需取回，不往上下文窗口里灌。**
 
-基于 [context-mode](https://github.com/mksglu/context-mode)（作者 Mert Koseoglu，Elastic License 2.0）整理的中文版：原许可证与版权保留，改动见 [NOTICE.md](NOTICE.md)。
+基于 [context-mode](https://github.com/mksglu/context-mode)（作者 Mert Koseoglu，Elastic License 2.0）整理的中文版：原许可证与版权保留，改动见 [NOTICE.md](https://github.com/azure5100/huahua-context-mode/blob/v1.0.0/NOTICE.md)。
 
 > 就像一间本地存储柜 / 抽屉：日常会话里的数据存到本地，并建立检索；下次用到，自动从抽屉里拿出来，而不是一味地向大模型索取。
 > ——《让 MobiInfer 成为真正的本地生产力》
@@ -99,15 +99,24 @@ omp plugin install huahua-context-mode@huahua-context-mode
 
 ### OpenCode / Copilot CLI / Kiro / VS Code
 
-这几个 agent 没有自己的 GitHub 安装命令，走上游的 npm 通道：
+这几个 agent 没有自己的 GitHub 安装命令：clone 仓库，让自带的 cli 从本地目录装（**不用 npm**）：
 
 ```sh
-npm i -g context-mode                       # npm 上的包名是上游的 context-mode（同一份代码）
-context-mode setup --agents copilot-cli     # 或 kiro / vscode / opencode
+git clone https://github.com/azure5100/huahua-context-mode.git
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode
 ```
 
-> 注：`npm i -g context-mode` 装的是上游发布的包；huahua 版目前走 GitHub（上面那些命令）。
-> 各 agent 的详细安装 / 卸载步骤见 [docs/install/README.md](docs/install/README.md)。
+> `--agents` 换成 `copilot-cli` / `kiro` / `vscode` 即可；不带 `--agents` 即所有检测到的 agent。
+
+**备选（npm 两命令路径）**：npm 上的包名是上游的 `context-mode`（同一份代码），不想 clone 时用：
+
+```sh
+npm i -g context-mode
+context-mode setup
+```
+
+> 注：`npm i -g context-mode` 装的是上游发布的包；huahua 版走 GitHub（上面那些命令）。
+> 各 agent 的详细安装 / 卸载步骤见 [docs/install/README.md](https://github.com/azure5100/huahua-context-mode/blob/v1.0.0/docs/install/README.md)。
 
 安装完 **重启 agent**；检查：`context-mode doctor`，或在 agent 里运行 `/ctx-doctor`。
 
@@ -160,8 +169,8 @@ bench/ tests/ e2e/ scripts/ build/   基准、测试、构建
 ## 来自上游 / 许可
 
 - 上游：[context-mode](https://github.com/mksglu/context-mode)，作者 Mert Koseoglu
-- 许可证：**Elastic License 2.0**（见 [LICENSE](LICENSE)，原版权声明保留）
-- huahua 版改动：README / install.md / CONTRIBUTING.md 中文重写；包名、插件名、安装命令、仓库地址改为 `huahua-context-mode` / `azure5100/huahua-context-mode`；安装、升级、issue 链接指到本仓库。其余代码与上游 v2.2.24 一致，详见 [NOTICE.md](NOTICE.md)
+- 许可证：**Elastic License 2.0**（见 [LICENSE](https://github.com/azure5100/huahua-context-mode/blob/v1.0.0/LICENSE)，原版权声明保留）
+- huahua 版改动：README / install.md / CONTRIBUTING.md 中文重写；包名、插件名、安装命令、仓库地址改为 `huahua-context-mode` / `azure5100/huahua-context-mode`；安装、升级、issue 链接指到本仓库。其余代码与上游 v2.2.24 一致，详见 [NOTICE.md](https://github.com/azure5100/huahua-context-mode/blob/v1.0.0/NOTICE.md)
 
 ## 关注 huahua
 

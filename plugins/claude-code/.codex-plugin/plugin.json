@@ -3,10 +3,10 @@
   "hooks": "./.codex-plugin/hooks.json",
   "interface": {
     "category": "Productivity",
-    "displayName": "huahua-context-mode"
+    "displayName": "context-mode"
   },
   "mcpServers": "./.codex-plugin/mcp.json",
-  "name": "huahua-context-mode",
+  "name": "context-mode",
   "skills": "./codex/skills/",
-  "version": "2.2.24"
+  "version": "1.0.0"
 }
