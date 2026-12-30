@@ -250,7 +250,9 @@ export function checkOpencodeCommands(pages) {
   const bad = [];
   for (const [name, text] of Object.entries(pages)) {
     const at = text.indexOf(OPENCODE_BLOCK);
-    if (at >= 0 && !text.slice(at, text.indexOf("</details>", at)).split("\n").some((l) => l.includes(OPENCODE1_FORM) && l.includes("1.19"))) {
+    // fork: the 1.19 line belongs to the npm fallback. The clone + setup block (no npm command in it) does not carry it.
+    const npmBlock = at >= 0 && text.slice(at, text.indexOf("</details>", at)).includes(OPENCODE2_INSTALL);
+    if (npmBlock && !text.slice(at, text.indexOf("</details>", at)).split("\n").some((l) => l.includes(OPENCODE1_FORM) && l.includes("1.19"))) {
       bad.push(`${name} OpenCode block needs the OpenCode 1.19 install line: ${OPENCODE1_FORM}`);
     }
     text.split("\n").forEach((line, i) => {

@@ -35,69 +35,239 @@ Claude Code · Codex · Gemini CLI · Qwen Code · Pi · OMP · OpenCode · Copi
 - Windows 需要 **Git for Windows**（shell 工具跑在 Git Bash 里；没装会报 `NO_GIT_BASH`）
 - 命令名与数据目录沿用上游：`context-mode` 命令 / `~/.context-mode` 目录；**插件名与包名是 `huahua-context-mode`**
 
-## 安装（huahua 版）
+## Install
 
-### Claude Code
+下面的折叠块是 11 个 agent 各自的安装 / 更新 / 检查 / 卸载命令，命令由 `docs/install/<id>.md` 生成（和文档永远一致）。装完 **重启 agent**，然后跑 `context-mode doctor`，或在 agent 里运行 `/ctx-doctor`。
+
+要求：**Node ≥ 24.15.0**（v2 用内置 `node:sqlite`）；Windows 需要 **Git for Windows**（shell 工具跑在 Git Bash 里，没装会报 `NO_GIT_BASH`）。
+
+命令名与数据目录沿用上游（`context-mode` 命令 / `~/.context-mode` 目录）；插件名与包名是 `huahua-context-mode`。上游 v2 的 npm 两命令路径（`npm i -g context-mode` 再 `context-mode setup`）见下方备选。
+
+<details id="install-claude-code"><summary><b>Claude Code</b></summary>
 
 ```sh
 claude plugin marketplace add azure5100/huahua-context-mode
 claude plugin install huahua-context-mode@huahua-context-mode
 ```
 
-更新：`claude plugin update huahua-context-mode@huahua-context-mode`
+```sh
+# update
+claude plugin update huahua-context-mode@huahua-context-mode
+# check
+claude plugin list
+# remove
+claude plugin marketplace remove huahua-context-mode
+```
 
-### Codex
+Hooks ✓ (package) · MCP ✓ · Skills ✓
+
+</details>
+
+<details id="install-codex"><summary><b>Codex</b></summary>
 
 ```sh
 codex plugin marketplace add azure5100/huahua-context-mode
 codex plugin add huahua-context-mode@huahua-context-mode
+# trust the plugin hooks (Codex asks again after each plugin update)
+npm i -g context-mode
+context-mode setup --agents codex
 ```
 
-更新：`codex plugin marketplace upgrade huahua-context-mode`。Codex 装完要信任 hook：在 Codex 里输入 `/hooks` 选 Trust，或者先 `npm i -g context-mode` 再 `context-mode setup --agents codex`。
+```sh
+# update
+codex plugin marketplace upgrade huahua-context-mode
+# check
+codex mcp list
+# remove
+codex plugin remove huahua-context-mode@huahua-context-mode
+```
 
-### Gemini CLI
+Hooks ✓ (hook file) · MCP ✓ · Skills ✓
+
+</details>
+
+<details id="install-copilot-cli"><summary><b>Copilot CLI</b></summary>
+
+```sh
+npm i -g context-mode
+context-mode setup --agents copilot-cli
+```
+
+```sh
+# update
+context-mode upgrade
+# check
+context-mode doctor --agents copilot-cli
+copilot mcp list
+# remove
+context-mode setup --remove --agents copilot-cli
+```
+
+Hooks ✓ (hook file) · MCP ✓ · Skills ✓
+
+</details>
+
+<details id="install-gemini"><summary><b>Gemini CLI</b></summary>
 
 ```sh
 gemini extensions install https://github.com/azure5100/huahua-context-mode
 ```
 
-更新：`gemini extensions update huahua-context-mode`
-
-### Qwen Code
-
 ```sh
-qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode
+# update
+gemini extensions update huahua-context-mode
+# check
+GEMINI_CLI_TRUST_WORKSPACE=true gemini mcp list
+# remove
+gemini extensions uninstall huahua-context-mode
 ```
 
-更新：`qwen extensions update huahua-context-mode`
+Hooks ✓ (package) · MCP ✓ · Skills ✓
 
-### ZCode
+</details>
 
-```sh
-zcode plugins marketplace add azure5100/huahua-context-mode
-zcode plugins install huahua-context-mode@huahua-context-mode
-```
-
-更新：`zcode plugins update huahua-context-mode@huahua-context-mode`
-
-### Pi
+<details id="install-kiro"><summary><b>Kiro</b></summary>
 
 ```sh
-pi install git:github.com/azure5100/huahua-context-mode
+npm i -g context-mode
+context-mode setup --agents kiro
 ```
 
-更新：`pi update --extensions`
+```sh
+# update
+context-mode upgrade
+# check
+context-mode doctor --agents kiro
+# remove
+context-mode setup --remove --agents kiro
+```
 
-### OMP (oh-my-pi)
+Hooks ✓ (hook file) · MCP ✓ · Skills ✓
+
+</details>
+
+<details id="install-omp"><summary><b>OMP</b></summary>
 
 ```sh
 omp plugin marketplace add azure5100/huahua-context-mode
 omp plugin install huahua-context-mode@huahua-context-mode
 ```
 
-更新：`omp plugin upgrade huahua-context-mode@huahua-context-mode`
+```sh
+# update
+omp plugin upgrade huahua-context-mode@huahua-context-mode
+# check
+omp plugin list
+# remove
+omp plugin uninstall huahua-context-mode@huahua-context-mode
+```
 
-### OpenCode / Copilot CLI / Kiro / VS Code
+Hooks ✓ (the plugin's own event handlers) · MCP ✓ (ctx tools built into the plugin) · Skills ✓
+
+</details>
+
+<details id="install-opencode"><summary><b>OpenCode</b></summary>
+
+```sh
+git clone https://github.com/azure5100/huahua-context-mode.git
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode
+```
+
+```sh
+# update
+git -C huahua-context-mode pull
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode
+# check
+context-mode doctor --agents opencode
+opencode mcp list --pure          # OpenCode 1.19
+opencode mcp list --standalone    # OpenCode 2
+# remove
+node huahua-context-mode/plugins/claude-code/cli.mjs setup --remove --agents opencode
+```
+
+Hooks ✓ (the plugin's own event handlers) · MCP ✓ · Skills ✓
+
+</details>
+
+<details id="install-pi"><summary><b>Pi</b></summary>
+
+```sh
+pi install git:github.com/azure5100/huahua-context-mode
+```
+
+```sh
+# update
+pi update --extensions
+# check
+pi list
+# remove
+pi remove git:github.com/azure5100/huahua-context-mode
+```
+
+Hooks ✓ (the plugin's own event handlers) · MCP ✓ (ctx tools built into the plugin) · Skills ✓
+
+</details>
+
+<details id="install-qwen"><summary><b>Qwen Code</b></summary>
+
+```sh
+qwen extensions install https://github.com/azure5100/huahua-context-mode:huahua-context-mode
+```
+
+```sh
+# update
+qwen extensions update huahua-context-mode
+# check
+qwen extensions list
+# remove
+qwen extensions uninstall huahua-context-mode
+```
+
+Hooks ✓ (package) · MCP ✓ · Skills ✓
+
+</details>
+
+<details id="install-vscode"><summary><b>VS Code (Copilot)</b></summary>
+
+```sh
+npm i -g context-mode
+context-mode setup --agents vscode
+```
+
+```sh
+# update
+context-mode upgrade
+# check
+context-mode doctor --agents vscode
+# remove
+context-mode setup --remove --agents vscode
+```
+
+Hooks ✓ (hook file) · MCP ✓ · Skills ✓
+
+</details>
+
+<details id="install-zcode"><summary><b>ZCode</b></summary>
+
+```sh
+zcode plugins marketplace add azure5100/huahua-context-mode
+zcode plugins install huahua-context-mode@huahua-context-mode
+```
+
+```sh
+# update
+zcode plugins update huahua-context-mode@huahua-context-mode
+# check
+zcode plugins list
+# remove
+zcode plugins uninstall huahua-context-mode@huahua-context-mode
+```
+
+Hooks ✓ (hook file) · MCP ✓ · Skills ✓
+
+</details>
+
+### 没有原生命令的四个 agent：OpenCode / Copilot CLI / Kiro / VS Code
 
 这几个 agent 没有自己的 GitHub 安装命令：clone 仓库，让自带的 cli 从本地目录装（**不用 npm**）：
 
@@ -116,9 +286,9 @@ context-mode setup
 ```
 
 > 注：`npm i -g context-mode` 装的是上游发布的包；huahua 版走 GitHub（上面那些命令）。
-> 各 agent 的详细安装 / 卸载步骤见 [docs/install/README.md](docs/install/README.md)。
+> 各 agent 的详细安装 / 卸载步骤见 [docs/install/README.md](docs/install/README.md)；卸载见 [Uninstall](docs/install/README.md#uninstall)。
 
-安装完 **重启 agent**；检查：`context-mode doctor`，或在 agent 里运行 `/ctx-doctor`。
+Report a defect on [Discord](https://discord.gg/DCN9jUgN5v) with the `/ctx-doctor` report: run `context-mode doctor` (or `/ctx-doctor` inside the agent) and paste the report file it names.
 
 ## 试一试
 
