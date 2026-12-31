@@ -2719,7 +2719,7 @@ exit 0`;
     const ext = path.join(s.home, ".gemini", "extensions", "huahua-context-mode");
     mkdirSync(ext, { recursive: true });
     cpSync(path.join(import.meta.dirname, "..", "gemini-extension.json"), path.join(ext, "gemini-extension.json"));
-    writeFileSync(path.join(s.home, ".gemini", "extensions", "extension-enablement.json"), JSON.stringify({ "context-mode": { overrides: [`${s.home}/*`] } }));
+    writeFileSync(path.join(s.home, ".gemini", "extensions", "extension-enablement.json"), JSON.stringify({ "huahua-context-mode": { overrides: [`${s.home}/*`] } }));
     const err = `{"error":{"code":402,"message":"Billing required: no API key or auth configured","status":"PAYMENT_REQUIRED"}}`;
     fakeBin(s.root, "gemini", `echo "$@" >> "${log}"\ncase "$1 $2" in\n  "extensions list") echo '${err}' >&2 ;;\n  "extensions link") exit 7 ;;\nesac\nexit 0`);
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"] });
@@ -2755,7 +2755,7 @@ exit 0`;
 
   test("[D-1378-GEMINI-DISK-1] doctor: an enabled gemini extension on disk passes its disk checks with a WARN that quotes the list error (#1378)", geminiDiskSkip, async (t) => {
     const s = sandbox(t);
-    const { log } = geminiDiskExt(s, JSON.stringify({ "context-mode": { overrides: [`!${CWD_RULE}`, CWD_RULE] } }));
+    const { log } = geminiDiskExt(s, JSON.stringify({ "huahua-context-mode": { overrides: [`!${CWD_RULE}`, CWD_RULE] } }));
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"] });
     const a = doc.agents[0];
     assert.equal(a.status, "PASS", JSON.stringify(a, null, 2));
@@ -2772,7 +2772,7 @@ exit 0`;
 
   test("[D-1378-GEMINI-DISK-1] doctor: a gemini extension on disk that extension-enablement.json disables fails and names the enable command (#1378)", geminiDiskSkip, async (t) => {
     const s = sandbox(t);
-    geminiDiskExt(s, JSON.stringify({ "context-mode": { overrides: [CWD_RULE, `!${CWD_RULE}`] } }));
+    geminiDiskExt(s, JSON.stringify({ "huahua-context-mode": { overrides: [CWD_RULE, `!${CWD_RULE}`] } }));
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"] });
     const a = doc.agents[0];
     assert.equal(a.status, "FAIL", JSON.stringify(a, null, 2));
@@ -2935,7 +2935,7 @@ exit 0`);
     for (const n of ["mcp", "hook-registered", "hook-runs", "skills"]) assert.ok(ok.includes(n), `${n}: ${JSON.stringify(a.checks, null, 2)}`);
     const list = a.checks.find((c) => c.name === "list");
     assert.ok(list && list.ok && list.warn && list.detail.includes("gemini extensions list did not answer in 10 s") && list.detail.includes(ext), JSON.stringify(a.checks, null, 2));
-    writeFileSync(path.join(s.home, ".gemini", "extensions", "extension-enablement.json"), JSON.stringify({ "context-mode": { overrides: [`!${CWD_RULE}`] } }));
+    writeFileSync(path.join(s.home, ".gemini", "extensions", "extension-enablement.json"), JSON.stringify({ "huahua-context-mode": { overrides: [`!${CWD_RULE}`] } }));
     const off = (await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"] })).agents[0];
     assert.equal(off.status, "FAIL", JSON.stringify(off, null, 2));
     assert.ok(off.reason.includes("disabled") && off.reason.includes("gemini extensions enable huahua-context-mode"), off.reason);
