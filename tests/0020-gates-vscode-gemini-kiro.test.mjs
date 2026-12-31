@@ -212,7 +212,7 @@ rl.on("line", (l) => {
   }
 
   // The real 0.66.0 `gemini extensions list` text (stderr), with the two scope lines.
-  const LIST = (user, workspace) => `✓ context-mode (2.0.0)\n ID: x\n Path: /x\n Source: /x (Type: link)\n Enabled (User): ${user}\n Enabled (Workspace): ${workspace}\n MCP servers:\n  context-mode\n`;
+  const LIST = (user, workspace) => `✓ huahua-context-mode (2.0.0)\n ID: x\n Path: /x\n Source: /x (Type: link)\n Enabled (User): ${user}\n Enabled (Workspace): ${workspace}\n MCP servers:\n  context-mode\n`;
 
   function sandbox(t, { user = true, workspace = true } = {}) {
     const root = mkdtempSync(path.join(tmpdir(), "cm-gemgate-"));
@@ -255,7 +255,7 @@ rl.on("line", (l) => {
     const s = sandbox(t, { workspace: false });
     const a = await doctor(s);
     assert.equal(a.status, "FAIL", JSON.stringify(a, null, 2));
-    assert.ok(regDetail(a).includes("gemini extensions enable context-mode --scope workspace"), regDetail(a));
+    assert.ok(regDetail(a).includes("gemini extensions enable huahua-context-mode --scope workspace"), regDetail(a));
   });
 
   test("[D-NI-GEMINI-GATE-1] doctor: hooksConfig.enabled=false in the user settings is a FAIL that names the file and key", SKIP_SH, async (t) => {

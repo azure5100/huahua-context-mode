@@ -897,7 +897,7 @@ exit 0`;
     const state = path.join(s.root, "qwen.state");
     fakeBin(s.root, "qwen", `echo "$@" >> "${log}"
 case "$1 $2" in
-  "extensions list") if [ -f "${state}" ]; then echo "context-mode (2.0.0)"; fi ;;
+  "extensions list") if [ -f "${state}" ]; then echo "huahua-context-mode (2.0.0)"; fi ;;
   "extensions link") read a; echo "answer=$a" >> "${log}"; if [ "$a" = y ]; then touch "${state}"; else exit 1; fi ;;
 esac
 exit 0`);
@@ -930,21 +930,21 @@ exit 0`);
   test("T23 setup --agents omp plans `omp plugin install context-mode`, no npm, no @next, nothing under ~/.pi (ADR-0026 M5)", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
     const s = ompSandbox(t);
     const dry = await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["omp"], runId: "d", dryRun: true });
-    assert.deepEqual(ompCommands(dry), ["omp plugin install context-mode"]);
+    assert.deepEqual(ompCommands(dry), ["omp plugin marketplace add azure5100/huahua-context-mode", "omp plugin install huahua-context-mode@huahua-context-mode"]);
     for (const c of ompCommands(dry)) { assert.ok(!c.includes("npm") && !c.includes("@next"), c); }
     await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["omp"], runId: "r" });
     const lines = readFileSync(s.log, "utf8").split("\n");
-    assert.ok(lines.includes("plugin install context-mode"), lines.join("\n"));
+    assert.ok(lines.includes("plugin marketplace add azure5100/huahua-context-mode") && lines.includes("plugin install huahua-context-mode@huahua-context-mode"), lines.join("\n"));
     assert.equal(existsSync(path.join(s.home, ".pi")), false);
   });
 
   test("T24 uninstall plans `omp plugin uninstall context-mode` (ADR-0026 M5)", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
     const rows = Object.fromEntries(buildRegistry({ home: "/h", pkgDir: "/p/context-mode", env: {} }).map((r) => [r.id, r]));
-    assert.deepEqual(rows.omp.cli.remove, [["plugin", "uninstall", "context-mode"]]);
+    assert.deepEqual(rows.omp.cli.remove, [["plugin", "uninstall", "huahua-context-mode@huahua-context-mode"]]);
     const s = ompSandbox(t);
     await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["omp"], runId: "r" });
     runRemove({ home: s.home, env: s.env });
-    assert.ok(readFileSync(s.log, "utf8").split("\n").includes("plugin uninstall context-mode"));
+    assert.ok(readFileSync(s.log, "utf8").split("\n").includes("plugin uninstall huahua-context-mode@huahua-context-mode"));
     assert.equal(existsSync(path.join(s.home, ".pi")), false);
   });
 
@@ -1005,7 +1005,7 @@ exit 0`);
     const s = sandbox(t);
     const state = path.join(s.root, "qwen.state");
     fakeBin(s.root, "qwen", `case "$1 $2" in
-  "extensions list") if [ -f "${state}" ]; then echo "context-mode (2.0.0)"; fi ;;
+  "extensions list") if [ -f "${state}" ]; then echo "huahua-context-mode (2.0.0)"; fi ;;
   "extensions link") read a; sleep 11; touch "${state}" ;;
 esac
 exit 0`);
@@ -1019,7 +1019,7 @@ exit 0`);
     const s = sandbox(t);
     const state = path.join(s.root, "gemini.state");
     fakeBin(s.root, "gemini", `case "$1 $2" in
-  "extensions list") if [ -f "${state}" ]; then echo "context-mode (2.0.0)" >&2; else echo "No extensions installed." >&2; fi ;;
+  "extensions list") if [ -f "${state}" ]; then echo "huahua-context-mode (2.0.0)" >&2; else echo "No extensions installed." >&2; fi ;;
   "extensions link") touch "${state}" ;;
 esac
 exit 0`);
@@ -1035,7 +1035,7 @@ exit 0`);
       const s = sandbox(t);
       const state = path.join(s.root, `${agent}.state`);
       fakeBin(s.root, agent, `case "$1 $2" in
-  "extensions list") if [ -f "${state}" ]; then echo "context-mode (2.0.0)"; fi ;;
+  "extensions list") if [ -f "${state}" ]; then echo "huahua-context-mode (2.0.0)"; fi ;;
   "extensions link") cat >/dev/null; touch "${state}" ;;
 esac
 exit 0`);
@@ -1258,7 +1258,7 @@ exit 0`);
 case "$1 $2" in
   "extensions list") n=$(cat "${count}" 2>/dev/null || echo 0); echo $((n+1)) > "${count}"
     if [ "${slow}" = all ] || { [ "${slow}" = first ] && [ "$n" = 0 ]; }; then sleep 12; fi
-    if [ -f "${ext}/.qwen-extension-install.json" ]; then printf '%s\\n' "✓ context-mode (2.0.0)" "  Enabled (User): true" "  Enabled (Workspace): true"; else echo "No extensions installed."; fi ;;
+    if [ -f "${ext}/.qwen-extension-install.json" ]; then printf '%s\\n' "✓ huahua-context-mode (2.0.0)" "  Enabled (User): true" "  Enabled (Workspace): true"; else echo "No extensions installed."; fi ;;
   "extensions link") read a; mkdir -p "${ext}"; printf '{"source":"%s","type":"link"}' "$3" > "${ext}/.qwen-extension-install.json" ;;
   "extensions uninstall") rm -rf "${ext}" ;;
 esac
@@ -1326,7 +1326,7 @@ exit 0`);
   const CC_CACHE_1508 = (s) => path.join(s.home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.0.0");
   const ccRecord1508 = (s) => JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: CC_CACHE_1508(s), version: "2.0.0",
     installedAt: "2026-01-01T00:00:00.000Z", lastUpdated: "2026-01-01T00:00:00.000Z", entryDeclarations: { strict: true, relativeSource: "./" } }] } }, null, 2);
-  const ccSettings1508 = (enabled) => JSON.stringify({ extraKnownMarketplaces: { "context-mode": { source: { source: "directory", path: "/x" } } },
+  const ccSettings1508 = (enabled) => JSON.stringify({ extraKnownMarketplaces: { "huahua-context-mode": { source: { source: "directory", path: "/x" } } },
     enabledPlugins: enabled === undefined ? {} : { "huahua-context-mode@huahua-context-mode": enabled } }, null, 2);
   /** Claude Code as 2.1.346 keeps it on disk; `plugin list` is killed at the budget before it prints. */
   function fakeClaude1508(s, log) {
@@ -1429,8 +1429,8 @@ if (a[0] === "plugin" && a[1] === "list") {
   if (existsSync(ip) && JSON.stringify(read(ip, {})).includes("huahua-context-mode@huahua-context-mode")) console.log(["Installed plugins:", "", "  ❯ huahua-context-mode@huahua-context-mode", "    Version: 2.0.0", "    Scope: user", "    Status: ✔ enabled"].join("\\n"));
 } else if (cmd === "plugin marketplace add") {
   const s = read(st, {}); const k = read(km, {});
-  s.extraKnownMarketplaces = { ...(s.extraKnownMarketplaces ?? {}), "context-mode": { source: { source: "directory", path: a[3] } } };
-  k["context-mode"] = { source: { source: "directory", path: a[3] }, installLocation: a[3], lastUpdated: "2026-01-01T00:00:00.000Z" };
+  s.extraKnownMarketplaces = { ...(s.extraKnownMarketplaces ?? {}), "huahua-context-mode": { source: { source: "directory", path: a[3] } } };
+  k["huahua-context-mode"] = { source: { source: "directory", path: a[3] }, installLocation: a[3], lastUpdated: "2026-01-01T00:00:00.000Z" };
   put(st, s); put(km, k);
 } else if (cmd === "plugin marketplace remove") {
   const s = read(st, {}); const k = read(km, {});
@@ -1450,7 +1450,7 @@ if (a[0] === "plugin" && a[1] === "list") {
     fakeClaude(s.root, s.bin, `exec "${process.execPath}" "${js}" "$@"`);
     return st;
   }
-  const ccMarket1519 = (file) => JSON.parse(readFileSync(file, "utf8")).extraKnownMarketplaces?.["context-mode"];
+  const ccMarket1519 = (file) => JSON.parse(readFileSync(file, "utf8")).extraKnownMarketplaces?.["huahua-context-mode"];
 
   test("[#1519] setup: a claude plugin install that fails rolls back the context-mode marketplace setup added; the user's own settings stay (ADR-0019 s3 step 7, D-1476-PI-UNDO-1)", SKIP_SH_1413, async (t) => {
     const s = sandbox(t);
@@ -1463,10 +1463,10 @@ if (a[0] === "plugin" && a[1] === "list") {
     assert.ok(a.rolledBack, JSON.stringify(a, null, 2));
     const ran = readFileSync(log, "utf8");
     assert.ok(ran.includes(`plugin marketplace add ${s.pkgDir}`), ran);
-    assert.ok(ran.includes("plugin marketplace remove context-mode"), ran);
+    assert.ok(ran.includes("plugin marketplace remove huahua-context-mode"), ran);
     assert.equal(ccMarket1519(st), undefined, readFileSync(st, "utf8"));
     assert.equal(JSON.parse(readFileSync(st, "utf8")).theme, "dark");
-    assert.equal(JSON.parse(readFileSync(CC_KNOWN_1519(s), "utf8"))["context-mode"], undefined);
+    assert.equal(JSON.parse(readFileSync(CC_KNOWN_1519(s), "utf8"))["huahua-context-mode"], undefined);
   });
 
   test("[#1519] setup: a rollback puts back the context-mode marketplace the user had before; one that already had our source is left as it was (ADR-0019 s3 step 7)", SKIP_SH_1413, async (t) => {
@@ -1477,7 +1477,7 @@ if (a[0] === "plugin" && a[1] === "list") {
       const before = which === "same" ? s.pkgDir : path.join(s.root, "my-checkout");
       mkdirSync(before, { recursive: true });
       const entry = { source: { source: "directory", path: before } };
-      put(st, JSON.stringify({ extraKnownMarketplaces: { "context-mode": entry } }, null, 2));
+      put(st, JSON.stringify({ extraKnownMarketplaces: { "huahua-context-mode": entry } }, null, 2));
       const res = await runSetup({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["claude-code"], runId: "r1519b" });
       const a = res.agents[0];
       assert.equal(a.status, "FAIL", `${which} ${JSON.stringify(a, null, 2)}`);
@@ -1499,7 +1499,7 @@ if (a[0] === "plugin" && a[1] === "list") {
     assert.deepEqual(ccMarket1519(st), { source: { source: "directory", path: s.pkgDir } });
     assert.equal(runRemove({ home: s.home, env: s.env }).exitCode, 0);
     const ran = readFileSync(log, "utf8");
-    assert.ok(ran.includes("plugin uninstall huahua-context-mode@huahua-context-mode") && ran.includes("plugin marketplace remove context-mode"), ran);
+    assert.ok(ran.includes("plugin uninstall huahua-context-mode@huahua-context-mode") && ran.includes("plugin marketplace remove huahua-context-mode"), ran);
     assert.equal(ccMarket1519(st), undefined, readFileSync(st, "utf8"));
     assert.equal(JSON.parse(readFileSync(st, "utf8")).theme, "dark");
   });
@@ -1791,7 +1791,7 @@ exit 0`);
   // #1467: Qwen Code 0.21.15..0.29.6 keep a link whose source dir is gone (an npm global dir of an old Node version):
   // <HOME>/.qwen/extensions/context-mode/.qwen-extension-install.json { source: <gone>, type: "link" }. Then `extensions
   // list` says "No extensions installed.", `extensions link` exits 1 with 'Extension "context-mode" is installed.' and
-  // `extensions uninstall context-mode` exits 1 with "Extension not found.". Setup and doctor name the missing source and
+  // `extensions uninstall huahua-context-mode` exits 1 with "Extension not found.". Setup and doctor name the missing source and
   // give the steps that clear it with qwen's own commands (a qwen-extension.json back at the source, then uninstall).
   test("[#1467] setup and doctor: a qwen link to a source dir that is gone names that dir and the qwen steps that clear it", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
     const s = sandbox(t);
@@ -2282,7 +2282,7 @@ exit 0`);
     assert.equal(res.agents[0].status, "PASS", JSON.stringify(res.agents[0], null, 2));
     assert.equal(res.agents[0].rolledBack, undefined);
     const lines = readFileSync(log, "utf8").split("\n");
-    const market = lines.findIndex((l) => l.endsWith("plugin marketplace update context-mode"));
+    const market = lines.findIndex((l) => l.endsWith("plugin marketplace update huahua-context-mode"));
     const update = lines.findIndex((l) => l.endsWith("plugin update huahua-context-mode@huahua-context-mode"));
     assert.ok(market >= 0 && update > market, "marketplace update runs before plugin update: " + lines.join("|"));
     assert.ok(lines[update].startsWith(`HOME=${s.profile} `), "the update runs with the profile HOME: " + lines[update]);
@@ -2430,7 +2430,7 @@ kill -9 $$`);
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["codex"] });
     const a = doc.agents[0];
     assert.equal(a.status, "FAIL", JSON.stringify(a, null, 2));
-    assert.equal(a.reason, "codex plugin list --json --marketplace context-mode stopped before it finished (SIGKILL); it names huahua-context-mode@huahua-context-mode, run codex plugin list --json --marketplace context-mode in a terminal");
+    assert.equal(a.reason, "codex plugin list --json --marketplace huahua-context-mode stopped before it finished (SIGKILL); it names huahua-context-mode@huahua-context-mode, run codex plugin list --json --marketplace huahua-context-mode in a terminal");
     assert.equal(existsSync(path.join(s.home, ".codex", "config.toml")), false, "doctor writes nothing");
   });
 
@@ -2442,7 +2442,7 @@ kill -9 $$`);
     cpSync(path.join(import.meta.dirname, "..", "skills"), path.join(s.pkgDir, "codex", "skills"), { recursive: true });
     fakeBin(s.root, "codex", `echo "$*" >> "${log}"
 case "$*" in
-  "plugin list --json --marketplace context-mode") ${scoped} printf '%s\\n' '${codexListJson([codexEntry("huahua-context-mode@huahua-context-mode", true)])}' ;;
+  "plugin list --json --marketplace huahua-context-mode") ${scoped} printf '%s\\n' '${codexListJson([codexEntry("huahua-context-mode@huahua-context-mode", true)])}' ;;
   "plugin list --json") sleep 12; printf '%s\\n' '${codexListJson([codexEntry("huahua-context-mode@huahua-context-mode", true)])}' ;;
   "mcp list") echo "context-mode  node  ./server.mjs --agent codex  enabled" ;;
 esac
@@ -2456,7 +2456,7 @@ exit 0`);
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["codex"] });
     assert.equal(doc.agents[0].status, "PASS", JSON.stringify(doc.agents[0], null, 2));
     const ran = readFileSync(log, "utf8").split("\n");
-    assert.ok(ran.includes("plugin list --json --marketplace context-mode"), ran.join("\n"));
+    assert.ok(ran.includes("plugin list --json --marketplace huahua-context-mode"), ran.join("\n"));
     assert.ok(!ran.includes("plugin list --json"), ran.join("\n"));
   });
 
@@ -2468,7 +2468,7 @@ exit 0`);
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["codex"] });
     const a = doc.agents[0];
     assert.equal(a.status, "FAIL", JSON.stringify(a, null, 2));
-    assert.equal(a.reason, "codex plugin list --json --marketplace context-mode did not answer in 10 s (SIGTERM); run it in a terminal");
+    assert.equal(a.reason, "codex plugin list --json --marketplace huahua-context-mode did not answer in 10 s (SIGTERM); run it in a terminal");
     assert.equal(readFileSync(toml, "utf8"), CODEX_V1, "doctor writes nothing");
   });
 
@@ -2668,7 +2668,7 @@ exit 0`);
   // <source>` (gemini-cli 0.65.0) copy the package to ~/.<host>/extensions/context-mode; the extension ships the MCP server,
   // the hooks and skills/. Live run (temp HOME): qwen doctor said "not set up" because setup still planned ~/.qwen/skills.
   // The list shapes below are the real 0.26.1 / 0.65.0 output (qwen on stdout, gemini on stderr, D-INST-2).
-  const EXT_LIST = (enabled) => `\\342\\234\\223 other (1.0.0)\\n Path: /x/other\\n Enabled (User): true\\n MCP servers:\\n  context-mode\\n\\342\\234\\223 context-mode (2.0.0)\\n Path: /h/extensions/context-mode\\n Source: /x (Type: local)\\n Enabled (User): ${enabled}\\n Enabled (Workspace): true\\n MCP servers:\\n  context-mode\\n`;
+  const EXT_LIST = (enabled) => `\\342\\234\\223 other (1.0.0)\\n Path: /x/other\\n Enabled (User): true\\n MCP servers:\\n  context-mode\\n\\342\\234\\223 huahua-context-mode (2.0.0)\\n Path: /h/extensions/context-mode\\n Source: /x (Type: local)\\n Enabled (User): ${enabled}\\n Enabled (Workspace): true\\n MCP servers:\\n  context-mode\\n`;
   const EXT_FAKE = (bin, enabled, log, stream) => `echo "$@" >> "${log}"
 case "$1 $2" in
   "extensions list") printf '${EXT_LIST(enabled)}' ${stream === "stderr" ? ">&2" : ""} ;;
@@ -2697,7 +2697,7 @@ exit 0`;
       fakeBin(s.root, bin, EXT_FAKE(bin, "false", path.join(s.root, `${bin}.log`), stream).split("Enabled (Workspace): true").join("Enabled (Workspace): false"));
       const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: [bin] });
       assert.equal(doc.agents[0].status, "FAIL", JSON.stringify(doc.agents[0], null, 2));
-      assert.equal(doc.agents[0].reason, `context-mode is installed but disabled in ${bin}, run ${bin} extensions enable context-mode`);
+      assert.equal(doc.agents[0].reason, `context-mode is installed but disabled in ${bin}, run ${bin} extensions enable huahua-context-mode`);
     });
 
     // D-R44-QWEN-SCOPE-1 (host audit qwen-2): `--scope project` lists "Enabled (User): false" and "Enabled (Workspace): true".
@@ -2776,7 +2776,7 @@ exit 0`;
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"] });
     const a = doc.agents[0];
     assert.equal(a.status, "FAIL", JSON.stringify(a, null, 2));
-    assert.ok(a.reason.includes("disabled") && a.reason.includes("gemini extensions enable context-mode"), a.reason);
+    assert.ok(a.reason.includes("disabled") && a.reason.includes("gemini extensions enable huahua-context-mode"), a.reason);
   });
 
   test("[D-1378-GEMINI-DISK-1] doctor: unreadable extension-enablement.json fails and names that file (#1378)", geminiDiskSkip, async (t) => {
@@ -2895,7 +2895,7 @@ exit 0`);
   test("[#1512] setup and doctor: a gemini extensions list killed at the budget keeps the link setup made; the list check is a WARN that names the timeout and the link record (D-R129-QWEN-LIST-DISK-1)", geminiDiskSkip, async (t) => {
     const s = sandbox(t);
     const rec = path.join(s.home, ".gemini", "extensions", "huahua-context-mode", ".gemini-extension-install.json");
-    const { log } = geminiLinkFake(s, `sleep 12; if [ -f "${rec}" ]; then printf '\\342\\234\\223 context-mode (2.0.0)\\n Enabled (User): true\\n Enabled (Workspace): true\\n' >&2; else echo "No extensions installed." >&2; fi`);
+    const { log } = geminiLinkFake(s, `sleep 12; if [ -f "${rec}" ]; then printf '\\342\\234\\223 huahua-context-mode (2.0.0)\\n Enabled (User): true\\n Enabled (Workspace): true\\n' >&2; else echo "No extensions installed." >&2; fi`);
     const before = (await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"] })).agents[0];
     assert.equal(before.status, "FAIL", JSON.stringify(before, null, 2));
     assert.ok(before.reason.startsWith("not set up, run context-mode setup"), before.reason);
@@ -2938,7 +2938,7 @@ exit 0`);
     writeFileSync(path.join(s.home, ".gemini", "extensions", "extension-enablement.json"), JSON.stringify({ "context-mode": { overrides: [`!${CWD_RULE}`] } }));
     const off = (await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"] })).agents[0];
     assert.equal(off.status, "FAIL", JSON.stringify(off, null, 2));
-    assert.ok(off.reason.includes("disabled") && off.reason.includes("gemini extensions enable context-mode"), off.reason);
+    assert.ok(off.reason.includes("disabled") && off.reason.includes("gemini extensions enable huahua-context-mode"), off.reason);
   });
 
   // D-R44-ZCODE-NATIVE-1 (host audit zcode-1/2): `zcode plugins install` lists as JSON; setup writes nothing, doctor passes.
@@ -3062,7 +3062,7 @@ exit 0`);
     fakeBin(s.root, "qwen", QWEN_FAKE("false"));
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["qwen"] });
     assert.equal(doc.agents[0].status, "FAIL", JSON.stringify(doc.agents[0], null, 2));
-    assert.equal(doc.agents[0].checks.find((c) => c.name === "hook-registered").detail, "qwen runs no hook: context-mode is disabled for this workspace; run qwen extensions enable context-mode");
+    assert.equal(doc.agents[0].checks.find((c) => c.name === "hook-registered").detail, "qwen runs no hook: context-mode is disabled for this workspace; run qwen extensions enable huahua-context-mode");
   });
 
   test("[D-NI-QWEN-GATE-1] doctor: disableAllHooks false, or absent, in user, project and system files passes", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
@@ -3186,7 +3186,7 @@ exit 0`);
       const bin = id === "gemini" ? "gemini" : "copilot";
       const state = path.join(s.root, "agent.state");
       fakeBin(s.root, bin, id === "gemini"
-        ? `case "$1 $2" in\n  "extensions list") if [ -f "${state}" ]; then echo "context-mode (2.0.0)" >&2; fi ;;\n  "extensions link") touch "${state}" ;;\n  "extensions uninstall") rm -f "${state}" ;;\nesac\nexit 0`
+        ? `case "$1 $2" in\n  "extensions list") if [ -f "${state}" ]; then echo "huahua-context-mode (2.0.0)" >&2; fi ;;\n  "extensions link") touch "${state}" ;;\n  "extensions uninstall") rm -f "${state}" ;;\nesac\nexit 0`
         : `case "$1 $2" in\n  "mcp list") if [ -f "${state}" ]; then echo "context-mode"; fi ;;\n  "mcp add") touch "${state}" ;;\n  "mcp remove") rm -f "${state}" ;;\nesac\nexit 0`);
       const raw = "﻿" + JSON.stringify(v1, null, 2).split("\n").join("\r\n") + "\r\n";
       const file = put(path.join(s.home, ...rel), raw);
@@ -3209,7 +3209,7 @@ exit 0`);
     const s = sandbox(t);
     const state = path.join(s.root, "qwen.state");
     fakeBin(s.root, "qwen", `case "$1 $2" in
-  "extensions list") if [ -f "${state}" ]; then echo "context-mode (2.0.0)"; fi ;;
+  "extensions list") if [ -f "${state}" ]; then echo "huahua-context-mode (2.0.0)"; fi ;;
   "extensions link") read a; touch "${state}" ;;
 esac
 exit 0`);

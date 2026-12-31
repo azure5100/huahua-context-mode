@@ -677,18 +677,18 @@ if (!process.env.STUB_GEMINI_CHILD) {
     git(fx.root, "init", "-q", "-b", "main", seed);
     const plugin = path.join(seed, "plugins", "claude-code");
     mkdirSync(path.join(plugin, ".claude-plugin"), { recursive: true });
-    writeFileSync(path.join(plugin, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "context-mode", version: "0.0.0-dev" }));
+    writeFileSync(path.join(plugin, ".claude-plugin", "plugin.json"), JSON.stringify({ name: "huahua-context-mode", version: "0.0.0-dev" }));
     writeFileSync(path.join(plugin, "server.mjs"), serverSrc(opts?.serverName ?? "context-mode"));
     mkdirSync(path.join(seed, ".claude-plugin"));
     writeFileSync(path.join(seed, ".claude-plugin", "marketplace.json"),
-      JSON.stringify({ name: "context-mode", owner: { name: "o" }, plugins: [{ name: "context-mode", source: "./plugins/claude-code" }] }));
+      JSON.stringify({ name: "huahua-context-mode", owner: { name: "o" }, plugins: [{ name: "huahua-context-mode", source: "./plugins/claude-code" }] }));
     mkdirSync(path.join(plugin, ".codex-plugin"));
-    writeFileSync(path.join(plugin, ".codex-plugin", "plugin.json"), JSON.stringify({ name: "context-mode", version: "0.0.0-dev", mcpServers: "./.codex-plugin/mcp.json" }));
+    writeFileSync(path.join(plugin, ".codex-plugin", "plugin.json"), JSON.stringify({ name: "huahua-context-mode", version: "0.0.0-dev", mcpServers: "./.codex-plugin/mcp.json" }));
     writeFileSync(path.join(plugin, ".codex-plugin", "mcp.json"), JSON.stringify({ mcpServers: { "context-mode": { command: "node", args: ["./server.mjs", "--agent", "codex"], cwd: "." } } }));
     mkdirSync(path.join(seed, ".agents", "plugins"), { recursive: true });
-    writeFileSync(path.join(seed, ".agents", "plugins", "marketplace.json"), JSON.stringify({ name: "context-mode", plugins: [{ name: "context-mode",
+    writeFileSync(path.join(seed, ".agents", "plugins", "marketplace.json"), JSON.stringify({ name: "huahua-context-mode", plugins: [{ name: "huahua-context-mode",
       source: opts?.codexSource ?? { source: "local", path: "./plugins/claude-code" } }] }));
-    writeFileSync(path.join(seed, "qwen-extension.json"), JSON.stringify({ name: "context-mode", mcpServers: { "context-mode": { command: "node", args: ["x/plugins/claude-code/server.mjs", "--agent", fx.qwenAgent ?? "qwen"] } } }));
+    writeFileSync(path.join(seed, "qwen-extension.json"), JSON.stringify({ name: "huahua-context-mode", mcpServers: { "context-mode": { command: "node", args: ["x/plugins/claude-code/server.mjs", "--agent", fx.qwenAgent ?? "qwen"] } } }));
     git(seed, "add", "-A");
     git(seed, "commit", "-q", "-m", "chore(release): v0.0.0");
     git(seed, "push", "-q", path.join(fx.root, "remote.git"), "main");
