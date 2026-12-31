@@ -454,7 +454,7 @@ describe("ADR-0018: contracts (concurrent)", { concurrency: CONC }, () => {
 
     test("[M5] plugin root segments (impl/07 §1, §6)", () => {
       assert.equal(C.PLUGIN_CACHE_DIR_NAME, "cache");
-      assert.equal(C.PLUGIN_MARKETPLACE_NAME, "context-mode");
+      assert.equal(C.PLUGIN_MARKETPLACE_NAME, "huahua-context-mode"); // fork: the marketplace and the plugin are huahua-context-mode
       assert.equal(C.DATA_PLUGINS_DIR_NAME, "plugins");
       assert.equal(C.PLUGIN_CURRENT_LINK, "current");
       assert.equal(C.PLUGIN_ROLLBACK_GENERATIONS, 1);
@@ -491,7 +491,7 @@ describe("ADR-0018: contracts (concurrent)", { concurrency: CONC }, () => {
 
     test("[M5] Pi/OpenCode entry ids (impl/12 A21, A28)", () => {
       assert.equal(C.PLUGIN_ID, "context-mode");
-      assert.equal(C.PLUGIN_NAME, "context-mode");
+      assert.equal(C.PLUGIN_NAME, "huahua-context-mode");
       assert.equal(C.OPENCODE_TOOL_PREFIX, "context-mode_");
     });
 

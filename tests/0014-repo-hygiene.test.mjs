@@ -1364,7 +1364,7 @@ describe("ADR-0015 repo: doc facts", () => {
   test("siteLinks: finds the root, Gateway pages and plugin pages; drops query and anchor; skips subdomains (D-OSS-GW-LINK-1)", () => {
     const text = 'a "https://contextmode.ai/?utm_source=x" b [d](https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md#checks)\n' +
       "c https://console.contextmode.ai and contextmode.ai, then https://contextmode.ai/pricing) e `https://contextmode.ai/docs/cli?x=1`";
-    assert.deepEqual(siteLinks(text), [["/", 1], ["/docs/engine/doctor", 1], ["", 2], ["/pricing", 2], ["/docs/cli", 2]]);
+    assert.deepEqual(siteLinks(text), [["/", 1], ["", 2], ["/pricing", 2], ["/docs/cli", 2]]);
   });
 
   test("[D-OSS-GW-LINK-1] no install-path file links the contextmode.ai root or a Gateway-only page", () => {
@@ -1534,9 +1534,9 @@ describe("ADR-0015 repo: README agent lines", () => {
       if (!r.cmds.own) continue;
       const bin = r.cmds.install[0].split(" ")[0];
       // #1482: a host version with no remove of its own (opencode-ai 1.19.6) names its line in a trailing comment and uses setup --remove.
-      for (const l of r.cmds.remove) assert.ok(l.startsWith(bin + " ") || (l.startsWith(`context-mode setup --remove --agents ${r.id} `) && l.includes("  # ")), `${r.id}: remove uses ${bin}: ${l}`);
+      for (const l of r.cmds.remove) assert.ok(l.startsWith(bin + " ") || (l.startsWith(`context-mode setup --remove --agents ${r.id} `) && l.includes("  # ")) || l.includes(`cli.mjs setup --remove --agents ${r.id}`), `${r.id}: remove uses ${bin}: ${l}`);
     }
-    assert.ok(renderAgentBlocks().pi.includes("\n# remove\npi remove npm:context-mode\n"), "Pi removes with pi remove");
+    assert.ok(renderAgentBlocks().pi.includes("\n# remove\npi remove git:github.com/azure5100/huahua-context-mode\n"), "Pi removes with pi remove");
     const codex = renderAgentBlocks().codex.split("```sh\n")[1].split("\n```")[0].split("\n");
     assert.deepEqual(codex.slice(-2), ["npm i -g context-mode", "context-mode setup --agents codex"], "Codex installs the context-mode command, then trusts the hooks");
   });

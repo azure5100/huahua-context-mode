@@ -491,7 +491,8 @@ function ompMarketPath(dir: string): string | undefined {
   const plugins = readJson(join(dir, OMP_INSTALLED_FILE))?.plugins;
   if (typeof plugins !== "object" || plugins === null) return undefined;
   for (const [id, recs] of Object.entries(plugins as Record<string, unknown>)) {
-    if (!id.startsWith(SERVER_KEY + "@") || !Array.isArray(recs)) continue;
+    // fork: the Marketplace id is huahua-context-mode@huahua-context-mode; an npm-route record starts with context-mode@
+    if (!(id.startsWith(PLUGIN_NAME + "@") || id.startsWith(SERVER_KEY + "@")) || !Array.isArray(recs)) continue;
     for (const rec of recs as unknown[]) {
       const at = typeof rec === "object" && rec !== null ? (rec as { installPath?: unknown }).installPath : undefined;
       if (typeof at === "string" && at !== "") return at;

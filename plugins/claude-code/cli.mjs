@@ -8479,7 +8479,8 @@ function sourceName(source) {
 }
 function isOwn(source, pkgDir, base) {
   if (typeof source !== "string") return false;
-  return real(path6.resolve(base, source)) === real(pkgDir) || sourceName(source) === SERVER_KEY;
+  const name = sourceName(source);
+  return real(path6.resolve(base, source)) === real(pkgDir) || name === SERVER_KEY || name === PLUGIN_NAME;
 }
 function ownEntries(src, pkgDir) {
   const list3 = hostConfigValueAt(src.doc, [PI_PACKAGES_KEY]);

@@ -15,6 +15,7 @@ import path from "node:path";
 import { writeHashes } from "./hash.mjs";
 
 const SERVER_KEY = "context-mode";
+const PLUGIN_NAME = "huahua-context-mode"; // fork: the marketplace and plugin ids the install commands name
 const PLUGIN_DIR = path.join("plugins", "claude-code");
 const PLUGIN_SOURCE = "./plugins/claude-code";
 const CLAUDE_MARKETPLACE = path.join(".claude-plugin", "marketplace.json");
@@ -81,10 +82,10 @@ export function writeMainTree(pkg, repo, version) {
   writeJson(path.join(repo, "qwen-extension.json"), repoint(qwen));
   writeJson(path.join(repo, qwen.hooks), repoint(readJson(path.join(pkg, qwen.hooks))));
   writeJson(path.join(repo, CODEX_MARKETPLACE), {
-    name: SERVER_KEY,
-    interface: { displayName: SERVER_KEY },
+    name: PLUGIN_NAME,
+    interface: { displayName: PLUGIN_NAME },
     plugins: [{
-      name: SERVER_KEY,
+      name: PLUGIN_NAME,
       source: { source: "local", path: PLUGIN_SOURCE },
       policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
       category: "Productivity",

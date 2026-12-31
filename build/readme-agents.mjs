@@ -73,7 +73,10 @@ export function agentCommands(id, lines, bin) {
   const removeFence = sectionFences(lines, "## Remove")[0]?.lines ?? [];
   const first = install[0]?.lines ?? [];
   const update = install.find((f) => f.before.startsWith("Update"))?.lines ?? [];
-  const own = !first[0]?.startsWith("npm ") && (first[first.length - 1] ?? "").startsWith(`${bin} `);
+  // fork: a host whose install fence ends with the package's own cli (the clone + `cli.mjs setup --agents <id>` route,
+  // OpenCode) is an own-command host too: the host's own checks are kept and the context-mode doctor line is dropped.
+  const last = first[first.length - 1] ?? "";
+  const own = !first[0]?.startsWith("npm ") && (last.startsWith(`${bin} `) || last.includes(`cli.mjs setup --agents ${id}`));
   const other = install.filter((f) => f.before.startsWith("Install on ") && perVersion(f.lines)).flatMap((f) => f.lines);
   const cmds = { install: [...first, ...other], update, check: verify, remove: removeFence, own };
   if (!own) return cmds;

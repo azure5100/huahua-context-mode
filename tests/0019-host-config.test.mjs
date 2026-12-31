@@ -837,7 +837,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     test("[M5] plugin-root/marketplace-resolves-under-HOME-claude-plugins-cache", (t) => {
       const home = tmp(t);
-      const cache = path.join(home, ".claude", "plugins", "cache", "anthropics", "context-mode");
+      const cache = path.join(home, ".claude", "plugins", "cache", "anthropics", "huahua-context-mode");
       mkdirSync(cache, { recursive: true });
       const root = resolvePluginRoot({ id: "claude-code", installMode: "marketplace" }, { HOME: home, USERPROFILE: home });
       assert.equal(root, cache);
@@ -892,7 +892,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
     for (const [layout, source] of [["release-branch", "./"], ["context7-main-subfolder", "./plugins/claude-code"]]) {
       test(`[D-DOC-D3-ROOT-1] plugin-root/${layout}: installPath of installed_plugins.json is the root, not the parent dir`, (t) => {
         const home = tmp(t);
-        const install = path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode", "2.0.0-next.8");
+        const install = path.join(home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.0.0-next.8");
         mkdirSync(path.join(install, "hooks"), { recursive: true });
         put(path.join(home, ".claude", "plugins", "installed_plugins.json"), record(install, { source }));
         assert.equal(resolvePluginRoot(CLAUDE, { HOME: home, USERPROFILE: home }), install);
@@ -901,7 +901,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     test("[D-DOC-D3-ROOT-1] plugin-root/npm-flat: no record, one flat cache dir is still the root", (t) => {
       const home = tmp(t);
-      const flat = path.join(home, ".claude", "plugins", "cache", "mp", "context-mode");
+      const flat = path.join(home, ".claude", "plugins", "cache", "mp", "huahua-context-mode");
       mkdirSync(flat, { recursive: true });
       assert.equal(resolvePluginRoot(CLAUDE, { HOME: home, USERPROFILE: home }), flat);
     });
@@ -910,7 +910,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
       const base = tmp(t);
       const home = path.join(base, "my home");
       const cfg = path.join(base, "one drive", "claude cfg");
-      const install = path.join(cfg, "plugins", "cache", "context-mode", "context-mode", "2.0.0-next.8");
+      const install = path.join(cfg, "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.0.0-next.8");
       mkdirSync(install, { recursive: true });
       mkdirSync(home, { recursive: true });
       put(path.join(cfg, "plugins", "installed_plugins.json"), record(install));
@@ -919,7 +919,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     test("[D-DOC-D3-ROOT-1] plugin-root/versioned-cache: a record that points at a missing dir is PLUGIN_ROOT_MISSING, no parent-dir pick", (t) => {
       const home = tmp(t);
-      const cacheParent = path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode");
+      const cacheParent = path.join(home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode");
       mkdirSync(cacheParent, { recursive: true });
       put(path.join(home, ".claude", "plugins", "installed_plugins.json"), record(path.join(cacheParent, "9.9.9")));
       assert.throws(() => resolvePluginRoot(CLAUDE, { HOME: home, USERPROFILE: home }), (e) => e instanceof CtxError && e.code === "PLUGIN_ROOT_MISSING");
@@ -927,7 +927,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     test("[D-DOC-D3-ROOT-1] plugin-root/versioned-cache: two live records and a bundle outside both is PLUGIN_ROOT_MISSING", (t) => {
       const home = tmp(t);
-      const base = path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode");
+      const base = path.join(home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode");
       const a = path.join(base, "1.0.0");
       const b = path.join(base, "2.0.0");
       mkdirSync(a, { recursive: true });
@@ -948,7 +948,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     test("[D-DOC-D3-ROOT-1] plugin-root/versioned-cache: the running bundle's dir wins between two live records", (t) => {
       const home = tmp(t);
-      const base = path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode");
+      const base = path.join(home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode");
       const a = path.join(base, "1.0.0");
       const b = path.join(base, "2.0.0");
       mkdirSync(a, { recursive: true });
@@ -959,20 +959,20 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     test("[D-DOC-D3-ROOT-1] plugin-root/versioned-cache: no record, the running bundle inside the cache is the root", (t) => {
       const home = tmp(t);
-      const install = path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode", "2.0.0-next.8");
+      const install = path.join(home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.0.0-next.8");
       mkdirSync(install, { recursive: true });
       assert.equal(runFromBundle(install, home), install);
     });
 
     test("[D-DOC-D3-ROOT-1] plugin-root/windows-style: installPath strings keep their backslashes, drive, space and other plugins are skipped", async () => {
       const { recordedInstallPaths } = await import("../src/core/ops/plugin-root.ts");
-      const winPath = "C:\\Users\\Ada Lovelace\\AppData\\Roaming\\Claude\\plugins\\cache\\context-mode\\context-mode\\2.0.0-next.8";
+      const winPath = "C:\\Users\\Ada Lovelace\\AppData\\Roaming\\Claude\\plugins\\cache\\huahua-context-mode\\huahua-context-mode\\2.0.0-next.8";
       const text = "\uFEFF" + JSON.stringify({ version: 2, plugins: {
         "huahua-context-mode@huahua-context-mode": [{ installPath: winPath }],
         "other@context-mode": [{ installPath: "C:\\x\\other" }],
-        "context-mode@second": [{ installPath: "D:\\y\\context-mode\\1.0.0" }, { installPath: winPath }, { installPath: "" }, {}],
+        "huahua-context-mode@second": [{ installPath: "D:\\y\\huahua-context-mode\\1.0.0" }, { installPath: winPath }, { installPath: "" }, {}],
       } }, null, 2).split("\n").join("\r\n");
-      assert.deepEqual(recordedInstallPaths(text), [winPath, "D:\\y\\context-mode\\1.0.0"]);
+      assert.deepEqual(recordedInstallPaths(text), [winPath, "D:\\y\\huahua-context-mode\\1.0.0"]);
       assert.deepEqual(recordedInstallPaths("not json"), []);
       assert.deepEqual(recordedInstallPaths(JSON.stringify({ plugins: [] })), []);
     });
@@ -993,15 +993,15 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
       const wt = path.join(base, "my project");
       const src = path.join(base, "candidate", "release-out"); // directory marketplace source dir
       const cache = path.join(home, ".claude", "plugins", "cache");
-      const user = path.join(cache, "context-mode", "context-mode", "1.0.168");
-      const cand = path.join(cache, "cand", "context-mode", "2.0.0-next.24");
+      const user = path.join(cache, "huahua-context-mode", "huahua-context-mode", "1.0.168");
+      const cand = path.join(cache, "cand", "huahua-context-mode", "2.0.0-next.24");
       for (const dir of [user, cand, src]) put(path.join(dir, "hooks", "claude-code.json"), hooks);
       put(path.join(home, ".claude", "plugins", "installed_plugins.json"), JSON.stringify({ version: 2, plugins: {
         "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: user, version: "1.0.168" }],
-        "context-mode@cand": [{ scope: "project", projectPath: projectPath ?? wt, installPath: cand, version: "2.0.0-next.24" }],
+        "huahua-context-mode@cand": [{ scope: "project", projectPath: projectPath ?? wt, installPath: cand, version: "2.0.0-next.24" }],
       } }, null, 2));
       put(path.join(home, ".claude", "settings.json"), JSON.stringify({ enabledPlugins: { "huahua-context-mode@huahua-context-mode": userOn } }));
-      put(path.join(wt, ".claude", "settings.json"), JSON.stringify({ enabledPlugins: { "context-mode@cand": candOn } }));
+      put(path.join(wt, ".claude", "settings.json"), JSON.stringify({ enabledPlugins: { "huahua-context-mode@cand": candOn } }));
       return { home, wt, src, user, cand, env: { HOME: home, USERPROFILE: home } };
     }
 
@@ -1090,7 +1090,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
       assert.ok(!d3.detail.includes(C.D3_DETAIL([C.D3_PARTS[0]])), d3.detail);
       assert.ok(d3.detail.includes(s.user) && d3.detail.includes(s.cand), d3.detail);
       assert.ok(d3.fixCommand.includes("claude plugin uninstall huahua-context-mode@huahua-context-mode --scope user"), d3.fixCommand);
-      assert.ok(d3.fixCommand.includes("claude plugin uninstall context-mode@cand --scope project"), d3.fixCommand);
+      assert.ok(d3.fixCommand.includes("claude plugin uninstall huahua-context-mode@cand --scope project"), d3.fixCommand);
     });
   });
 
@@ -1340,7 +1340,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     test("[M5] uninstall/all-three-areas-run-without-confirmDelete (Q21)", (t) => {
       const home = tmp(t);
-      const cache = path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode");
+      const cache = path.join(home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode");
       mkdirSync(cache, { recursive: true });
       const owners = owner(home, "srv1", process.pid);
       const { rows, stopped } = run(home, "claude-code", "marketplace");
@@ -1389,7 +1389,7 @@ describe("ADR-0019 host config (concurrent blocks)", { concurrency: CONC }, () =
 
     test("[M5] uninstall/extension-mode-removes-extension-dir", (t) => {
       const home = tmp(t);
-      const ext = path.join(home, ".gemini", "extensions", "context-mode");
+      const ext = path.join(home, ".gemini", "extensions", "huahua-context-mode");
       mkdirSync(ext, { recursive: true });
       const sibling = path.join(home, ".gemini", "extensions", "other");
       mkdirSync(sibling, { recursive: true });

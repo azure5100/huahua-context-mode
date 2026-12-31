@@ -420,7 +420,7 @@ describe("ADR-0007: CLAUDE_CONFIG_DIR is honoured for detection", { concurrency:
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const home = path.join(root, "home");
     const cfg = path.join(root, "one drive", "claude cfg");
-    const cache = path.join(cfg, "plugins", "cache", "mp", "context-mode");
+    const cache = path.join(cfg, "plugins", "cache", "mp", "huahua-context-mode");
     mkdirSync(cache, { recursive: true });
     mkdirSync(home, { recursive: true });
     writeFileSync(path.join(home, "keep"), "");
@@ -1428,7 +1428,7 @@ describe("ADR-0007: project dir cases ported from v1", () => {
   });
 
   test("a plugin install path as the cwd is not guessed around: with no git repo there it is its own project (D-M7-NG-1), never a fallback to PWD or CLAUDE_PROJECT_DIR", () => {
-    const poisoned = join(root, ".claude", "plugins", "cache", "context-mode");
+    const poisoned = join(root, ".claude", "plugins", "cache", "huahua-context-mode");
     mkdirSync(poisoned, { recursive: true });
     const ctx = resolveProject("codex", { env: { PWD: repo, CLAUDE_PROJECT_DIR: repo }, argv: ["--agent", "codex"], cwd: poisoned });
     assert.equal(ctx.worktree, realpathSync.native(poisoned));

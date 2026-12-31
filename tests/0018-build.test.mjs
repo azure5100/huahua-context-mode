@@ -353,21 +353,21 @@ describe("ADR-0018 build: manifests", () => {
     // D-M3-F-5: Claude Code runs the plugin server with cwd = the project, so the path names the plugin root.
     const claudeEntry = { "context-mode": { command: "node", args: ["${CLAUDE_PLUGIN_ROOT}/server.mjs", "--agent", "claude-code"] } };
     assert.deepEqual(readJson(dir, ".claude-plugin/plugin.json"), {
-      author: AUTHOR, description: DEV.description, hooks: "./hooks/claude-code.json", mcpServers: claudeEntry, name: "context-mode", version: "0.0.0-dev", // D-R33-CC-SKILLS-1, D-R33-CC-META-1
+      author: AUTHOR, description: DEV.description, hooks: "./hooks/claude-code.json", mcpServers: claudeEntry, name: "huahua-context-mode", version: "0.0.0-dev", // D-R33-CC-SKILLS-1, D-R33-CC-META-1
     });
     // D-INST-3: `claude plugin marketplace add <package dir>` (what setup runs) needs this file in the npm package.
     assert.deepEqual(readJson(dir, ".claude-plugin/marketplace.json"), {
-      description: DEV.description, name: "context-mode", owner: { name: "context-mode" }, plugins: [{ author: AUTHOR, description: DEV.description, name: "context-mode", source: "./", version: "0.0.0-dev" }],
+      description: DEV.description, name: "huahua-context-mode", owner: { name: "huahua-context-mode" }, plugins: [{ author: AUTHOR, description: DEV.description, name: "huahua-context-mode", source: "./", version: "0.0.0-dev" }],
     });
     // D-FU-RM-GEMINI-1: Gemini expands ${extensionPath} and ${/} in the manifest and reads hooks only from <ext>/hooks/hooks.json.
     const geminiEntry = { "context-mode": { command: "node", args: ["${extensionPath}${/}server.mjs", "--agent", "gemini"] } };
-    assert.deepEqual(readJson(dir, "gemini-extension.json"), { description: DEV.description, mcpServers: geminiEntry, name: "context-mode", version: "0.0.0-dev" });
+    assert.deepEqual(readJson(dir, "gemini-extension.json"), { description: DEV.description, mcpServers: geminiEntry, name: "huahua-context-mode", version: "0.0.0-dev" });
     // D-FU-RM-QWEN-1: Qwen expands ${extensionPath} and ${/} in the manifest and reads config.hooks (a path relative to the extension).
     const qwenEntry = { "context-mode": { command: "node", args: ["${extensionPath}${/}server.mjs", "--agent", "qwen"] } };
     assert.deepEqual(readJson(dir, "qwen-extension.json"), {
-      description: DEV.description, hooks: "hooks/qwen.json", mcpServers: qwenEntry, name: "context-mode", version: "0.0.0-dev",
+      description: DEV.description, hooks: "hooks/qwen.json", mcpServers: qwenEntry, name: "huahua-context-mode", version: "0.0.0-dev",
     });
-    assert.deepEqual(readJson(dir, "copilot/plugin.json"), { description: DEV.description, mcpServers: entry("copilot-cli"), name: "context-mode", version: "0.0.0-dev" });
+    assert.deepEqual(readJson(dir, "copilot/plugin.json"), { description: DEV.description, mcpServers: entry("copilot-cli"), name: "huahua-context-mode", version: "0.0.0-dev" });
   });
 
   test("hook files follow each host shape of impl/10 §1.5", (t) => {
@@ -447,7 +447,7 @@ describe("ADR-0018 build: manifests", () => {
     const dir = scratch(t);
     generateManifests(dir, "2.0.0");
     assert.deepEqual(readJson(dir, ".omp-plugin/plugin.json"), {
-      author: { name: DEV.author, url: DEV.homepage }, description: DEV.description, mcpServers: {}, name: "context-mode", version: "2.0.0",
+      author: { name: DEV.author, url: DEV.homepage }, description: DEV.description, mcpServers: {}, name: "huahua-context-mode", version: "2.0.0",
     });
     assert.deepEqual(Object.keys(readJson(dir, ".claude-plugin/plugin.json").mcpServers), ["context-mode"], "Claude Code keeps its server");
   });
@@ -545,7 +545,7 @@ describe("ADR-0018 build: package metadata and dependency use", () => {
 
   test("package-meta: dev package.json is the v2 dev package (version, engines from NODE_MIN, no v1 fields)", () => {
     assert.ok(isReleaseVersion(pkg.version), "version " + pkg.version + " is not a release version");
-    assert.ok(pkg.version.startsWith("2."), "version " + pkg.version + " is not v2");
+    assert.match(pkg.version, /^[12]\./, "version " + pkg.version + " is not a release line (1.x fork / 2.x upstream)");
     assert.deepEqual(pkg.engines, { node: ">=" + NODE_MIN });
     assert.equal(pkg.license, "Elastic-2.0");
     assert.equal(pkg.type, "module");
@@ -1163,7 +1163,7 @@ describe("ADR-0023 build: native host manifests", () => {
 
   test("[ADR-0023] native/claude-code: packed .claude-plugin/plugin.json names shipped server, hooks and skills", () => {
     const m = json(pkg, ".claude-plugin/plugin.json");
-    assert.equal(m.name, "context-mode");
+    assert.equal(m.name, "huahua-context-mode");
     assert.equal(m.version, VERSION);
     assertServers(pkg, m.mcpServers, "claude-code");
     assertHooks(pkg, stripRoot(m.hooks), "claude-code");
@@ -1173,7 +1173,7 @@ describe("ADR-0023 build: native host manifests", () => {
 
   test("[ADR-0023] native/codex: packed .codex-plugin/plugin.json names shipped mcp.json, hooks.json and codex-named skills", () => {
     const m = json(pkg, ".codex-plugin/plugin.json");
-    assert.equal(m.name, "context-mode");
+    assert.equal(m.name, "huahua-context-mode");
     assert.equal(m.version, VERSION);
     assert.ok(isFile(pkg, stripRoot(m.mcpServers)), "codex: mcpServers file " + m.mcpServers);
     const mcp = json(pkg, stripRoot(m.mcpServers));
@@ -1247,16 +1247,16 @@ describe("ADR-0023 build: native host manifests", () => {
 
   test("[ADR-0023] native/claude-code-main: main tree marketplace points at plugins/claude-code, which holds the full plugin", () => {
     const mk = json(main, ".claude-plugin/marketplace.json");
-    assert.equal(mk.name, "context-mode");
+    assert.equal(mk.name, "huahua-context-mode");
     assert.equal(typeof mk.owner.name, "string");
     assert.equal(mk.plugins.length, 1);
     const [entry] = mk.plugins;
-    assert.equal(entry.name, "context-mode", "entry name equals plugin.json name (/plugin install huahua-context-mode@huahua-context-mode)");
+    assert.equal(entry.name, "huahua-context-mode", "entry name equals plugin.json name (/plugin install huahua-context-mode@huahua-context-mode)");
     assert.equal(entry.source, "./plugins/claude-code");
     assert.equal(entry.version, VERSION);
     const root = path.join(main, "plugins", "claude-code");
     const m = json(root, ".claude-plugin/plugin.json");
-    assert.equal(m.name, "context-mode");
+    assert.equal(m.name, "huahua-context-mode");
     assert.equal(m.version, VERSION);
     assertServers(root, m.mcpServers, "claude-code-main");
     assertHooks(root, stripRoot(m.hooks), "claude-code-main");
@@ -1273,10 +1273,10 @@ describe("ADR-0023 build: native host manifests", () => {
   // `codex plugin list --json` prints source.source "local"). The entry points at the one built copy; no npm entry.
   test("[ADR-0023] native/codex-main: main tree .agents/plugins/marketplace.json points at the built plugin subfolder (local source, no npm)", () => {
     const mk = json(main, ".agents/plugins/marketplace.json");
-    assert.equal(mk.name, "context-mode");
+    assert.equal(mk.name, "huahua-context-mode");
     assert.equal(mk.plugins.length, 1);
     const [entry] = mk.plugins;
-    assert.equal(entry.name, "context-mode", "codex plugin add huahua-context-mode@huahua-context-mode");
+    assert.equal(entry.name, "huahua-context-mode", "codex plugin add huahua-context-mode@huahua-context-mode");
     assert.deepEqual(entry.source, { source: "local", path: "./plugins/claude-code" });
     assert.ok(!JSON.stringify(mk).includes('"npm"'), "no npm entry");
     const root = path.join(main, "plugins", "claude-code");
@@ -1295,7 +1295,7 @@ describe("ADR-0023 build: native host manifests", () => {
   const BUILT = "plugins/claude-code/";
   test("[MAIN-ONLY] native/gemini-main: root gemini-extension.json and hooks/hooks.json name files shipped in plugins/claude-code", () => {
     const g = json(main, "gemini-extension.json");
-    assert.equal(g.name, "context-mode");
+    assert.equal(g.name, "huahua-context-mode");
     assert.equal(g.version, VERSION);
     assert.ok(!("contextFileName" in g), "gemini: no contextFileName (ADR-0023 D5)");
     assertServers(main, g.mcpServers, "gemini-main");
@@ -1310,7 +1310,7 @@ describe("ADR-0023 build: native host manifests", () => {
 
   test("[MAIN-ONLY] native/qwen-main: root qwen-extension.json names shipped server and a root hooks file with --agent qwen", () => {
     const q = json(main, "qwen-extension.json");
-    assert.equal(q.name, "context-mode");
+    assert.equal(q.name, "huahua-context-mode");
     assert.equal(q.version, VERSION);
     assertServers(main, q.mcpServers, "qwen-main");
     assert.ok(q.mcpServers["context-mode"].args[0].includes(BUILT), "qwen-main: server path is inside " + BUILT);
@@ -1349,7 +1349,7 @@ describe("ADR-0023 build: hook templates in docs", () => {
 
   test("claude-code guide states the native marketplace command (ADR-0023) and the claude mcp add limit", () => {
     const guide = read("docs/install/claude-code.md");
-    assert.match(guide, /claude plugin marketplace add mksglu\/context-mode/, "guide: no native marketplace command");
+    assert.match(guide, /claude plugin marketplace add azure5100\/huahua-context-mode/, "guide: no native marketplace command");
     assert.match(guide, /claude mcp add/, "guide: no claude mcp add limit");
   });
 });

@@ -360,7 +360,7 @@ export const DECISION_OPTION_KEY = "option"; // rule 2: journal key of an option
 export const DECISION_LABEL_JOIN = " | "; // rule 1: multi-select labels
 
 // ctx_doctor D1 / ctx_upgrade release source (impl/07 §5 D1, ADR-0011; DEVIATIONS D-M5-arch-5)
-export const RELEASE_REPO_URL = "https://github.com/azure5100/huahua-context-mode.git"; // git ls-remote <repo> release
+export const RELEASE_REPO_URL = "https://github.com/mksglu/context-mode.git"; // git ls-remote <repo> release
 export const RELEASE_BRANCH = "release"; // CI build output only (PRD §6)
 export const BUNDLE_SHA_DEFINE = "__CTX_BUNDLE_SHA__"; // the one esbuild `define` key the release build sets to the commit sha
 declare const __CTX_BUNDLE_SHA__: string | undefined;
@@ -418,7 +418,7 @@ export function D9_INDEX_DETAIL(sources: number, chunks: number): string { retur
 
 // Plugin root and git-checkout upgrade (impl/07 §1, §6; ADR-0010, ADR-0011).
 export const PLUGIN_CACHE_DIR_NAME = "cache"; // ~/.claude/plugins/cache/<marketplace>/context-mode (HOST_CONFIG_DIR_NAME, HOST_PLUGINS_DIR_NAME)
-export const PLUGIN_MARKETPLACE_NAME = "huahua-context-mode"; // ADR-0011 install: huahua-context-mode@huahua-context-mode
+export const PLUGIN_MARKETPLACE_NAME = "context-mode"; // ADR-0011 install: context-mode@context-mode
 export const DATA_PLUGINS_DIR_NAME = "plugins"; // <DATA_ROOT>/plugins/<agent>/{current,<sha>}
 export const PLUGIN_CURRENT_LINK = "current"; // symlink to the active version dir
 export const PLUGIN_ROLLBACK_GENERATIONS = 1; // impl/07 §6 step 4d: one kept previous dir
@@ -564,13 +564,13 @@ export const OWNER_STOP_EXT = ".stop"; // <projectDir>/owners/<serverId>.stop ne
 export const UPGRADE_DATA_DELETED = "user data deleted"; // uninstall step 4 with confirmDelete
 // ADR-0011 "Release steps" c): host update commands for host-managed agents. Copilot CLI: "test first" (no command yet).
 export const UPGRADE_HOST_COMMAND: Readonly<Partial<Record<AgentId, string>>> = Object.freeze({
-  "claude-code": "claude plugin marketplace update huahua-context-mode && claude plugin update huahua-context-mode@huahua-context-mode",
+  "claude-code": "claude plugin marketplace update context-mode && claude plugin update context-mode@context-mode",
   codex: "rewrite config.toml's [mcp_servers.context-mode*] block to the v2 entry, then restart Codex",
-  gemini: "gemini extensions install https://github.com/azure5100/huahua-context-mode --ref release --auto-update",
-  qwen: "qwen extensions install https://github.com/azure5100/huahua-context-mode --ref release --auto-update",
+  gemini: "gemini extensions install https://github.com/mksglu/context-mode --ref release --auto-update",
+  qwen: "qwen extensions install https://github.com/mksglu/context-mode --ref release --auto-update",
 });
-export const PI_GIT_PACKAGE = "git:github.com/azure5100/huahua-context-mode@release"; // ADR-0011 Pi row
-export const OPENCODE_GIT_SPEC = "git+https://github.com/azure5100/huahua-context-mode.git#release"; // ADR-0011 OpenCode row
+export const PI_GIT_PACKAGE = "git:github.com/mksglu/context-mode@release"; // ADR-0011 Pi row
+export const OPENCODE_GIT_SPEC = "git+https://github.com/mksglu/context-mode.git#release"; // ADR-0011 OpenCode row
 
 // v1 footprint names (ADR-0011 "v1 cleanup"; impl/07 §3). Script names are the v1 hooks/**/*.mjs event scripts.
 export const V1_SCRIPT_NAMES = Object.freeze([

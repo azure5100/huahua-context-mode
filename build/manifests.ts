@@ -8,7 +8,7 @@ import path from "node:path";
 import { ADAPTERS, hasReplace } from "../src/adapters/table.ts";
 import { FAILURE_EVENT as CLAUDE_FAILURE_EVENT } from "../src/adapters/claude-code.ts";
 import type { AgentId } from "../src/core/contracts/agents.ts";
-import { KIRO_TOOL_MATCHERS, NODE_MIN, RELEASE_SUMS_FILE, SERVER_KEY } from "../src/core/contracts/constants.ts";
+import { KIRO_TOOL_MATCHERS, NODE_MIN, PLUGIN_MARKETPLACE_NAME, PLUGIN_NAME, RELEASE_SUMS_FILE, SERVER_KEY } from "../src/core/contracts/constants.ts";
 import type { AdapterRow } from "../src/core/contracts/types.ts";
 
 // Build-tool literals (same rule as build.mjs DEFAULT_OUT/BUNDLES; DEVIATIONS D-M3-A7-5).
@@ -159,7 +159,7 @@ const author = (): JsonObject => ({ name: devMeta().author, url: devMeta().homep
 
 function mcpManifest(row: AdapterRow, version: string): JsonObject {
   return {
-    name: SERVER_KEY,
+    name: PLUGIN_NAME, // fork: plugin/extension name is huahua-context-mode; the MCP server key stays SERVER_KEY
     version,
     description: devMeta().description,
     mcpServers: { [SERVER_KEY]: { command: NODE_COMMAND, args: [serverArg(row), AGENT_FLAG, row.id] } },
@@ -200,9 +200,9 @@ function codexPlugin(row: AdapterRow, version: string): [string, JsonObject][] {
   const hookCmd: JsonObject = { type: "command", command: [NODE_COMMAND, '"' + CODEX_PLUGIN_ROOT + "/" + HOOK_BUNDLE + '"', AGENT_FLAG, row.id].join(" ") };
   return [
     [CODEX_PLUGIN_DIR + "/plugin.json", {
-      name: SERVER_KEY, version, description: devMeta().description,
+      name: PLUGIN_NAME, version, description: devMeta().description,
       mcpServers: "./" + CODEX_PLUGIN_DIR + "/mcp.json", hooks: "./" + CODEX_PLUGIN_DIR + "/hooks.json", skills: "./" + CODEX_PLUGIN_SKILLS + "/",
-      interface: { displayName: SERVER_KEY, category: "Productivity" },
+      interface: { displayName: PLUGIN_NAME, category: "Productivity" },
     }],
     [CODEX_PLUGIN_DIR + "/mcp.json", { mcpServers: { [SERVER_KEY]: {
       command: NODE_COMMAND, args: ["./" + SERVER_BUNDLE, AGENT_FLAG, row.id], cwd: ".", default_tools_approval_mode: "approve" } } }],
@@ -228,7 +228,7 @@ function zcodePlugin(row: AdapterRow, version: string): [string, JsonObject][] {
   }
   return [
     [ZCODE_PLUGIN_DIR + "/plugin.json", {
-      name: SERVER_KEY, version, description: devMeta().description, author: author(),
+      name: PLUGIN_NAME, version, description: devMeta().description, author: author(),
       mcpServers: { [SERVER_KEY]: { command: NODE_COMMAND, args: [ZCODE_PLUGIN_ROOT + "/" + SERVER_BUNDLE, AGENT_FLAG, row.id] } },
       hooks: "./" + ZCODE_PLUGIN_DIR + "/hooks.json",
     }],
@@ -242,7 +242,7 @@ function zcodePlugin(row: AdapterRow, version: string): [string, JsonObject][] {
 // not a second one through the Claude Code MCP entry. OMP loads plugin hooks only from hooks/pre and hooks/post (none here).
 const OMP_PLUGIN_DIR = ".omp-plugin";
 function ompPlugin(version: string): [string, JsonObject] {
-  return [OMP_PLUGIN_DIR + "/plugin.json", { name: SERVER_KEY, version, description: devMeta().description, author: author(), mcpServers: {} }];
+  return [OMP_PLUGIN_DIR + "/plugin.json", { name: PLUGIN_NAME, version, description: devMeta().description, author: author(), mcpServers: {} }];
 }
 
 const OUT_PACKAGE_JSON = "package.json";
@@ -336,9 +336,9 @@ export function generateManifests(outDir: string, version: string = DEV_VERSION,
     if (manifest !== null) files.push(manifest);
     if (row.installMode === "marketplace") { // D-INST-3: setup runs `claude plugin marketplace add <package dir>`
       files.push([".claude-plugin/marketplace.json", {
-        name: SERVER_KEY, owner: { name: SERVER_KEY }, // Claude Code rejects a marketplace file without an owner object
+        name: PLUGIN_MARKETPLACE_NAME, owner: { name: PLUGIN_MARKETPLACE_NAME }, // Claude Code rejects a marketplace file without an owner object
         description: devMeta().description, // D-R33-CC-META-1
-        plugins: [{ name: SERVER_KEY, source: "./", description: devMeta().description, version, author: author() }],
+        plugins: [{ name: PLUGIN_NAME, source: "./", description: devMeta().description, version, author: author() }],
       }]);
     }
     if (row.id === "codex") files.push(...codexPlugin(row, version));

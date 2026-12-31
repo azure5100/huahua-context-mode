@@ -182,7 +182,7 @@ function hostRoot(id, home, notes) {
     const hook = findFile(path.join(home, ".claude", "plugins"), "hook.mjs");
     found = hook && path.dirname(hook);
   } else if (id === "gemini" || id === "qwen") {
-    const ext = path.join(home, id === "gemini" ? ".gemini" : ".qwen", "extensions", "context-mode");
+    const ext = path.join(home, id === "gemini" ? ".gemini" : ".qwen", "extensions", "huahua-context-mode");
     if (existsSync(path.join(ext, "hook.mjs"))) found = ext;
     else if (existsSync(ext)) {
       for (const f of readdirSync(ext)) { // a linked extension records its source folder

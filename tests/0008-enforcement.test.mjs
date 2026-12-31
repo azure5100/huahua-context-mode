@@ -904,7 +904,7 @@ describe("ADR-0008 security rules (ported from v1)", { concurrency: CONC }, () =
     const cfg = realpathSync(mkdtempSync(join(tmpdir(), "cm-1326c-")));
     const files = {
       ref: join(cfg, "skills", "deploy", "references", "api.md"),
-      plugin: join(cfg, "plugins", "cache", "context-mode", "context-mode", "2.1.4", "skills", "ctx", "SKILL.md"),
+      plugin: join(cfg, "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.1.4", "skills", "ctx", "SKILL.md"),
       rule: join(cfg, "rules", "testing.md"),
       claudeMd: join(cfg, "CLAUDE.md"),
       transcript: join(cfg, "projects", "p", "s.jsonl"),

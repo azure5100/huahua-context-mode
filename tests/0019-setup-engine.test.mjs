@@ -1249,7 +1249,7 @@ exit 0`);
   // returned FAIL on the timeout before it read disk, so setup never ran `qwen extensions link`. qwen keeps its extensions
   // on disk: no <qwen dir>/extensions/context-mode means no native install to hide; the link record that `qwen extensions
   // link` writes (D-1467-QWEN-LINK-GONE-1) is what qwen loads (as D-1476-PI-LIST-DISK-1, D-1428-GEMINI-LINK-LIST-1).
-  const QWEN_EXT_R129 = (s) => path.join(s.home, ".qwen", "extensions", "context-mode");
+  const QWEN_EXT_R129 = (s) => path.join(s.home, ".qwen", "extensions", "huahua-context-mode");
   function fakeQwenR129(s, log, { slow = "all" } = {}) {
     const ext = QWEN_EXT_R129(s);
     const count = path.join(s.root, "list.count");
@@ -1323,7 +1323,7 @@ exit 0`);
   // it stays a FAIL. A timeout alone is never a PASS.
   const CC_PLUGINS_1508 = (s) => path.join(s.home, ".claude", "plugins", "installed_plugins.json");
   const CC_SETTINGS_1508 = (s) => path.join(s.home, ".claude", "settings.json");
-  const CC_CACHE_1508 = (s) => path.join(s.home, ".claude", "plugins", "cache", "context-mode", "context-mode", "2.0.0");
+  const CC_CACHE_1508 = (s) => path.join(s.home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.0.0");
   const ccRecord1508 = (s) => JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: CC_CACHE_1508(s), version: "2.0.0",
     installedAt: "2026-01-01T00:00:00.000Z", lastUpdated: "2026-01-01T00:00:00.000Z", entryDeclarations: { strict: true, relativeSource: "./" } }] } }, null, 2);
   const ccSettings1508 = (enabled) => JSON.stringify({ extraKnownMarketplaces: { "context-mode": { source: { source: "directory", path: "/x" } } },
@@ -1796,7 +1796,7 @@ exit 0`);
   test("[#1467] setup and doctor: a qwen link to a source dir that is gone names that dir and the qwen steps that clear it", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
     const s = sandbox(t);
     const gone = path.join(s.root, "node-22", "lib", "node_modules", "context-mode");
-    put(path.join(s.home, ".qwen", "extensions", "context-mode", ".qwen-extension-install.json"), JSON.stringify({ source: gone, type: "link" }, null, 2));
+    put(path.join(s.home, ".qwen", "extensions", "huahua-context-mode", ".qwen-extension-install.json"), JSON.stringify({ source: gone, type: "link" }, null, 2));
     fakeBin(s.root, "qwen", `if [ "$1" = "--version" ]; then echo "0.29.6"; exit 0; fi
 case "$1 $2" in
   "extensions list") echo "No extensions installed." ;;
@@ -1875,7 +1875,7 @@ exit 0`);
       assert.ok(a.reason.includes('Main model "qfmodel" of provider "qoder" not found in its catalog'), `the reason holds qwen's own line: ${a.reason}`);
       assert.equal(a.fix, undefined, `no setup fix line, setup again would loop: ${a.fix}`);
       assert.equal(res.exitCode, 0);
-      assert.equal(existsSync(path.join(s.home, ".qwen", "extensions", "context-mode")), false, "nothing written for a host that stops on its own settings");
+      assert.equal(existsSync(path.join(s.home, ".qwen", "extensions", "huahua-context-mode")), false, "nothing written for a host that stops on its own settings");
       if (list === "empty") continue;
       const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["qwen"] });
       assert.equal(doc.agents[0].status, "SKIPPED", JSON.stringify(doc.agents[0], null, 2));
@@ -1910,7 +1910,7 @@ exit 0`);
       assert.ok(a.reason.includes(DISABLED), `the reason holds qwen's own line: ${a.reason}`);
       assert.equal(a.fix, undefined, `no setup fix line, setup again would loop: ${a.fix}`);
       assert.equal(res.exitCode, 0);
-      assert.equal(existsSync(path.join(s.home, ".qwen", "extensions", "context-mode")), false, "nothing written for a host that stops on its own settings");
+      assert.equal(existsSync(path.join(s.home, ".qwen", "extensions", "huahua-context-mode")), false, "nothing written for a host that stops on its own settings");
       if (list === "empty") continue;
       const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["qwen"] });
       assert.equal(doc.agents[0].status, "SKIPPED", JSON.stringify(doc.agents[0], null, 2));
@@ -2217,7 +2217,7 @@ exit 0`);
   // D-US-1 (upgrade-sync): Claude Code runs a copy of the package under ~/.claude/plugins/cache/<mp>/context-mode/<version>
   // and records it in ~/.claude/plugins/installed_plugins.json. npm i -g does not refresh that copy.
   function installedPlugins(home, version) {
-    return JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: path.join(home, ".claude", "plugins", "cache", "context-mode", "context-mode", version), version }] } });
+    return JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: path.join(home, ".claude", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", version), version }] } });
   }
 
   test("[US] claude-code: a plugin copy older than the installed package is a doctor FAIL naming both versions; setup runs claude plugin update", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
@@ -2585,7 +2585,7 @@ exit 0`);
   // every hook fail "Cannot find module", and the plugin's own ${PLUGIN_ROOT} hooks run a second copy (D-NI-CODEX-DOCTOR-1).
   const CODEX_CACHE_EVENTS = ["PreToolUse", "PostToolUse", "SessionStart", "UserPromptSubmit"];
   function codexCachePkg(s, ver) {
-    const dir = path.join(s.home, ".codex", "plugins", "cache", "context-mode", "context-mode", ver);
+    const dir = path.join(s.home, ".codex", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", ver);
     cpSync(s.pkgDir, dir, { recursive: true });
     return dir;
   }
@@ -2611,7 +2611,7 @@ exit 0`);
 
   test("[#1376] setup from the Codex plugin cache removes our older pinned entries and keeps every user entry", async (t) => {
     const s = sandbox(t);
-    const old = path.join(s.home, ".codex", "plugins", "cache", "context-mode", "context-mode", "2.1.8");
+    const old = path.join(s.home, ".codex", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.1.8");
     const ver = codexCachePkg(s, "2.1.10");
     const toml = put(path.join(s.home, ".codex", "config.toml"), CACHE_USER_TOML + pinnedToml(old));
     const hooks = put(path.join(s.home, ".codex", "hooks.json"), pinnedHooks(old, CACHE_USER_HOOKS));
@@ -2623,7 +2623,7 @@ exit 0`);
 
   test("[#1376] doctor: hooks.json and config.toml that name a missing pinned file FAIL with that path and the fix context-mode setup", async (t) => {
     const s = sandbox(t);
-    const old = path.join(s.home, ".codex", "plugins", "cache", "context-mode", "context-mode", "2.1.8");
+    const old = path.join(s.home, ".codex", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.1.8");
     const ver = codexCachePkg(s, "2.1.10");
     put(path.join(s.home, ".codex", "config.toml"), CACHE_USER_TOML + pinnedToml(old));
     put(path.join(s.home, ".codex", "hooks.json"), pinnedHooks(old, CACHE_USER_HOOKS));
@@ -2641,7 +2641,7 @@ exit 0`);
 
   test("[#1376] doctor from the npm package dir: config.toml and hooks.json that name a missing pinned file FAIL with that path and the fix context-mode setup", async (t) => {
     const s = sandbox(t);
-    const old = path.join(s.home, ".codex", "plugins", "cache", "context-mode", "context-mode", "2.1.8");
+    const old = path.join(s.home, ".codex", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.1.8");
     put(path.join(s.home, ".codex", "config.toml"), CACHE_USER_TOML + pinnedToml(old));
     put(path.join(s.home, ".codex", "hooks.json"), pinnedHooks(old, CACHE_USER_HOOKS));
     const doc = await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["codex"] });
@@ -2716,7 +2716,7 @@ exit 0`;
   test("[D-NI-EXT-DOCTOR-1] doctor: a gemini extension on disk with a list that prints an auth error names that error (#1378)", { skip: process.platform === "win32" && "fake agent binaries are sh scripts" }, async (t) => {
     const s = sandbox(t);
     const log = path.join(s.root, "gemini.log");
-    const ext = path.join(s.home, ".gemini", "extensions", "context-mode");
+    const ext = path.join(s.home, ".gemini", "extensions", "huahua-context-mode");
     mkdirSync(ext, { recursive: true });
     cpSync(path.join(import.meta.dirname, "..", "gemini-extension.json"), path.join(ext, "gemini-extension.json"));
     writeFileSync(path.join(s.home, ".gemini", "extensions", "extension-enablement.json"), JSON.stringify({ "context-mode": { overrides: [`${s.home}/*`] } }));
@@ -2738,7 +2738,7 @@ exit 0`;
   const GEMINI_402 = `{"error":{"code":402,"message":"Billing required: no API key or auth configured","status":"PAYMENT_REQUIRED"}}`;
   function geminiDiskExt(s, enablement, listCase = `echo '${GEMINI_402}' >&2`) {
     const log = path.join(s.root, "gemini.log");
-    const ext = path.join(s.home, ".gemini", "extensions", "context-mode");
+    const ext = path.join(s.home, ".gemini", "extensions", "huahua-context-mode");
     const repo = path.join(import.meta.dirname, "..");
     mkdirSync(path.join(ext, "hooks"), { recursive: true });
     mkdirSync(path.join(ext, "plugins", "claude-code"), { recursive: true });
@@ -2808,7 +2808,7 @@ exit 0`;
   // A list that prints other extensions and not ours stays a FAIL with rollback.
   function geminiLinkFake(s, listCase) {
     const log = path.join(s.root, "gemini.log");
-    const ext = path.join(s.home, ".gemini", "extensions", "context-mode");
+    const ext = path.join(s.home, ".gemini", "extensions", "huahua-context-mode");
     mkdirSync(path.join(s.pkgDir, "hooks"), { recursive: true });
     cpSync(path.join(import.meta.dirname, "..", "hooks", "hooks.json"), path.join(s.pkgDir, "hooks", "hooks.json"));
     const install = JSON.stringify({ source: s.pkgDir, type: "link" });
@@ -2894,7 +2894,7 @@ exit 0`);
   // budget reads it: with our link the list check is a WARN that names the timeout and that file; without it, red.
   test("[#1512] setup and doctor: a gemini extensions list killed at the budget keeps the link setup made; the list check is a WARN that names the timeout and the link record (D-R129-QWEN-LIST-DISK-1)", geminiDiskSkip, async (t) => {
     const s = sandbox(t);
-    const rec = path.join(s.home, ".gemini", "extensions", "context-mode", ".gemini-extension-install.json");
+    const rec = path.join(s.home, ".gemini", "extensions", "huahua-context-mode", ".gemini-extension-install.json");
     const { log } = geminiLinkFake(s, `sleep 12; if [ -f "${rec}" ]; then printf '\\342\\234\\223 context-mode (2.0.0)\\n Enabled (User): true\\n Enabled (Workspace): true\\n' >&2; else echo "No extensions installed." >&2; fi`);
     const before = (await runDoctor({ home: s.home, pkgDir: s.pkgDir, env: s.env, agents: ["gemini"] })).agents[0];
     assert.equal(before.status, "FAIL", JSON.stringify(before, null, 2));
@@ -2982,7 +2982,7 @@ exit 0`);
   const ZC_RECORD_1510 = (s) => path.join(s.home, ".zcode", "cli", "plugins", "installed_plugins.json");
   const ZC_SLOW_1510 = (log) => `echo "$@" >> "${log}"\ncase "$1 $2" in\n  "plugins list") sleep 12; printf '%s' '${ZC_LIST(true, "zcode")}' ;;\nesac\nexit 0`;
   function zcodeInstalled1510(s) {
-    const installPath = path.join(s.home, ".zcode", "cli", "plugins", "cache", "context-mode", "context-mode", "2.0.0");
+    const installPath = path.join(s.home, ".zcode", "cli", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.0.0");
     cpSync(s.pkgDir, installPath, { recursive: true });
     generateManifests(installPath);
     put(ZC_RECORD_1510(s), JSON.stringify({ plugins: [{ id: "huahua-context-mode@huahua-context-mode", installPath, marketplace: "context-mode" }] }, null, 2));

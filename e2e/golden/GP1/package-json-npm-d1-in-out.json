@@ -25,7 +25,7 @@
     "bugs": {
       "url": "https://github.com/azure5100/huahua-context-mode/issues"
     },
-    "description": "Context window saver for 11 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.",
+    "description": "huahua 版本地上下文插件：工具输出留在本机 SQLite，按需 FTS5 检索与沙箱执行；支持 11 coding agents。",
     "engines": {
       "node": ">=24.15.0"
     },

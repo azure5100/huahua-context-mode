@@ -8,7 +8,7 @@
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 
-import { PI_PACKAGES_KEY, PI_PACKAGE_SOURCE_KEY, SERVER_KEY, SETTINGS_FILE } from "../core/contracts/constants.ts";
+import { PI_PACKAGES_KEY, PI_PACKAGE_SOURCE_KEY, PLUGIN_NAME, SERVER_KEY, SETTINGS_FILE } from "../core/contracts/constants.ts";
 import { hostConfigValueAt, parseHostConfig, type HostGate } from "../core/ops/host-config.ts";
 import { hostText } from "../core/ops/host-text.ts";
 import { piAgentDirOf } from "../core/project/config-dir.ts";
@@ -45,7 +45,8 @@ function sourceName(source: string): string {
  *  getBaseDirForScope: the agent dir for user settings, <cwd>/.pi for project settings), and `pi install` writes it relative. */
 function isOwn(source: unknown, pkgDir: string, base: string): boolean {
   if (typeof source !== "string") return false;
-  return real(path.resolve(base, source)) === real(pkgDir) || sourceName(source) === SERVER_KEY;
+  const name = sourceName(source); // fork: the git source is azure5100/huahua-context-mode, the npm source context-mode
+  return real(path.resolve(base, source)) === real(pkgDir) || name === SERVER_KEY || name === PLUGIN_NAME;
 }
 
 interface Entry { source: Source; patterns: string[] | undefined }

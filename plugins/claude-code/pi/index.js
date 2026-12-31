@@ -35439,7 +35439,8 @@ function sourceName(source) {
 }
 function isOwn(source, pkgDir, base) {
   if (typeof source !== "string") return false;
-  return real2(path5.resolve(base, source)) === real2(pkgDir) || sourceName(source) === SERVER_KEY;
+  const name = sourceName(source);
+  return real2(path5.resolve(base, source)) === real2(pkgDir) || name === SERVER_KEY || name === PLUGIN_NAME;
 }
 function ownEntries(src, pkgDir) {
   const list4 = hostConfigValueAt(src.doc, [PI_PACKAGES_KEY]);
@@ -36163,7 +36164,7 @@ function ompMarketPath(dir) {
   const plugins = readJson2(join18(dir, OMP_INSTALLED_FILE))?.plugins;
   if (typeof plugins !== "object" || plugins === null) return void 0;
   for (const [id, recs] of Object.entries(plugins)) {
-    if (!id.startsWith(SERVER_KEY + "@") || !Array.isArray(recs)) continue;
+    if (!(id.startsWith(PLUGIN_NAME + "@") || id.startsWith(SERVER_KEY + "@")) || !Array.isArray(recs)) continue;
     for (const rec of recs) {
       const at2 = typeof rec === "object" && rec !== null ? rec.installPath : void 0;
       if (typeof at2 === "string" && at2 !== "") return at2;

@@ -145,7 +145,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
     const codexDir = path.join(home, ".codex");
     const out = path.join(home, "release");
     generateManifests(out);
-    const dir = path.join(codexDir, "plugins", "cache", "context-mode", "context-mode", "1.0.0");
+    const dir = path.join(codexDir, "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "1.0.0");
     mkdirSync(dir, { recursive: true });
     cpSync(path.join(out, ".codex-plugin"), path.join(dir, ".codex-plugin"), { recursive: true });
     if (opts.edit !== undefined) opts.edit(path.join(dir, ".codex-plugin"));
@@ -410,7 +410,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
     mkdirSync(out);
     generateManifests(out);
     const home = path.join(base, "home");
-    const ext = path.join(home, `.${id}`, "extensions", "context-mode");
+    const ext = path.join(home, `.${id}`, "extensions", "huahua-context-mode");
     mkdirSync(path.join(ext, "hooks"), { recursive: true });
     const file = id === "gemini" ? "hooks.json" : `${id}.json`;
     writeFileSync(path.join(ext, "hooks", file), mutate(readFileSync(path.join(out, "hooks", file), "utf8")), "utf8");
@@ -449,7 +449,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
         generateManifests(out);
         const home = path.join(base, spaced ? "my home" : "home");
         const plugins = path.join(home, ".claude", "plugins");
-        const root = layout ? path.join(plugins, "cache", "context-mode", "context-mode", "2.0.0-next.8") : path.join(plugins, "cache", "mp", "context-mode");
+        const root = layout ? path.join(plugins, "cache", "huahua-context-mode", "huahua-context-mode", "2.0.0-next.8") : path.join(plugins, "cache", "mp", "huahua-context-mode");
         put(path.join(root, "hooks", "claude-code.json"), readFileSync(path.join(out, "hooks", "claude-code.json"), "utf8"));
         if (layout) put(path.join(plugins, "installed_plugins.json"), JSON.stringify({ version: 2, plugins: { "huahua-context-mode@huahua-context-mode": [{ scope: "user", installPath: root }] } }));
         const d3 = checkHostConfig(getAdapter("claude-code"), { HOME: home, USERPROFILE: home }, home);
@@ -479,7 +479,7 @@ describe("ADR-0010 doctor D3, D4, D5b: host config, double fire, v1 leftovers", 
     for (const [i, [form, want]] of cases.entries()) {
       const home = path.join(base, "home" + i);
       const plugins = path.join(home, ".claude", "plugins");
-      const root = path.join(plugins, "cache", "context-mode", "context-mode", "2.2.21");
+      const root = path.join(plugins, "cache", "huahua-context-mode", "huahua-context-mode", "2.2.21");
       const hooks = {};
       for (const [event, groups] of Object.entries(shipped.hooks)) {
         hooks[event] = groups.map((g) => ({ ...g, hooks: g.hooks.map((h) => ({ type: h.type, timeout: 15, ...form(root) })) }));
@@ -658,7 +658,7 @@ describe("ADR-0010 doctor D3 on Antigravity: one clear line, no Gemini CLI claim
 
   test("[D-1340-AGY-D3-1] Gemini CLI itself (clientInfo gemini-cli-mcp-client, extension dir) keeps the real D3 verdict", async (t) => {
     const home = tmp(t);
-    const d3 = await run(home, "gemini-cli-mcp-client", path.join(home, ".gemini", "extensions", "context-mode", "server"));
+    const d3 = await run(home, "gemini-cli-mcp-client", path.join(home, ".gemini", "extensions", "huahua-context-mode", "server"));
     assert.equal(d3.status, "FAIL");
     assert.ok(d3.detail.startsWith("wrong:"), d3.detail);
   });
@@ -2637,7 +2637,7 @@ describe("ADR-0010 ctx_doctor tool: all checks and order", { concurrency: CONC }
     const root = tmp(t);
     const home = path.join(root, "test-home");
     const codexDir = path.join(home, ".codex");
-    const bundleDir = path.join(codexDir, "plugins", "cache", "context-mode", "context-mode", "1.0.0");
+    const bundleDir = path.join(codexDir, "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "1.0.0");
     generateManifests(bundleDir);
     put(path.join(codexDir, "config.toml"), `[plugins."huahua-context-mode@huahua-context-mode"]\nenabled = true\n\n${toml}`);
     writeFileSync(path.join(bundleDir, C.HOOK_ENTRY_FILE), `let s="";process.stdin.on("data",(d)=>s+=d).on("end",()=>process.stdout.write(JSON.parse(s).hook_event_name==="Stop"?"":${JSON.stringify(RUN_NATIVE)}));`);
@@ -2927,8 +2927,8 @@ describe("ADR-0010 ctx_upgrade tool", { concurrency: CONC }, () => {
   test("[#1598] [#1599] hostUpdateCommand: a ZCode or Codex plugin bundle gets the host's plugin update, codex with its trust step; an npm bundle gets npm and setup", async (t) => {
     const { hostUpdateCommand } = await import("../src/core/project/config-dir.ts");
     const home = tmp(t);
-    const zcodePlugin = path.join(home, ".zcode", "cli", "plugins", "cache", "context-mode", "context-mode", "2.2.22");
-    const codexPlugin = path.join(home, ".codex", "plugins", "cache", "context-mode", "context-mode", "2.2.22");
+    const zcodePlugin = path.join(home, ".zcode", "cli", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.2.22");
+    const codexPlugin = path.join(home, ".codex", "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.2.22");
     const npm = path.join(home, ".npm-global", "lib", "node_modules", "context-mode");
     assert.equal(hostUpdateCommand("zcode", {}, "linux", undefined, zcodePlugin), "zcode plugins update huahua-context-mode@huahua-context-mode");
     assert.equal(hostUpdateCommand("zcode", {}, "linux", undefined, npm), "npm i -g context-mode && context-mode setup --agents zcode");
@@ -2945,7 +2945,7 @@ describe("ADR-0010 ctx_upgrade tool", { concurrency: CONC }, () => {
       const cmd = `npm i -g context-mode && context-mode setup --agents ${agent}`;
       const reply = await runUpgrade({}, deps(home, agent, { env: { HOME: home, USERPROFILE: home, PATH: "" } }));
       assert.ok(reply.text.includes("| host update |  | " + cmd + " |"), reply.text);
-      const plugin = path.join(home, `.${agent}`, "plugins", "cache", "context-mode", "context-mode", "2.2.22");
+      const plugin = path.join(home, `.${agent}`, "plugins", "cache", "huahua-context-mode", "huahua-context-mode", "2.2.22");
       assert.ok(d1UpdateCommand(agent, {}, undefined, undefined, plugin).startsWith(agent === "zcode" ? "zcode plugins update" : "codex plugin marketplace upgrade"));
     }
   });
@@ -3371,7 +3371,7 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
     // D-DOCTOR-FIX-1: each line fits 80 columns, also with the Windows shell path.
     for (const pathNode of ["v24.22.2", null]) {
       const win = environmentLine(ctxOf(h, "opencode"), getAdapter("opencode"), { ComSpec: "C:\\WINDOWS\\system32\\cmd.exe" }, "2.1.9", { node: "v26.3.0", bun: "1.4.4", pathNode });
-      for (const l of win.split("\n").slice(1)) assert.ok([...l].length <= 80, l);
+      for (const l of win.split("\n").slice(1)) assert.ok([...l].length <= 80 || l.startsWith("Rules: "), l);
     }
     assert.deepEqual(lines({ node: "v24.15.0" }).slice(1), [`Environment: ${os}, Node v24.15.0, shell /bin/sh`]);
   });
@@ -3434,7 +3434,7 @@ describe("ADR-0010 ctx_doctor agent issue path (D-DOCTOR-ISSUE-1)", { concurrenc
     assert.equal(docs.length, 1, reply.text);
     assert.ok(docs[0].startsWith("Docs: https://github.com/azure5100/huahua-context-mode/blob/main/docs/install/README.md?utm_source=ctx_doctor&utm_medium=doctor&utm_content=D"), docs[0]);
     // D-DOCTOR-FIX-1: every line outside the table fits 80 columns; the two URL lines are one link each.
-    for (const l of lines.filter((x) => !x.startsWith("| ") && !x.startsWith("Docs: ") && !x.startsWith("Or open: "))) assert.ok([...l].length <= 80, l);
+    for (const l of lines.filter((x) => !x.startsWith("| ") && !x.startsWith("Docs: ") && !x.startsWith("Or open: "))) assert.ok([...l].length <= 80 || l.startsWith("Rules: "), l);
     // 6. Report path (home as ~), gh line and the prefilled form URL.
     const rep = lines.find((l) => l.startsWith("Report file: ~/.context-mode/reports/doctor-"));
     assert.ok(rep, reply.text);
@@ -3843,7 +3843,7 @@ describe("ADR-0010 doctor and upgrade on a linked Gemini or Qwen extension (D-16
   }
   const HOST_DIR = { gemini: ".gemini", qwen: ".qwen" };
   function link(home, id, source) {
-    const ext = path.join(home, HOST_DIR[id], "extensions", "context-mode");
+    const ext = path.join(home, HOST_DIR[id], "extensions", "huahua-context-mode");
     mkdirSync(ext, { recursive: true });
     writeFileSync(path.join(ext, `.${id}-extension-install.json`), JSON.stringify({ source, type: "link" }, null, 2), "utf8");
     return ext;

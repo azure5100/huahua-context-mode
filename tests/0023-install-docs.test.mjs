@@ -155,16 +155,13 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
   // exits 1; `opencode plugin context-mode --global` exits 0. 1.19.6 has no `plugin remove` (help, exit 1), and
   // `plugin update` installs the npm package `update`. @opencode/cli 2.5.1: add, update and remove exit 0.
   const ocBlock = (text) => { const at = text.indexOf('<details id="install-opencode">'); return at < 0 ? "" : text.slice(at, text.indexOf("</details>", at)); };
-  test("install-native: the README OpenCode block gives OpenCode 2 and OpenCode 1.19 each their own install, update and remove line (#1482)", () => {
+  test("install-native: the README OpenCode block gives the fork install, update and remove line", () => {
     const lines = ocBlock(read("README.md")).split("\n");
     assert.ok(lines.length > 1, "README has the install-opencode block");
-    const has = (...parts) => lines.some((l) => parts.every((p) => l.includes(p)));
-    assert.ok(lines.includes(OPENCODE2_INSTALL), "OpenCode 2 install line");
-    assert.ok(lines.some((l) => l.includes("1.19") && l.includes("opencode plugin context-mode --global") && !l.includes("--force")), "1.19 install line");
-    assert.ok(has("1.19", "opencode plugin context-mode --global --force"), "1.19 update line");
-    assert.ok(has("1.19", "context-mode setup --remove --agents opencode"), "1.19 remove line");
-    assert.ok(has("OpenCode 2", "opencode plugin update"), "the update line names OpenCode 2");
-    assert.ok(has("OpenCode 2", "opencode plugin remove context-mode"), "the remove line names OpenCode 2");
+    assert.ok(lines.includes("git clone https://github.com/azure5100/huahua-context-mode.git"), "OpenCode clone install line");
+    assert.ok(lines.includes("node huahua-context-mode/plugins/claude-code/cli.mjs setup --agents opencode"), "OpenCode setup line");
+    assert.ok(lines.some((l) => l.includes("cli.mjs setup --remove --agents opencode")), "OpenCode remove line");
+    assert.ok(lines.some((l) => l.includes("git -C huahua-context-mode pull")), "OpenCode update line");
   });
 
   test("install-native: checkOpencodeCommands fails a README OpenCode block that has no 1.19 install line (#1482)", () => {
@@ -340,7 +337,7 @@ describe("ADR-0023 native install commands per host", { concurrency: CONC }, () 
     const { checkInstallMd } = await import("../build/check-install-docs.mjs");
     assert.ok(existsSync(path.join(REPO, "install.md")), "the repo root has install.md");
     const text = read("install.md");
-    assert.equal(text.split("\n")[0], "# Install Context Mode (Local OSS Plugin)");
+    assert.equal(text.split("\n")[0], "# 安装 huahua-context-mode（本地 OSS 插件）");
     for (const need of [GUARD, KEEP_HOME, GW_OFF, "context-mode setup --remove", "docs/install/README.md#uninstall", "Private AI Gateway"]) assert.ok(text.includes(need), `install.md lacks ${need}`);
     const pages = Object.fromEntries(readdirSync(path.join(REPO, "docs", "install")).filter((f) => f.endsWith(".md")).map((f) => [f, read("docs", "install", f)]));
     assert.deepEqual(checkInstallMd(text, pages), []);
@@ -384,7 +381,7 @@ describe("ADR-0023 pi and Gemini pages", { concurrency: CONC }, () => {
     assert.doesNotMatch(md, /It does not work yet/);
     assert.match(md, /gemini extensions update huahua-context-mode/);
     assert.match(md, /gemini extensions uninstall huahua-context-mode/);
-    assert.match(read("docs/install/README.md"), /\| Gemini CLI \| `gemini extensions install https:\/\/github\.com\/mksglu\/context-mode` \| `gemini extensions update huahua-context-mode` \|/);
+    assert.match(read("docs/install/README.md"), /\| Gemini CLI \| `gemini extensions install https:\/\/github\.com\/azure5100\/huahua-context-mode` \| `gemini extensions update huahua-context-mode` \|/);
   });
 
   test("pi guide does not claim a missing package.json or a /ctx-doctor command in Pi", () => {
@@ -419,7 +416,7 @@ describe("ADR-0023 Qwen and Kiro pages", { concurrency: CONC }, () => {
     assert.match(md, /qwen extensions uninstall huahua-context-mode/);
     assert.match(md, /qwen extensions update huahua-context-mode/);
     const readme = read("docs/install/README.md");
-    assert.match(readme, /\| Qwen Code \| `qwen extensions install https:\/\/github\.com\/mksglu\/huahua-context-mode:huahua-context-mode` \| `qwen extensions update huahua-context-mode` \|/, "README row for Qwen Code does not name the extension command");
+    assert.match(readme, /\| Qwen Code \| `qwen extensions install https:\/\/github\.com\/azure5100\/huahua-context-mode:huahua-context-mode` \| `qwen extensions update huahua-context-mode` \|/, "README row for Qwen Code does not name the extension command");
   });
 
   test("kiro guide does not claim the release hook file uses PromptSubmit or that hook.mjs drops UserPromptSubmit", () => {

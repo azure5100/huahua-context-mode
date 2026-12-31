@@ -1127,7 +1127,8 @@ describe("[WHO] D-REL-WHO-1 release plan: who gets this release", { concurrency:
     assert.deepEqual(reachOf(["hooks/qwen.json", "qwen-extension.json"]), ["qwen"]);
     assert.deepEqual(reachOf(["hooks/hooks.json"]), ["gemini"]);
     assert.deepEqual(reachOf([".codex-plugin/plugin.json"]), ["codex"]);
-    assert.deepEqual(reachOf(["plugins/claude-code/server.mjs"]), ["claude-code", "codex", "gemini", "qwen", "zcode"]);
+    // fork: pi, opencode and omp install from the repo (root pi manifest, clone + cli.mjs), so plugins/claude-code reaches them too
+    assert.deepEqual(reachOf(["plugins/claude-code/server.mjs"]), ["claude-code", "codex", "gemini", "qwen", "zcode", "pi", "opencode", "omp"]);
     // codex, qwen, zcode and vscode import the Claude shape from src/adapters/claude-code.ts (#1304 changed it).
     assert.deepEqual(reachOf(["src/adapters/claude-code.ts"]), ["claude-code", "codex", "qwen", "vscode", "zcode"]);
     assert.deepEqual(reachOf(["src/adapters/pi.ts", "src/adapters/gemini.ts", "docs/x.md"]), ["gemini", "pi"]);
@@ -1144,7 +1145,7 @@ describe("[WHO] D-REL-WHO-1 release plan: who gets this release", { concurrency:
       "|---|---|---|",
       "| Claude Code | GitHub | `claude plugin update huahua-context-mode@huahua-context-mode` |",
       "| Codex | GitHub, npm for the hook trust step after each update | `codex plugin marketplace upgrade huahua-context-mode` |",
-      "| Pi | npm | `pi update --extensions` |",
+      "| Pi | GitHub | `pi update --extensions` |",
       "",
       "Same version, no code change: Gemini CLI, Qwen Code, Copilot CLI, VS Code (Copilot), Kiro, ZCode, OpenCode, OMP.",
     ].join("\n"));
@@ -1202,7 +1203,7 @@ describe("[WHO] D-REL-WHO-1 release plan: who gets this release", { concurrency:
     const r = plan(dir, "--channel", "next", "--dry-run");
     assert.equal(r.status, 0, r.stderr);
     assert.ok(r.stdout.startsWith("version: 2.0.1-next.1\n\n### Fixes\n- fix(pi): x\n\n### Who gets this\n"), r.stdout);
-    assert.ok(r.stdout.includes("| Pi | npm | `pi update --extensions` |\n"), r.stdout);
+    assert.ok(r.stdout.includes("| Pi | GitHub | `pi update --extensions` |\n"), r.stdout);
     assert.ok(!r.stdout.includes("| Claude Code |") && r.stdout.includes("no code change: Claude Code, Codex,"), r.stdout);
   });
 
