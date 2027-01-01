@@ -1,5 +1,5 @@
 {
-  "read_at": "2026-12-23",
+  "read_at": "2027-01-01",
   "series": {
     "github_clones": "[day, clones, unique cloners] per UTC day. GitHub REST /repos/azure5100/huahua-context-mode/traffic/clones (keeps 14 days). Counts git clones and fetches of the repo: Claude Code, Codex, Gemini CLI and Qwen Code plugin installs and updates, CI machines and people.",
     "github_views": "[day, views, unique visitors] per UTC day. GitHub REST /repos/azure5100/huahua-context-mode/traffic/views (keeps 14 days).",
@@ -351,7 +351,8 @@
     ["2026-12-20",42938],
     ["2026-12-21",43312],
     ["2026-12-22",43714],
-    ["2026-12-23",43958]
+    ["2026-12-23",43958],
+    ["2027-01-01",0]
   ],
   "npm_totals": [
     ["2026-11-03",709316,39992,100405],
@@ -404,7 +405,8 @@
     ["2026-12-20",1254973,131437,343709],
     ["2026-12-21",1266321,123488,345952],
     ["2026-12-22",1277107,114542,347941],
-    ["2026-12-23",1294342,108130,361501]
+    ["2026-12-23",1294342,108130,361501],
+    ["2027-01-01",1412690,77384,389613]
   ],
   "npm_versions_last_week": [
     ["2026-11-03",35411,4498,83,246],
@@ -457,7 +459,8 @@
     ["2026-12-20",64605,461,66371,291],
     ["2026-12-21",57459,450,65579,291],
     ["2026-12-22",50396,452,63694,291],
-    ["2026-12-23",42475,479,65176,292]
+    ["2026-12-23",42475,479,65176,292],
+    ["2027-01-01",26726,390,50268,295]
   ],
   "v1_marketplace": [
     ["2026-02-25",211,"0b70e68d458516b0f9944bc8a555988341553a9c"],
