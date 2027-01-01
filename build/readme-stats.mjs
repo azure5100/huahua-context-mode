@@ -189,22 +189,36 @@ async function readHistory(slug, today, calls) {
   const [all, week, month, versions] = await Promise.all([npm(`downloads/point/2000-01-01:${today}/${PACKAGE}`),
     npm(`downloads/point/last-week/${PACKAGE}`), npm(`downloads/point/last-month/${PACKAGE}`), npm(`versions/${PACKAGE}/last-week`)]);
   const split = versionSplit(versions);
-  const refs = gh(`repos/${slug}/traffic/popular/referrers`);
-  if (!Array.isArray(refs)) throw new Error("traffic referrers answer is not a list");
   const stars = gh(`repos/${slug}`).stargazers_count;
   if (!Number.isInteger(stars)) throw new Error("repo answer has no stargazers_count");
-  const clones = gh(`repos/${slug}/traffic/clones`), views = gh(`repos/${slug}/traffic/views`);
-  return {
+  // Traffic needs a user token with push access. The workflow's GITHUB_TOKEN gets 403 ("Resource not accessible by
+  // integration") from these endpoints, so without a TRAFFIC_TOKEN secret the traffic series are skipped and the old
+  // days in the history file stay as they are.
+  let refs, clones, views;
+  try {
+    refs = gh(`repos/${slug}/traffic/popular/referrers`);
+    if (!Array.isArray(refs)) throw new Error("traffic referrers answer is not a list");
+    clones = gh(`repos/${slug}/traffic/clones`);
+    views = gh(`repos/${slug}/traffic/views`);
+  } catch (err) {
+    const why = String((err && err.stderr) || (err && err.message) || err).split("\n")[0];
+    console.error(`history: traffic skipped (${why})`);
+    refs = clones = views = undefined;
+  }
+  const fresh = {
     read_at: today,
-    github_clones: trafficDays(clones, "clones", today),
-    github_views: trafficDays(views, "views", today),
-    github_clones_14d: [trafficWindow(clones, today)],
-    github_views_14d: [trafficWindow(views, today)],
-    github_referrers: [[today, refs.slice(0, 10).map((r) => [r.referrer, r.count, r.uniques])]],
     stars: [[today, stars]],
     npm_totals: [[today, all.downloads, week.downloads, month.downloads]],
     npm_versions_last_week: [[today, split.v1, split.next, split.other, split.versions]],
   };
+  if (refs !== undefined) {
+    fresh.github_clones = trafficDays(clones, "clones", today);
+    fresh.github_views = trafficDays(views, "views", today);
+    fresh.github_clones_14d = [trafficWindow(clones, today)];
+    fresh.github_views_14d = [trafficWindow(views, today)];
+    fresh.github_referrers = [[today, refs.slice(0, 10).map((r) => [r.referrer, r.count, r.uniques])]];
+  }
+  return fresh;
 }
 
 /** --history [--force] [--backfill-v1]: read today's counts and merge them into HISTORY_FILE; writes no README file. */
