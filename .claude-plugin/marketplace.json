@@ -13,7 +13,7 @@
       "description": "huahua 版本地上下文插件：工具输出留在本机 SQLite，按需 FTS5 检索与沙箱执行；支持 11 coding agents。",
       "name": "huahua-context-mode",
       "source": "./plugins/claude-code",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "keywords": [
         "claude-code",
         "codex",
@@ -35,6 +35,6 @@
     }
   ],
   "metadata": {
-    "version": "1.0.0"
+    "version": "1.0.1"
   }
 }
