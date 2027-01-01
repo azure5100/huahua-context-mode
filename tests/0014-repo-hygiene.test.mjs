@@ -2599,7 +2599,7 @@ describe("ADR-0015 repo: README stats job and brand (D-README-STATS-1)", () => {
     const secrets = y.split("secrets.").slice(1).map((s) => s.split(" ")[0]);
     assert.deepEqual(secrets, ["TRAFFIC_TOKEN", "GITHUB_TOKEN"], "TRAFFIC_TOKEN reads traffic; GITHUB_TOKEN reads stars for the README job");
     const capture = y.slice(y.indexOf("\n  capture:"), y.indexOf("\n  readme-stats:"));
-    assert.ok(capture.includes("GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}"), "gh api reads traffic with TRAFFIC_TOKEN");
+    assert.ok(capture.includes("GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN || github.token }}"), "gh api reads traffic with TRAFFIC_TOKEN, else the job token");
     assert.ok(capture.includes("git add \"$F\"") && !capture.includes("README") && !capture.includes("git add ."), "capture commits the history file only");
     // D-README-STATS-PUSH-1: capture pushes first in the same run, so the README job must rebase before it pushes.
     const readmeJob = y.slice(y.indexOf("\n  readme-stats:"));

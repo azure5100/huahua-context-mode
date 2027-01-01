@@ -45,6 +45,11 @@ for (const f of FIGS) {
     await page.goto(pathToFileURL(join(dir, (f.page || f.name) + '.html')).href + '?theme=' + theme + (f.view ? '&view=' + f.view : ''));
     await page.evaluate(() => document.fonts.ready);
     if (f.drawn) await page.waitForFunction(() => window.__drawn !== undefined, null, { timeout: 5000 }).catch(() => {});
+    // A repo with fewer than 2 star days (a fork with 0 stars) cannot draw a line: keep the PNG already in the repo.
+    if (f.name === 'star-history') {
+      const d = await page.evaluate(() => window.__drawn);
+      if (d && d.points < 2) { console.log(f.name, theme, 'skipped: ' + d.points + ' data point(s); the existing PNG stays'); await page.close(); continue; }
+    }
     await page.waitForTimeout(150);
     // checks: fonts loaded, nothing outside the canvas, no text wider than its box
     const probs = await page.evaluate(() => {
